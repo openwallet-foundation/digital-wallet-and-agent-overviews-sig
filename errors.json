@@ -4,6 +4,9 @@
       "stakeholders.0.contact": "https://www.rcsglobal.com/",
       "url": "https://www.spherity.com/newsroom/catena-x-certified-battery-passport-solution"
     },
+    "bc-wallet": {
+      "urlWebsite": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-wallet"
+    },
     "anonyome-enterprise-wallet": {
       "urlWebsite": "https://sudoplatform.com/verifiable-credentials/",
       "companyUrl": "https://www.anonyome.com"
@@ -11,6 +14,11 @@
     "anonyome-wallet": {
       "urlWebsite": "https://sudoplatform.com/identity-wallet/",
       "companyUrl": "https://www.anonyome.com"
+    },
+    "did-wallet": {
+      "urlWebApp": "https://www.didwallet.io/",
+      "urlAppStore": "https://itunes.apple.com/app/id1460083542",
+      "urlWebsite": "https://www.arcblock.io/content/collections/en/did-wallet"
     },
     "dock-wallet": {
       "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.dockapp",
@@ -23,9 +31,6 @@
     "essif-wallet": {
       "urlWebApp": "https://wallet.essif.sk/",
       "urlWebsite": "https://docs.essif.sk/en/home-english/"
-    },
-    "eecc-verifier": {
-      "urlWebsite": "https://ssi.eecc.de/verifier/"
     },
     "esatus-wallet": {
       "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.esatus.wallet&hl=de_DE&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
@@ -42,16 +47,6 @@
     },
     "gimly": {
       "urlWebsite": "https://gimly.io/"
-    },
-    "identry": {
-      "urlAppStore": "https://apps.apple.com/us/app/identry/id1609224919",
-      "urlWebsite": "https://identry.io/"
-    },
-    "jssoft-frosch-work": {
-      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png"
-    },
-    "jssoft-frosch-wallet": {
-      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png"
     },
     "altme": {
       "urlWebsite": "https://altme.io/",
@@ -75,10 +70,6 @@
     "credebl": {
       "logo": "https://docs.credebl.id/docs/~gitbook/image?url=https%3A%2F%2F292774163-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FnsdydI5ziLfZ8yT3e0r8%252Fuploads%252Fgit-blob-aebb44e64f372d89665a2642d259467d5bb4a39e%252FGitbook%2520Cover%2520Image.png%3Falt%3Dmedia&width=1248&dpr=2&quality=100&sign=5d2292e3&sv=2"
     },
-    "did-wallet": {
-      "urlAppStore": "https://itunes.apple.com/app/id1460083542",
-      "urlWebsite": "https://www.arcblock.io/content/collections/en/did-wallet"
-    },
     "digidentity-wallet": {
       "companyUrl": "https://digidentity.eu",
       "urlWebsite": "https://digidentity.eu",
@@ -86,6 +77,9 @@
     },
     "dock-certs": {
       "downloadSource": "https://github.com/orgs/docknetwork/"
+    },
+    "eecc-verifier": {
+      "urlWebsite": "https://ssi.eecc.de/verifier/"
     },
     "ethentic_wallet_adapter": {
       "companyUrl": "https://ethentic.eu",
@@ -117,23 +111,62 @@
       "companyUrl": "https://hovi.id"
     },
     "icef": {
-      "urlWebApp": "https://verifier.nextid.com/"
+      "urlWebApp": "https://verifier.nextid.com/",
+      "urlWebsite": "https://nextid.com/"
+    },
+    "identry": {
+      "urlAppStore": "https://apps.apple.com/us/app/identry/id1609224919",
+      "urlWebsite": "https://identry.io/"
     },
     "igrant.io-data-wallet": {
-      "urlAppStore": "https://apple.co/2Mz9nJp"
+      "companyUrl": "https://igrant.io/",
+      "urlAppStore": "https://apple.co/2Mz9nJp",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=io.igrant.mobileagent",
+      "urlWebApp": "https://business.igrant.io/",
+      "urlWebsite": "https://igrant.io/datawallet.html"
+    },
+    "igrant.io-enterprise-wallet": {
+      "companyUrl": "https://igrant.io/",
+      "urlWebApp": "https://business.igrant.io/",
+      "urlWebsite": "https://igrant.io"
     },
     "izertis-identfy-business-wallet": {
-      "companyUrl": "https://www.izertis.com/es/"
+      "companyUrl": "https://www.izertis.com/es/",
+      "urlWebsite": "https://identfy.es/"
     },
     "izertis-identfy": {
-      "companyUrl": "https://www.izertis.com/en/"
+      "companyUrl": "https://www.izertis.com/en/",
+      "urlWebsite": "https://identfy.es/",
+      "urlAppStore": "https://apps.apple.com/do/app/identfy/id6476503276",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.identfywallet.app",
+      "downloadSource": "https://github.com/izertis/identfy-holder-wallet"
+    },
+    "jssoft-frosch-wallet": {
+      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png",
+      "companyUrl": "https://www.js-soft.com/",
+      "urlWebsite": "https://www.js-soft.com/wallets/",
+      "urlAppStore": "https://apps.apple.com/es/app/frosch-wallet/id6756783868?l=en-GB",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=app.frosch.prod&hl=de"
+    },
+    "jssoft-frosch-work": {
+      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png",
+      "companyUrl": "https://www.js-soft.com/",
+      "urlWebsite": "https://www.js-soft.com/wallets/"
+    },
+    "kaytrust-provider": {
+      "urlWebsite": "https://developer.kaytrust.id/Provider/"
     },
     "kaytrust-wallet": {
-      "urlAppStore": "https://apps.apple.com/us/app/mytrust-wallet/id1477073898"
+      "urlAppStore": "https://apps.apple.com/us/app/mytrust-wallet/id1477073898",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.everis.mytrust.app",
+      "urlWebsite": "https://kaytrust.id/"
     },
     "learner-credential-wallet": {
       "companyUrl": "https://digitalcredentials.mit.edu/",
+      "urlWebsite": "https://lcw.app/",
       "urlAppStore": "https://apps.apple.com/us/app/learner-credential-wallet/id1590615710",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=app.lcw&&pli=1",
+      "urlWebApp": "https://lcw.app",
       "downloadSource": "https://github.com/digitalcredentials/learner-credential-wallet"
     },
     "lissi-eudi-wallet-connector": {
