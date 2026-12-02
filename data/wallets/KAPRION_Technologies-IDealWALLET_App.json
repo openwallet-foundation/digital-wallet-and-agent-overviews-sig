@@ -1,0 +1,77 @@
+{
+  "capability": [
+    "issuer",
+    "holder",
+    "verifier"
+  ],
+  "operatorModel": [
+    "user-operated"
+  ],
+  "name": "IDealWALLET|App",
+  "logo": "https://www.idealwallet.app/cdn/shop/files/Logo_IDealWALLET_green.png?v=1747404554&width=135",
+  "company": "KAPRION Technologies GmbH",
+  "companyUrl": "https://www.idealwallet.app/",
+  "urlWebsite": "https://www.idealwallet.app/en/",
+  "urlAppStore": "https://apps.apple.com/de/app/idealwallet/id6749684220",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=de.kaprion.idealwalletapp",
+  "openSource": false,
+  "executionEnvironment": "edge",
+  "license": "Commercial",
+  "portability": true,
+  "credentialProfiles": [
+    "HAIP",
+    "JSON-LD Verifiable Credentials with secp256k1",
+    "JWT VC Presentation Profile 2",
+    "JWT VC Presentation Profile",
+    "SD-JWT VCs (w/ X.509 for Issuers)",
+    "x.509"
+  ],
+  "credentialFormats": [
+    "JWT-VC",
+    "JWT",
+    "LDP-VC",
+    "SD-JWT VC",
+    "SD-JWT",
+    "VCDM 1.1",
+    "x509"
+  ],
+  "issuanceProtocols": [
+    "Issue Credential v2",
+    "Issue Credential v3",
+    "OpenID4VCI"
+  ],
+  "keyManagements": [
+    "did:hsm",
+    "did:jwk",
+    "did:keri",
+    "did:key",
+    "did:peer",
+    "did:web",
+    "pub key in X.509 cert",
+    "raw public keys (jwk)"
+  ],
+  "presentationProtocols": [
+    "OpenID4VP",
+    "Present Proof v2",
+    "Presentation Exchange v1"
+  ],
+  "signingAlgorithms": [
+    "ECDSA"
+  ],
+  "statusManagements": [
+    "CRL - certificate revocation list",
+    "Token Status List (TSL)",
+    "medium-term expiration",
+    "short-term expiration"
+  ],
+  "trustManagements": [
+    "List of Trusted Entities (LoTE)",
+    "List of Trusted Lists (LoTL)",
+    "OpenID Connect Federation",
+    "TRAIN",
+    "Trusted Lists",
+    "Verifier knows Issuers",
+    "X.509 certificates"
+  ],
+  "$schema": "../../schemas/wallet.json"
+}
