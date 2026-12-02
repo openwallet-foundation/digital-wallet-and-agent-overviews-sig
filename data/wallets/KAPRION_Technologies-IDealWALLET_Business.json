@@ -16,6 +16,7 @@
   "urlAppStore": "https://apps.apple.com/de/app/idealwallet/id6749684220",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=de.kaprion.idealwalletapp",
   "openSource": false,
+  "executionEnvironment": "edge",
   "license": "Commercial",
   "portability": true,
   "credentialProfiles": [
