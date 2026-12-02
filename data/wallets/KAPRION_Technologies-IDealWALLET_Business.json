@@ -41,6 +41,7 @@
     "OpenID4VCI"
   ],
   "keyManagements": [
+    "did:hsm",
     "did:jwk",
     "did:keri",
     "did:key",
