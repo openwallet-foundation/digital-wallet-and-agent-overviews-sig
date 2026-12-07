@@ -7,5 +7,7 @@ npx lint-staged
 # validate data and regenerate the schemas when data or the config changed
 if git diff --cached --name-only | grep -qE '^(data|config)/'; then
   node scripts/data.mjs
-  git add ../schemas ../.github/ISSUE_TEMPLATE
+  # stage from the repository root: inside a git worktree, GIT_DIR is set and
+  # git would treat viewer/ as the work tree, rejecting paths outside of it
+  (cd .. && git add schemas .github/ISSUE_TEMPLATE)
 fi
