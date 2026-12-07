@@ -1,43 +1,46 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "Digidentity Wallet",
+  "company": "Digidentity",
+  "companyUrl": "https://digidentity.eu",
+  "urlWebsite": "https://digidentity.eu",
+  "logo": "https://eu-digidentity-production-sdk-consumer-app-logos.s3.eu-west-1.amazonaws.com/49f0b9f1-2f7f-45bd-a104-34ce09b15a7e-Icon-App-60x60%402x.png",
   "capability": [
     "issuer",
     "holder"
   ],
   "executionEnvironment": "edge",
-  "name": "Digidentity Wallet",
-  "logo": "https://eu-digidentity-production-sdk-consumer-app-logos.s3.eu-west-1.amazonaws.com/49f0b9f1-2f7f-45bd-a104-34ce09b15a7e-Icon-App-60x60%402x.png",
-  "company": "Digidentity",
-  "companyUrl": "https://digidentity.eu",
-  "urlWebsite": "https://digidentity.eu",
-  "urlAppStore": "https://apps.apple.com/app/id916749732",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.digidentity",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "portability": false,
-  "credentialProfiles": [],
+  "urlAppStore": "https://apps.apple.com/app/id916749732",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.digidentity",
+  "lastReviewed": "2025-11-07",
   "credentialFormats": [
-    "JWT-VC",
-    "SD-JWT VC"
-  ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
-  ],
-  "keyManagements": [
-    "did:ebsi",
-    "did:key",
-    "did:jwk",
-    "did:web"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
+    "jwt-vc",
+    "sd-jwt-vc"
   ],
   "signingAlgorithms": [
-    "EdDSA",
-    "ECDSA"
+    "eddsa",
+    "ecdsa"
   ],
-  "statusManagements": [],
+  "keyManagements": [
+    "did-ebsi",
+    "did-key",
+    "did-jwk",
+    "did-web"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
   "trustManagements": [
-    "EBSI Trust Registries",
-    "Verifier knows Issuers"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "ebsi-trust-registries",
+    "verifier-knows-issuers"
+  ]
 }

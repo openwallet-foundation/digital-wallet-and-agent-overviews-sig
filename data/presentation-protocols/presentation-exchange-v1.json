@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/presentation-protocols.json",
+  "name": "Presentation Exchange v1",
+  "status": "superseded",
+  "specification": "https://identity.foundation/presentation-exchange/spec/v1.0.0/",
+  "standardization": "DIF (v1 superseded by v2; OpenID4VP 1.0 uses DCQL instead)"
+}

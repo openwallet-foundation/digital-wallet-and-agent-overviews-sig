@@ -1,4 +1,10 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "ethentic Wallet Adapter",
+  "company": "ethentic UG (haftungsbeschränkt)",
+  "companyUrl": "https://ethentic.eu",
+  "urlWebsite": "https://ethentic.eu",
+  "logo": "https://www.ethentic.eu/assets/img/ethentic-registered.png",
   "capability": [
     "issuer",
     "verifier"
@@ -8,53 +14,50 @@
     "agent-operable",
     "autonomous"
   ],
-  "name": "ethentic Wallet Adapter",
-  "logo": "https://www.ethentic.eu/assets/img/ethentic-registered.png",
-  "company": "ethentic UG (haftungsbeschränkt)",
-  "companyUrl": "https://ethentic.eu",
-  "urlWebsite": "https://ethentic.eu",
-  "urlWebApp": "https://become.ethentic.eu/",
+  "platforms": [
+    "web"
+  ],
   "openSource": false,
   "portability": true,
+  "urlWebApp": "https://become.ethentic.eu/",
+  "lastReviewed": "2026-08-28",
   "credentialProfiles": [
-    "HAIP",
-    "ISO mDL",
-    "JWT VC Presentation Profile",
-    "SD-JWT VCs (w/ X.509 for Issuers)",
-    "x.509"
+    "haip",
+    "iso-mdl",
+    "jwt-vc-presentation-profile",
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "x-509"
   ],
   "credentialFormats": [
-    "JWT-VC",
-    "JWT",
-    "MDOC",
-    "SD-JWT VC",
-    "SD-JWT",
-    "VCDM 1.1",
-    "VCDM 2.0",
+    "jwt-vc",
+    "jwt",
+    "mdoc",
+    "sd-jwt-vc",
+    "sd-jwt",
+    "vcdm-1-1",
+    "vcdm-2-0",
     "x509"
   ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa",
+    "ps",
+    "rsa"
   ],
   "keyManagements": [
-    ".well-known/jwt-issuer",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
-  ],
-  "signingAlgorithms": [
-    "ECDSA",
-    "EdDSA",
-    "PS",
-    "RSA"
+    "well-known-jwt-issuer",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk"
   ],
   "statusManagements": [
-    "JWT/CWT status list",
-    "Status List 2021",
-    "short-term expiration"
+    "jwt-cwt-status-list",
+    "status-list-2021",
+    "short-term-expiration"
   ],
-  "trustManagements": [],
-  "$schema": "../../schemas/wallet.json"
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

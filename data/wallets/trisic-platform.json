@@ -1,9 +1,13 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "Trinsic",
-  "logo": "logos/trisic-platform.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Trinsic Platform",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Trinsic",
+  "urlWebsite": "https://trinsic.id/platform/",
+  "logo": "logos/trisic-platform.png",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://trinsic.id/platform/"
+  "lastReviewed": "2025-09-08"
 }

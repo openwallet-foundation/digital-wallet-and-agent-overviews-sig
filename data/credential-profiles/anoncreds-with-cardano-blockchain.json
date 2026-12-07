@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "AnonCreds with cardano blockchain",
+  "description": "AnonCreds with cardano blockchain",
+  "credentialFormat": "anoncred",
+  "signingAlgorithm": "cl",
+  "keyManagementIssuer": "did-web",
+  "keyManagementHolder": "link-secrets",
+  "trustManagement": "verifier-knows-issuers",
+  "specification": "https://github.com/roots-id/cardano-anoncreds/blob/main/cardano-anoncred-methods.md"
+}

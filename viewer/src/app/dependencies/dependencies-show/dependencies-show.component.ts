@@ -1,6 +1,5 @@
 import { Component, PLATFORM_ID, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { dependencyData } from '../dependencies-data';
 import { Dependency } from '../types';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -16,7 +15,6 @@ import { MarkdownModule } from 'ngx-markdown';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MatTabsModule } from '@angular/material/tabs';
 import { Wallet } from '../../wallets/types';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 @Component({
@@ -34,7 +32,6 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
     MarkdownModule,
     MatTabsModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
   ],
   templateUrl: './dependencies-show.component.html',
   styleUrl: './dependencies-show.component.scss',
@@ -62,7 +59,7 @@ export class DependenciesShowComponent {
         .subscribe(result => (this.mobile = result.matches));
     }
     const id = this.route.snapshot.params['id'] as string;
-    const dependency = dependencyData.find(d => d.id === id);
+    const dependency = this.dependenciesService.find(id);
     if (!dependency) {
       this.router
         .navigate(['../'], { relativeTo: this.route })
@@ -70,7 +67,7 @@ export class DependenciesShowComponent {
     } else {
       this.dependency = dependency;
     }
-    this.wallets = this.dependenciesService.getWallets(dependency!.id);
+    this.wallets = dependency ? this.dependenciesService.getWallets(dependency.id) : [];
     if (this.dependency?.url.startsWith('https://github.com')) {
       this.dependenciesService
         .fetchGitHubRepoInfo(this.dependency.url)

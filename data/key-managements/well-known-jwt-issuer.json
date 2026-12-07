@@ -1,0 +1,4 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": ".well-known/jwt-issuer"
+}

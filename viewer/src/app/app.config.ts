@@ -8,7 +8,6 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MAT_ICON_DEFAULT_OPTIONS } from '@angular/material/icon';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { provideMarkdown } from 'ngx-markdown';
-import { provideClientHydration } from '@angular/platform-browser';
 import { environment } from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
@@ -35,6 +34,5 @@ export const appConfig: ApplicationConfig = {
       provide: MAT_ICON_DEFAULT_OPTIONS,
       useValue: { fontSet: 'material-icons' },
     },
-    provideClientHydration(),
   ],
 };

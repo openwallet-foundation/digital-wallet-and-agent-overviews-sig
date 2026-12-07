@@ -1,0 +1,4 @@
+{
+  "$schema": "../../schemas/issuance-protocols.json",
+  "name": "ACDC"
+}

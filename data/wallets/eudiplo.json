@@ -1,31 +1,44 @@
 {
-  "capability": ["issuer", "verifier"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "Eudiplo",
   "company": "Open Wallet Foundation",
   "companyUrl": "https://openwallet.foundation/",
-  "credentialFormats": [    
-    "SD-JWT VC",
-    "MDOC"    
-  ],
-  "contact": "https://github.com/openwallet-foundation-labs/eudiplo/issues",
   "urlWebsite": "https://openwallet-foundation-labs.github.io/eudiplo/main/",
-  "credentialProfiles": [    
-    "HAIP"    
-  ],
-  "downloadSource": "https://github.com/openwallet-foundation-labs/eudiplo",
-  "keyManagements": [    
-    "pub key in X.509 cert"
-  ],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["ECDSA", "EdDSA"],
-  "statusManagements": ["Token Status List (TSL)"],
-  "trustManagements": [        
-    "X.509 certificates"
-  ],
-  "license": "Apache 2.0",
   "logo": "logos/eudiplo.png",
-  "name": "Eudiplo",
-  "openSource": true,
-  "$schema": "../../schemas/wallet.json",
+  "contact": "https://github.com/openwallet-foundation-labs/eudiplo/issues",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "issuanceProtocols": ["OpenID4VCI"]  
+  "openSource": true,
+  "downloadSource": "https://github.com/openwallet-foundation-labs/eudiplo",
+  "license": "Apache 2.0",
+  "lastReviewed": "2026-02-24",
+  "credentialProfiles": [
+    "haip"
+  ],
+  "credentialFormats": [
+    "sd-jwt-vc",
+    "mdoc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "pub-key-in-x-509-cert"
+  ],
+  "statusManagements": [
+    "token-status-list-tsl"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "x-509-certificates"
+  ]
 }

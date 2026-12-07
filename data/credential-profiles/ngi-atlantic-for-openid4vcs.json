@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "NGI Atlantic for OpenID4VCs",
+  "status": "deprecated",
+  "description": "https://ngiatlantic.info\nhttps://ngiatlantic.eu/funded-experiments/next-generation-ssi-standards",
+  "credentialFormat": "jwt-vc",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "short-term-expiration",
+  "keyManagementIssuer": "did-key",
+  "keyManagementHolder": "did-key",
+  "trustManagement": "train",
+  "specification": "https://ngiatlantic.info"
+}

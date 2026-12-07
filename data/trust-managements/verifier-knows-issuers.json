@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/trust-managements.json",
+  "name": "Verifier knows Issuers",
+  "implementationSupport": "Manual / bespoke",
+  "iprPolicy": "None",
+  "standardization": "None",
+  "specification": "None",
+  "description": "The verifier knows which issuers he trusts for issuing certain credentials, organizational solution"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "AnonCreds with did:web",
+  "description": "AnonCreds with did:web",
+  "credentialFormat": "anoncred",
+  "signingAlgorithm": "cl",
+  "statusManagement": "indy-revocation",
+  "keyManagementIssuer": "did-web",
+  "keyManagementHolder": "link-secrets",
+  "trustManagement": "verifier-knows-issuers",
+  "specification": "https://github.com/2060-io/did-web-anoncreds-method"
+}

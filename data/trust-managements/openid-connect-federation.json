@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/trust-managements.json",
+  "name": "OpenID Connect Federation",
+  "standardization": "OpenID Foundation",
+  "specification": "https://openid.net/specs/openid-connect-federation-1_0.html",
+  "description": "Uses JWTs and REST APIs to represent trust chains and trust marks"
+}

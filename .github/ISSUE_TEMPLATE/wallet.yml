@@ -1,0 +1,396 @@
+# GENERATED from config/overview.yaml by `cd viewer && npm run data`. Do not edit by hand.
+name: Add a wallet or agent
+description: Request a new entry in the overview
+title: "[Wallet]: "
+labels:
+  - new-wallet
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        Use this form to add a wallet or agent to the overview. A maintainer will turn it into a pull request.
+        You can also open a pull request directly: see the "Add Wallet" button in the overview.
+
+        _This form is generated from `config/overview.yaml`, do not edit it by hand._
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The name of the wallet or agent
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: The name of the company or community developing the wallet or agent
+    validations:
+      required: true
+  - type: input
+    id: companyUrl
+    attributes:
+      label: Company URL
+      description: The URL of the company website (not the product website)
+      placeholder: https://
+    validations:
+      required: false
+  - type: input
+    id: urlWebsite
+    attributes:
+      label: Website
+      description: A URL to the website of the wallet or agent with more information
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: logo
+    attributes:
+      label: Logo
+      description: URL of the logo, or a path relative to viewer/src/assets (e.g. logos/my-wallet.png)
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: Contact
+      description: A link to a contact form or an e-mail address for support requests
+    validations:
+      required: false
+  - type: dropdown
+    id: productType
+    attributes:
+      label: Product type
+      description: What kind of product this entry is. An entry may be offered in more than one form.
+      multiple: true
+      options:
+        - App
+        - SDK / library
+        - Service
+    validations:
+      required: false
+  - type: dropdown
+    id: capability
+    attributes:
+      label: Capability
+      description: The roles supported by the wallet or agent
+      multiple: true
+      options:
+        - Holder
+        - Issuer
+        - Verifier
+    validations:
+      required: true
+  - type: dropdown
+    id: operatorModel
+    attributes:
+      label: Operator model
+      description: "Modes of operation this entry supports. The three values sit on one axis, degree of human involvement at the moment of operation: user-operated (a person drives each action), agent-operable (an agent may act, with a human remaining the accountable real-time context), autonomous (an agent acts with no human involvement at that moment). This describes what the entry is designed to support, not what happened in a specific transaction; see the IETF operator-of-record claim (opr, draft-aravind-oauth-operator-of-record) for the per-event marker."
+      multiple: true
+      options:
+        - User-operated
+        - Agent-operable
+        - Autonomous
+    validations:
+      required: false
+  - type: dropdown
+    id: executionEnvironment
+    attributes:
+      label: Execution Environment
+      description: Where the wallet or agent is intended to be run
+      multiple: false
+      options:
+        - Cloud
+        - Edge
+    validations:
+      required: false
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms
+      description: Platforms the wallet or agent is available on
+      multiple: true
+      options:
+        - iOS
+        - Android
+        - Web
+        - Desktop
+        - Server
+    validations:
+      required: false
+  - type: dropdown
+    id: openSource
+    attributes:
+      label: Open Source
+      description: The source code is available under an open-source license
+      multiple: false
+      options:
+        - Yes
+        - No
+    validations:
+      required: false
+  - type: input
+    id: downloadSource
+    attributes:
+      label: Source code
+      description: The URL to the source code, for example a GitHub repository
+      placeholder: https://
+    validations:
+      required: false
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: The license(s) of the source code
+    validations:
+      required: false
+  - type: dropdown
+    id: portability
+    attributes:
+      label: Portability
+      description: Users can export their data and import them into another device/system
+      multiple: false
+      options:
+        - Yes
+        - No
+    validations:
+      required: false
+  - type: input
+    id: urlAppStore
+    attributes:
+      label: Apple App Store
+      description: Link to the Apple App Store
+      placeholder: https://
+    validations:
+      required: false
+  - type: input
+    id: urlGooglePlayStore
+    attributes:
+      label: Google Play Store
+      description: Link to the Google Play Store
+      placeholder: https://
+    validations:
+      required: false
+  - type: input
+    id: urlWebApp
+    attributes:
+      label: Web app
+      description: Link to the web app, where it can be used with a browser
+      placeholder: https://
+    validations:
+      required: false
+  - type: textarea
+    id: conformance
+    attributes:
+      label: Conformance & certification
+      description: Links to conformance test results or certifications (e.g. OpenID Foundation conformance, EUDI wallet certification)
+      placeholder: "One per line: name | https://..."
+    validations:
+      required: false
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Relevant dependencies (frameworks, libraries) specific to this wallet or agent
+      placeholder: comma separated ids (file names in data/dependencies)
+    validations:
+      required: false
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: Lifecycle status of the product
+      multiple: false
+      options:
+        - Active
+        - Deprecated
+        - Discontinued
+    validations:
+      required: false
+  - type: dropdown
+    id: credentialProfiles
+    attributes:
+      label: Credential Profiles
+      description: Supported credential profiles. Each entry is an id of data/credential-profiles or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - AnonCreds with cardano blockchain
+        - AnonCreds with did:cheqd
+        - AnonCreds with did:indy
+        - AnonCreds with did:web
+        - DIIP
+        - EBSI
+        - HAIP
+        - ICAO DTC
+        - IRMA (Yivi) wallet
+        - ISO mDL
+        - JFFLabs x VC-EDU PlugFest2 (LDP)
+        - JFFLabs x VC-EDU PlugFest2 (VC)
+        - JSON-LD VCs with BBS (Credential is Secret)
+        - JSON-LD VCs with BBS (Holder DID)
+        - JSON-LD Verifiable Credentials with secp256k1
+        - JWT VC Presentation Profile
+        - JWT VC Presentation Profile 2
+        - NGI Atlantic for OpenID4VCs
+        - SD-JWT VCs (w/ X.509 for Issuers)
+        - x.509
+    validations:
+      required: false
+  - type: dropdown
+    id: credentialFormats
+    attributes:
+      label: Credential Formats
+      description: Supported credential formats. Each entry is an id of data/credential-formats or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - ACDC
+        - AnonCred
+        - CESR/CESR Proof
+        - Coconut
+        - CWT
+        - Gordian Envelope
+        - ICAO DTC
+        - Idemix attribute-based credential
+        - JWP
+        - JWT
+        - JWT-VC
+        - LDP-VC
+        - MDOC
+        - SD-JWT
+        - SD-JWT VC
+        - VCDM 1.1
+        - VCDM 2.0
+        - x509
+    validations:
+      required: false
+  - type: dropdown
+    id: signingAlgorithms
+    attributes:
+      label: Signing Algorithms
+      description: Supported signing algorithms. Each entry is an id of data/signing-algorithms or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - BBS+ with public key binding
+        - BoundBBS+
+        - CL
+        - Coconut
+        - ECDSA
+        - EdDSA
+        - ML-DSA
+        - PS
+        - RSA
+        - Schnorr
+    validations:
+      required: false
+  - type: dropdown
+    id: keyManagements
+    attributes:
+      label: Key Managements
+      description: Supported key managements. Each entry is an id of data/key-managements or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - .well-known/jwt-issuer
+        - cose key
+        - credential as secret
+        - did:cheqd
+        - did:dyne
+        - did:ebsi
+        - did:hsm
+        - did:indy
+        - did:ion (long form)
+        - did:ion (short form)
+        - did:jwk
+        - did:keri
+        - did:key
+        - did:peer
+        - did:polygon
+        - did:web
+        - did:webvh
+        - jwks_uri
+        - JWT VC Issuer Metadata
+        - link secrets
+        - pub key in X.509 cert
+        - raw public keys (jwk)
+        - raw public keys (none jwk)
+    validations:
+      required: false
+  - type: dropdown
+    id: statusManagements
+    attributes:
+      label: Status Managements
+      description: Supported status managements. Each entry is an id of data/status-managements or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - BBF18-cryptographic accumulator based on RSA
+        - Bitstring Status List
+        - CRL - certificate revocation list
+        - Indy Revocation
+        - JWT/CWT status list
+        - medium-term expiration
+        - Non-Revocation Token
+        - RSA-B - cryptographic accumulator based on RSA
+        - short-term expiration
+        - SLTD database (travel and identity documents)
+        - Status List 2021
+        - Token Status List (TSL)
+        - Validity Credential
+        - VB20 - cryptographic accumulator based on pairings
+    validations:
+      required: false
+  - type: dropdown
+    id: issuanceProtocols
+    attributes:
+      label: Issuance Protocols
+      description: Supported issuance protocols. Each entry is an id of data/issuance-protocols or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - ACDC
+        - Coconut
+        - ISO 23220-3
+        - Issue Credential v1
+        - Issue Credential v2
+        - Issue Credential v3
+        - OpenID4VCI
+    validations:
+      required: false
+  - type: dropdown
+    id: presentationProtocols
+    attributes:
+      label: Presentation Protocols
+      description: Supported presentation protocols. Each entry is an id of data/presentation-protocols or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - ISO/IEC 18013-5 (proximity)
+        - ISO/IEC 18013-7 (remote)
+        - OpenID4VP
+        - Present Proof v1.0
+        - Present Proof v2
+        - Presentation Exchange v1
+        - W3C Digital Credentials API
+    validations:
+      required: false
+  - type: dropdown
+    id: trustManagements
+    attributes:
+      label: Trust Managements
+      description: Supported trust managements. Each entry is an id of data/trust-managements or an object { id, version, note, evidence }.
+      multiple: true
+      options:
+        - EBSI Trust Registries
+        - IRMA (Yivi) Schemes
+        - List of Trusted Entities (LoTE)
+        - List of Trusted Lists (LoTL)
+        - OpenID Connect Federation
+        - TRAIN
+        - Trusted Lists
+        - Verified issuer certificate authority list (VICAL)
+        - Verifier knows Issuers
+        - X.509 certificates
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The information is correct to the best of my knowledge and I agree that it is published under the license of this repository.
+          required: true

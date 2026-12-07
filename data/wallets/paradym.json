@@ -1,20 +1,60 @@
 {
-  "$schema": "../../schemas/wallet.json",
-  "capability": ["issuer", "verifier"],
-  "company": "Animo Solutions",
-  "contact": "ana@paradym.id",
-  "credentialFormats": ["AnonCred", "SD-JWT VC", "MDOC"],
-  "issuanceProtocols": ["OpenID4VCI", "Issue Credential v2"],
-  "keyManagements": ["did:jwk", "did:key", "did:web", "did:cheqd", "did:webvh"],
-  "logo": "logos/paradym-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Paradym",
-  "openSource": false,
-  "presentationProtocols": ["OpenID4VP", "Present Proof v2"],
-  "signingAlgorithms": ["EdDSA", "ECDSA"],
-  "statusManagements": ["Token Status List (TSL)", "Indy Revocation"],
-  "dependencies": ["credo", "sd-jwt-js"],
-  "credentialProfiles": ["DIIP", "HAIP", "ISO mDL", "SD-JWT VCs (w/ X.509 for Issuers)", "AnonCreds with did:cheqd", "AnonCreds with did:web"],
+  "company": "Animo Solutions",
+  "urlWebsite": "https://paradym.id",
+  "logo": "logos/paradym-wallet.png",
+  "contact": "ana@paradym.id",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "trustManagements": ["Trusted Lists", "Verifier knows Issuers", "X.509 certificates"],
-  "urlWebsite": "https://paradym.id"
+  "openSource": false,
+  "dependencies": [
+    "credo",
+    "sd-jwt-js"
+  ],
+  "lastReviewed": "2026-07-26",
+  "credentialProfiles": [
+    "diip",
+    "haip",
+    "iso-mdl",
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "anoncreds-with-did-cheqd",
+    "anoncreds-with-did-web"
+  ],
+  "credentialFormats": [
+    "anoncred",
+    "sd-jwt-vc",
+    "mdoc"
+  ],
+  "signingAlgorithms": [
+    "eddsa",
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "did-cheqd",
+    "did-webvh"
+  ],
+  "statusManagements": [
+    "token-status-list-tsl",
+    "indy-revocation"
+  ],
+  "issuanceProtocols": [
+    "openid4vci",
+    "issue-credential-v2"
+  ],
+  "presentationProtocols": [
+    "openid4vp",
+    "present-proof-v2"
+  ],
+  "trustManagements": [
+    "trusted-lists",
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

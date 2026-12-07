@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:dyne",
+  "implementationSupport": "https://forkbomb.solutions/component/w3c-did-federate-service/",
+  "iprPolicy": "GNU Affero General Public License v3.0",
+  "specification": "https://dyne.org/W3C-DID/",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "git"
+  },
+  "keyRotation": false,
+  "keyHistory": true,
+  "party": [
+    "holder",
+    "issuer"
+  ]
+}

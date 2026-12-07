@@ -1,12 +1,19 @@
 {
-  "capability": ["holder"],
-  "company": "Northern Block",
-  "contact": "info@northernblock.io",
-  "logo": "logos/orbit-edge-wallet.webp",
+  "$schema": "../../schemas/wallets.json",
   "name": "Orbit Edge Wallet",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Northern Block",
+  "urlWebsite": "https://northernblock.io/orbit-edge-wallet/",
+  "logo": "logos/orbit-edge-wallet.webp",
+  "contact": "info@northernblock.io",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "urlAppStore": "https://apps.apple.com/us/app/orbit-edge/id1508037063",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.northernblock",
-  "urlWebsite": "https://northernblock.io/orbit-edge-wallet/"
+  "lastReviewed": "2025-09-08"
 }

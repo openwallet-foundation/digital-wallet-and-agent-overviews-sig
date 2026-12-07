@@ -1,46 +1,46 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "Governikus Wallet Adapter",
+  "company": "Governikus",
+  "companyUrl": "https://www.governikus.de",
+  "urlWebsite": "https://www.governikus.de/loesungen/themen/eudi-wallet/",
+  "logo": "https://www.governikus.de/wp-content/uploads/2022/08/logo-governikus.png",
   "capability": [
     "issuer",
     "verifier"
   ],
   "executionEnvironment": "cloud",
-  "operatorModel": [],
-  "name": "Governikus Wallet Adapter",
-  "logo": "https://www.governikus.de/wp-content/uploads/2022/08/logo-governikus.png",
-  "company": "Governikus",
-  "companyUrl": "https://www.governikus.de",
-  "urlWebsite": "https://www.governikus.de/loesungen/themen/eudi-wallet/",
   "openSource": false,
   "license": "German IT Planning Council (Government) and Commercial License (Other Sectors)",
+  "lastReviewed": "2026-08-12",
   "credentialProfiles": [
-    "HAIP",
-    "SD-JWT VCs (w/ X.509 for Issuers)"
+    "haip",
+    "sd-jwt-vcs-w-x-509-for-issuers"
   ],
   "credentialFormats": [
-    "SD-JWT VC"
-  ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
-  ],
-  "keyManagements": [
-    ".well-known/jwt-issuer",
-    "pub key in X.509 cert"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
+    "sd-jwt-vc"
   ],
   "signingAlgorithms": [
-    "ECDSA",
-    "EdDSA",
-    "PS",
-    "RSA"
+    "ecdsa",
+    "eddsa",
+    "ps",
+    "rsa"
+  ],
+  "keyManagements": [
+    "well-known-jwt-issuer",
+    "pub-key-in-x-509-cert"
   ],
   "statusManagements": [
-    "Token Status List (TSL)"
+    "token-status-list-tsl"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
   ],
   "trustManagements": [
-    "Trusted Lists",
-    "X.509 certificates"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "trusted-lists",
+    "x-509-certificates"
+  ]
 }

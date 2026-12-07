@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/trust-managements.json",
+  "name": "TRAIN",
+  "implementationSupport": "https://gitlab.cc-asp.fraunhofer.de/train",
+  "iprPolicy": "Apache 2.0",
+  "standardization": "none",
+  "specification": "none",
+  "description": "Uses DNS records and ETSI Trusted Lists for trust management, developed in the EU Project NGI ESSIF-Lab, https://train.trust-scheme.de/info/"
+}

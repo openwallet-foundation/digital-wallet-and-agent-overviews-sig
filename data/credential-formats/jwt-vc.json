@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "JWT-VC",
+  "richSchemasSemantic": false,
+  "cryptoAgility": true,
+  "selectiveDisclosure": false,
+  "predicates": false
+}

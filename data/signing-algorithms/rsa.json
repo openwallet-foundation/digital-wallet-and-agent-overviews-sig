@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/signing-algorithms.json",
+  "name": "RSA",
+  "implementationSupport": "many mature implementations",
+  "governmentRecognition": {
+    "value": true,
+    "description": "but support is fading"
+  },
+  "hardwareSupport": true,
+  "unlinkability": false,
+  "securityStrength": "2048 / 3072 / 4096 (scales bad)",
+  "postQuantumSecurity": false
+}

@@ -1,14 +1,48 @@
 .container {
-  max-height: calc(100vh - 113px);
+  max-height: calc(100vh - 210px);
   overflow: auto;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.title h2 {
+  margin: 8px 0 0 0;
+}
+
+.description {
+  font-size: small;
+  opacity: 0.7;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .mat-mdc-table-sticky-border-elem-left {
   border-right: 1px solid #e0e0e0;
 }
 
-.highlight {
-  background-color: #ececec;
+.mat-mdc-cell {
+  max-width: 400px;
+}
+
+.status {
+  margin-left: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #eee;
 }
 
 .mat-mdc-paginator {

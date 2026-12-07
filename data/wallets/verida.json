@@ -1,11 +1,18 @@
 {
-  "capability": ["holder"],
-  "company": "Verida",
-  "logo": "logos/verida.svg",
+  "$schema": "../../schemas/wallets.json",
   "name": "Verida Wallet",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Verida",
+  "urlWebsite": "https://www.verida.io/",
+  "logo": "logos/verida.svg",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "urlAppStore": "https://apps.apple.com/tr/app/verida-wallet/id1546599632",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=io.verida.vault",
-  "urlWebsite": "https://www.verida.io/"
+  "lastReviewed": "2025-09-08"
 }

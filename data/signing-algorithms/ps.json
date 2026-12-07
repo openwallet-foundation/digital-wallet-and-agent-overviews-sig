@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/signing-algorithms.json",
+  "name": "PS",
+  "implementationSupport": "Hyperledger Anoncreds, https://github.com/hyperledger/anoncreds-v2-rs ",
+  "specification": "PS-Signatures of there own do not have a formal specification, that is included in Anoncreds-V2",
+  "standardization": "none",
+  "governmentRecognition": {
+    "value": false,
+    "description": "not acknowledged (independent crypto analysis published)"
+  },
+  "performance": "medium, faster than CL, slower than Schnorr, single-digit milliseconds for all operations, even in a threshold decentralized setting",
+  "hardwareSupport": false,
+  "unlinkability": true,
+  "postQuantumSecurity": false
+}

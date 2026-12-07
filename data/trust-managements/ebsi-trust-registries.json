@@ -1,0 +1,5 @@
+{
+  "$schema": "../../schemas/trust-managements.json",
+  "name": "EBSI Trust Registries",
+  "description": "Ledger-anchored trust registries"
+}

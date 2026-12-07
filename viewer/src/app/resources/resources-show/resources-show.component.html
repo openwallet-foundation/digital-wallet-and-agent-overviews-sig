@@ -1,36 +1,96 @@
-@if (resource) {
+@if (category && entry) {
   <div class="content">
     <mat-card>
-      <mat-card-header fxLayout="row" fxLayoutAlign="space-between center">
-        <mat-card-title>{{ res!['Name'] }}</mat-card-title>
-        <button mat-icon-button routerLink="../">
-          <mat-icon>arrow_back_ios</mat-icon>
-        </button>
+      <mat-card-header>
+        <mat-card-title>
+          {{ entry.name }}
+          @if (entry.status !== 'current') {
+            <span class="status">{{ entry.status }}</span>
+          }
+        </mat-card-title>
+        <mat-card-subtitle>
+          <a [routerLink]="category.route">{{ category.titlePlural }}</a>
+        </mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <mat-list>
-          @for (value of values; track value) {
-            <mat-list-item>
-              <div matListItemTitle>
-                <b>{{ value.key }}</b>
-                <button mat-icon-button [routerLink]="getDefinitionLink(resource, value.key)">
-                  <mat-icon>info</mat-icon>
-                </button>
-              </div>
-              @if (value.type === 'text') {
-                <div matListItemLine>
-                  <span>{{ value.value }}</span>
-                </div>
-              }
-              @if (value.type === 'link') {
-                <div matListItemLine>
-                  <a [href]="value.value" target="_blank">{{ value.value }}</a>
-                </div>
-              }
-            </mat-list-item>
+        @if (entry.supersededBy && supersededByField) {
+          <p class="notice">
+            <mat-icon inline>info</mat-icon> Superseded by
+            <app-field-value
+              [field]="supersededByField"
+              [value]="entry.supersededBy"
+            ></app-field-value>
+          </p>
+        }
+        <dl>
+          @for (field of fields; track field.key) {
+            <dt>
+              {{ field.title }}
+              <a
+                mat-icon-button
+                class="info"
+                [routerLink]="definitionLink(field)"
+                [matTooltip]="field.description ?? ''"
+                aria-label="Definition"
+                ><mat-icon inline>info</mat-icon></a
+              >
+            </dt>
+            <dd><app-field-value [field]="field" [value]="entry[field.key]"></app-field-value></dd>
           }
-        </mat-list>
+        </dl>
+
+        @for (ref of referenced; track ref.field.key) {
+          <mat-divider></mat-divider>
+          <h3>
+            {{ ref.field.title }}:
+            <a [routerLink]="[ref.category.route, ref.entry.id]">{{ ref.entry.name }}</a>
+          </h3>
+          <dl>
+            @for (field of catalog.detailFields(ref.category); track field.key) {
+              @if (ref.entry[field.key] !== undefined) {
+                <dt>{{ field.title }}</dt>
+                <dd>
+                  <app-field-value [field]="field" [value]="ref.entry[field.key]"></app-field-value>
+                </dd>
+              }
+            }
+          </dl>
+        }
+
+        @if (referencedBy.length) {
+          <mat-divider></mat-divider>
+          <h3>Used by</h3>
+          <ul>
+            @for (ref of referencedBy; track ref.entry.id + ref.field.key) {
+              <li>
+                <a [routerLink]="[ref.category.route, ref.entry.id]">{{ ref.entry.name }}</a>
+                ({{ ref.category.title }}, {{ ref.field.title }})
+              </li>
+            }
+          </ul>
+        }
+
+        <mat-divider></mat-divider>
+        <h3>Supported by {{ directWallets.length + impliedWallets.length }} wallets and agents</h3>
+        <div class="wallets">
+          @for (wallet of directWallets; track wallet.id) {
+            <a [routerLink]="['/wallets', wallet.id]">{{ wallet.name }}</a>
+          }
+          @for (wallet of impliedWallets; track wallet.id) {
+            <a
+              class="implied"
+              [routerLink]="['/wallets', wallet.id]"
+              matTooltip="implied by a supported credential profile"
+              >{{ wallet.name }}</a
+            >
+          }
+        </div>
       </mat-card-content>
+      <mat-card-actions align="end">
+        <a mat-button [href]="entry['editUrl']" target="_blank" rel="noopener">
+          <mat-icon>edit</mat-icon> Suggest a change
+        </a>
+      </mat-card-actions>
     </mat-card>
   </div>
 }

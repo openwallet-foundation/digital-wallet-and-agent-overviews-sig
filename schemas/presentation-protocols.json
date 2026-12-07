@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/main/schemas/presentation-protocols.json",
+  "$comment": "GENERATED from config/overview.yaml by `cd viewer && npm run data`. Do not edit by hand.",
+  "title": "Presentation Protocol",
+  "description": "Protocol or API used to request and present credentials to a verifier.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema, enables validation in editors"
+    },
+    "name": {
+      "title": "Name",
+      "description": "Human readable name. The id of an entry is its file name (lowercase, dash separated).",
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "title": "Status",
+      "description": "Lifecycle status of this technology. Superseded or deprecated entries stay listed for reference.",
+      "type": "string",
+      "enum": [
+        "current",
+        "superseded",
+        "deprecated"
+      ]
+    },
+    "supersededBy": {
+      "title": "Superseded by",
+      "description": "The entry that replaces this one.",
+      "type": "string",
+      "enum": [
+        "iso-18013-5",
+        "iso-18013-7",
+        "openid4vp",
+        "present-proof-v1-0",
+        "present-proof-v2",
+        "presentation-exchange-v1",
+        "w3c-digital-credentials-api"
+      ]
+    },
+    "specification": {
+      "title": "Specification",
+      "description": "Where is it specified? Ideally a link to the specification.",
+      "type": "string",
+      "minLength": 1
+    },
+    "standardization": {
+      "title": "Standardization (Body, Process)",
+      "description": "Under which standardization body and which standards track/status is it standardized?",
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "title": "Channel",
+      "description": "Whether the protocol is used remotely (over the internet) or in proximity (e.g. NFC, BLE, QR).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "remote",
+          "proximity"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/status-managements.json",
+  "name": "BBF18-cryptographic accumulator based on RSA",
+  "governmentRecognition": false,
+  "category": "Accumulator",
+  "observability": false
+}

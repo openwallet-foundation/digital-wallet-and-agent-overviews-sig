@@ -1,19 +1,36 @@
 {
-  "capability": ["holder"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "Cleverbase Wallet",
   "company": "Cleverbase",
   "companyUrl": "https://cleverbase.com/en/",
-  "credentialFormats": ["x509", "JWT"],
-  "contact": "klantenservice@cleverbase.com",
-  "issuanceProtocols": ["OpenID4VCI"],
+  "urlWebsite": "https://cleverbase.com/en/products/cleverbase-wallet/",
   "logo": "logos/vidua.png",
-  "name": "Cleverbase Wallet",
+  "contact": "klantenservice@cleverbase.com",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "portability": false,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["ECDSA", "RSA"],
-  "executionEnvironment": "edge",
   "urlAppStore": "https://apps.apple.com/app/cleverbase/id6443842104",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=nl.vidua.wallet",
-  "urlWebsite": "https://cleverbase.com/en/products/cleverbase-wallet/"
+  "lastReviewed": "2026-12-07",
+  "credentialFormats": [
+    "x509",
+    "jwt"
+  ],
+  "signingAlgorithms": [
+    "ecdsa",
+    "rsa"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

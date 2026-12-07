@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "IRMA (Yivi) wallet",
+  "description": "https://dominoweb.draco.res.ibm.com/reports/rz3730_revised.pdf",
+  "credentialFormat": "idemix-attribute-based-credential",
+  "signingAlgorithm": "cl",
+  "statusManagement": "rsa-b-cryptographic-accumulator-based-on-rsa",
+  "keyManagementIssuer": "raw-public-keys-none-jwk",
+  "keyManagementHolder": "link-secrets",
+  "trustManagement": "irma-yivi-schemes"
+}

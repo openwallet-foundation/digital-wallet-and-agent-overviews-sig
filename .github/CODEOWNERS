@@ -1,0 +1,9 @@
+# The data model and tooling are owned by the maintainers (see MAINTAINERS.md).
+/config/   @cre8 @samuelmr
+/schemas/  @cre8 @samuelmr
+/viewer/   @cre8 @samuelmr
+/.github/  @cre8 @samuelmr
+
+# Vendors can own their own entries, so they are asked to review changes to them.
+# Add a line for your file in your pull request, for example:
+# /data/wallets/my-wallet.json  @my-github-handle

@@ -1,0 +1,5 @@
+{
+  "$schema": "../../schemas/issuance-protocols.json",
+  "name": "Coconut",
+  "specification": "https://arxiv.org/pdf/1802.07344"
+}

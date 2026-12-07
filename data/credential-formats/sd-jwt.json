@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "SD-JWT",
+  "implementationSupport": "https://github.com/oauthstuff/draft-selective-disclosure-jwt#implementations",
+  "iprPolicy": "https://trustee.ietf.org/documents/trust-legal-provisions/",
+  "specification": "https://datatracker.ietf.org/doc/draft-ietf-oauth-selective-disclosure-jwt/",
+  "standardization": "IETF (OAuth WG)",
+  "encodingScheme": "JSON, JSON-LD",
+  "richSchemasSemantic": false,
+  "cryptoAgility": true,
+  "selectiveDisclosure": {
+    "value": true,
+    "description": "salted hashes"
+  },
+  "predicates": false
+}

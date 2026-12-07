@@ -1,12 +1,19 @@
 {
-  "capability": ["holder"],
-  "company": "Dock",
-  "contact": "marketing@dock.io",
-  "downloadSource": "https://github.com/docknetwork/universal-wallet",
+  "$schema": "../../schemas/wallets.json",
   "name": "Dock Wallet",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Dock",
+  "urlWebsite": "https://www.dock.io/dock-wallet-app",
+  "contact": "marketing@dock.io",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "downloadSource": "https://github.com/docknetwork/universal-wallet",
   "urlAppStore": "https://apps.apple.com/ph/app/dock-wallet/id1565227368",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.dockapp",
-  "urlWebsite": "https://www.dock.io/dock-wallet-app"
+  "lastReviewed": "2025-09-08"
 }

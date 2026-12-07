@@ -1,12 +1,21 @@
 {
-  "capability": ["holder", "issuer", "verifier"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "Endorser Mobile",
   "company": "Community Cred",
   "companyUrl": "https://communitycred.org/",
+  "urlWebsite": "https://endorser.ch/",
   "contact": "info@communitycred.org",
-  "name": "Endorser Mobile",
-  "$schema": "../../schemas/wallet.json",
+  "capability": [
+    "holder",
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "urlAppStore": "https://apps.apple.com/us/app/endorser-mobile/id1556368693",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ch.endorser.mobile",
-  "urlWebsite": "https://endorser.ch/"
+  "lastReviewed": "2025-09-08"
 }

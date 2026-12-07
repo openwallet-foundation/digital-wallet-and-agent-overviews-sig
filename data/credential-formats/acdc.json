@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "ACDC",
+  "specification": "https://trustoverip.github.io/tswg-acdc-specification/",
+  "encodingScheme": "CESR",
+  "richSchemasSemantic": false,
+  "cryptoAgility": true,
+  "selectiveDisclosure": true,
+  "predicates": false
+}

@@ -1,7 +1,5 @@
 @if (wallet) {
   <div class="content" fxLayout="column" fxLayoutGap="16px">
-    <!--   <a mat-icon-button routerLink="../"><mat-icon>arrow_back_ios</mat-icon></a>
-    -->
     <div
       class="wallet"
       fxLayout="row"
@@ -9,51 +7,75 @@
       fxLayoutAlign="space-between center"
     >
       <div>
-        <h1>{{ wallet.name }}</h1>
+        <h1>
+          {{ wallet.name }}
+          @if (wallet.status !== 'active') {
+            <span class="status">{{ wallet.status }}</span>
+          }
+        </h1>
         <div fxLayout="row" fxLayoutGap="16px">
           @if (wallet.companyUrl || getSupport(wallet.contact)) {
             <a
               class="company"
               target="_blank"
+              rel="noopener"
               [href]="wallet.companyUrl ?? getSupport(wallet.contact)"
               >{{ wallet.company }}</a
             >
           } @else {
             <span class="company">{{ wallet.company }}</span>
           }
+          @if (wallet.contact) {
+            <a [href]="getSupport(wallet.contact)" target="_blank" rel="noopener">Contact</a>
+          }
         </div>
         <br />
         <div fxLayout="row" fxLayoutGap="16px">
           @if (wallet.urlWebsite) {
-            <a mat-flat-button target="_blank" [href]="wallet.urlWebsite">Website</a>
+            <a mat-flat-button target="_blank" rel="noopener" [href]="wallet.urlWebsite">Website</a>
           }
           <button mat-button (click)="share()">
             <mat-icon>share</mat-icon>
             Share
           </button>
+          <a mat-button [href]="wallet.editUrl" target="_blank" rel="noopener">
+            <mat-icon>edit</mat-icon>
+            Suggest a change
+          </a>
         </div>
+        @if (isStale()) {
+          <div class="notice" fxLayout="row" fxLayoutGap="8px" fxLayoutAlign="start center">
+            <mat-icon>history</mat-icon>
+            <span
+              >This entry was last reviewed on {{ wallet.lastReviewed }} and may be outdated. If you
+              maintain it, please
+              <a [href]="wallet.editUrl" target="_blank" rel="noopener">review it</a> and update
+              <code>lastReviewed</code>.</span
+            >
+          </div>
+        }
         @if (invalid) {
-          <div fxLayout="row" fxLayoutGap="16px" fxLayoutAlign="start center">
+          <div class="notice" fxLayout="row" fxLayoutGap="8px" fxLayoutAlign="start center">
             <mat-icon>warning</mat-icon>
-            <p>Entry is not valid: {{ invalid }}</p>
+            <span>Broken links found: {{ invalid }}</span>
           </div>
         }
         <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
           @if (wallet.urlGooglePlayStore) {
-            <a [href]="wallet.urlGooglePlayStore" target="_blank"
+            <a [href]="wallet.urlGooglePlayStore" target="_blank" rel="noopener"
               ><img src="assets/google-play-badge.svg" alt="Google Play Store" width="150px"
             /></a>
           }
           @if (wallet.urlAppStore) {
-            <a [href]="wallet.urlAppStore" target="_blank"
-              ><img src="assets/app-store-badge.svg" alt="Google Play Store" width="150px"
+            <a [href]="wallet.urlAppStore" target="_blank" rel="noopener"
+              ><img src="assets/app-store-badge.svg" alt="Apple App Store" width="150px"
             /></a>
           }
         </div>
       </div>
-      @if (logoError) {
+      @if (logoError && wallet.logo) {
         <img
-          [src]="walletsService.getLogo(wallet.logo)"
+          [src]="catalog.logo(wallet.logo)"
           class="logo"
           alt="Logo of the wallet"
           (error)="logoError = false"
@@ -61,82 +83,50 @@
       }
     </div>
     <mat-divider></mat-divider>
-    <div fxLayout="row" fxLayoutAlign="space-between start">
-      <mat-list>
-        <mat-list-item [matTooltip]="walletsService.getTooltip('executionEnvironment')">
-          <div matListItemTitle><b>Execution Environment</b></div>
-          <span matListItemLine>{{ wallet.executionEnvironment ?? 'unknown' }}</span>
-        </mat-list-item>
-        <mat-list-item [matTooltip]="walletsService.getTooltip('capability')">
-          <div matListItemTitle><b>Capabilities</b></div>
-          <span matListItemLine>{{ wallet.capability?.join(', ') }}</span>
-        </mat-list-item>
-        <mat-list-item [matTooltip]="walletsService.getTooltip('operatorModel')">
-          <div matListItemTitle><b>Operator model</b></div>
-          <span matListItemLine>{{ wallet.operatorModel?.join(', ') || 'unknown' }}</span>
-        </mat-list-item>
-        <mat-list-item [matTooltip]="walletsService.getTooltip('portability')">
-          <div matListItemTitle><b>Portability</b></div>
-          <span matListItemLine>{{ wallet.portability ?? 'unknown' }}</span>
-        </mat-list-item>
-      </mat-list>
-      <mat-list>
-        <mat-list-item [matTooltip]="walletsService.getTooltip('openSource')">
-          <div matListItemTitle><b>Open Source</b></div>
-          @if (!wallet.downloadSource) {
-            <span matListItemLine>{{ wallet.openSource ?? 'unknown' }} </span>
-          } @else {
-            <a matListItemLine [href]="wallet.downloadSource">{{ wallet.downloadSource }}</a>
-          }
-        </mat-list-item>
-        <mat-list-item>
-          <div matListItemTitle [matTooltip]="walletsService.getTooltip('license')">
-            <b>License</b>
-          </div>
-          <span matListItemLine>{{ wallet.license ?? 'unknown' }}</span>
-        </mat-list-item>
-      </mat-list>
+    <div class="attributes">
+      @for (field of attributes; track field.key) {
+        <div class="attribute" [matTooltip]="field.description ?? ''" matTooltipPosition="above">
+          <div class="label">{{ field.title }}</div>
+          <app-field-value [field]="field" [value]="wallet[field.key]"></app-field-value>
+        </div>
+      }
     </div>
     <mat-divider></mat-divider>
-    <h2>Supported</h2>
-    <mat-list>
-      @for (resource of walletsService.resources; track resource) {
-        @if (wallet[resource.id]) {
-          <div>
-            <div mat-subheader>
-              {{ resource.name }}
-            </div>
-            @for (element of wallet[resource.id]; track element) {
-              <mat-list-item>
-                <a mat-button [href]="walletsService.getLink(resource.id, element)">{{
-                  element
-                }}</a>
-              </mat-list-item>
-            }
-            <mat-divider></mat-divider>
+    <h2>Supported technologies</h2>
+    <p class="hint">
+      Entries in <i>italics</i> are implied by a supported credential profile. Hover for details.
+    </p>
+    <div class="attributes">
+      @for (category of categories; track category.id) {
+        <div class="attribute">
+          <div class="label" [matTooltip]="category.description ?? ''">
+            <a [routerLink]="category.route">{{ category.titlePlural }}</a>
           </div>
-        }
-      }
-    </mat-list>
-    @if (walletsService.getCaseStudies(wallet)) {
-      <div fxLayout="column" fxLayoutGap="16px">
-        <h2>Case studies</h2>
-        <app-case-studies-list-embedded
-          [caseStudies]="walletsService.getCaseStudies(wallet)"
-        ></app-case-studies-list-embedded>
-        @if (walletsService.getDependencies(wallet)) {
-          <div fxLayout="column" fxLayoutGap="16px">
-            <h2>Dependencies</h2>
-            <app-dependency-list-embedded
-              [dependencies]="walletsService.getDependencies(wallet)"
-            ></app-dependency-list-embedded>
-            <mat-divider></mat-divider>
-          </div>
-        }
-        <div id="history">
-          <a mat-button [href]="wallet.commitHistory" target="_blank">Commit history</a>
+          <app-field-value
+            [field]="supportField(category)"
+            [value]="supported(category)"
+          ></app-field-value>
         </div>
-      </div>
+      }
+    </div>
+    @if (walletsService.getCaseStudies(wallet).length) {
+      <mat-divider></mat-divider>
+      <h2>Case studies</h2>
+      <app-case-studies-list-embedded
+        [caseStudies]="walletsService.getCaseStudies(wallet)"
+      ></app-case-studies-list-embedded>
     }
+    @if (walletsService.getDependencies(wallet).length) {
+      <mat-divider></mat-divider>
+      <h2>Dependencies</h2>
+      <app-dependency-list-embedded
+        [dependencies]="walletsService.getDependencies(wallet)"
+      ></app-dependency-list-embedded>
+    }
+    <mat-divider></mat-divider>
+    <div id="history" fxLayout="row" fxLayoutGap="16px" fxLayoutAlign="start center">
+      <span>Last reviewed: {{ wallet.lastReviewed }}</span>
+      <a mat-button [href]="wallet.commitHistory" target="_blank" rel="noopener">Commit history</a>
+    </div>
   </div>
 }

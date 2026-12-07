@@ -1,40 +1,41 @@
 {
-    "capability": [
-        "holder"
-    ],
-    "executionEnvironment": "edge",
-    "name": "YourD Connect",
-    "logo": "https://cdn.yourd.xyz/yourDLogo.png",
-    "company": "YourD",
-    "companyUrl": "https://www.yourd.xyz",
-    "urlWebsite": "https://www.yourd.xyz/yourd_app",
-    "openSource": false,
-    "portability": true,
-    "credentialProfiles": [
-        "EBSI",
-        "DIIP",
-        "SD-JWT VCs (w/ X.509 for Issuers)"
-    ],
-    "credentialFormats": [
-        "JWT-VC",
-        "LDP-VC",
-        "SD-JWT VC"
-    ],
-    "keyManagements": [
-        "did:key",
-        "did:cheqd",
-        "did:web",
-        "did:jwk"
-    ],
-    "issuanceProtocols": [
-        "OpenID4VCI"
-    ],
-    "presentationProtocols": [
-        "OpenID4VP"
-    ],
-    "signingAlgorithms": [
-        "ECDSA",
-        "EdDSA"
-    ],
-    "$schema": "../../schemas/wallet.json"
+  "$schema": "../../schemas/wallets.json",
+  "name": "YourD Connect",
+  "company": "YourD",
+  "companyUrl": "https://www.yourd.xyz",
+  "urlWebsite": "https://www.yourd.xyz/yourd_app",
+  "logo": "https://cdn.yourd.xyz/yourDLogo.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "openSource": false,
+  "portability": true,
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "ebsi",
+    "diip",
+    "sd-jwt-vcs-w-x-509-for-issuers"
+  ],
+  "credentialFormats": [
+    "jwt-vc",
+    "ldp-vc",
+    "sd-jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-key",
+    "did-cheqd",
+    "did-web",
+    "did-jwk"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

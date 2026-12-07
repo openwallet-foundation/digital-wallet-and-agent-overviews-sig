@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "Gordian Envelope",
+  "implementationSupport": "command-line MVP https://github.com/BlockchainCommons/envelope-cli-swift",
+  "iprPolicy": "SPDI:BSD-2-Clause-Patent https://spdx.org/licenses/BSD-2-Clause-Patent.html",
+  "specification": "https://github.com/BlockchainCommons/BCSwiftSecureComponents",
+  "standardization": "IETF (for CBOR registration) W3C (for did method and alternative DID document and credentials data format)",
+  "encodingScheme": "CBOR",
+  "richSchemasSemantic": false,
+  "cryptoAgility": true,
+  "selectiveDisclosure": {
+    "value": true,
+    "description": "hash-inclusion proof, optional salts"
+  },
+  "predicates": false
+}

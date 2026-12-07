@@ -1,5 +1,0 @@
-{
-  "$schema": "../../schemas/status-algorithm.json",
-  "Name": "SLTD database (travel and identity documents)",
-  "Category": "Deny-List"
-}

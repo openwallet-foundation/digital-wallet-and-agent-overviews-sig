@@ -1,60 +1,64 @@
 {
-  "capability": [
-    "holder"
-  ],
-  "operatorModel": [],
-  "executionEnvironment": "edge",
-  "logo": "https://wallet-demo.namirial.com/static/img/namirial-wallet-logo-no-background-.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Namirial Wallet",
   "company": "Namirial S.p.A.",
   "companyUrl": "https://www.namirial.com",
   "urlWebsite": "https://www.namirial.com/en/wallet/",
-  "urlAppStore": "https://apps.apple.com/it/app/namirial-wallet/id6739498969",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.namirial.wallet",
+  "logo": "https://wallet-demo.namirial.com/static/img/namirial-wallet-logo-no-background-.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "portability": false,
+  "urlAppStore": "https://apps.apple.com/it/app/namirial-wallet/id6739498969",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.namirial.wallet",
+  "lastReviewed": "2026-08-07",
   "credentialProfiles": [
-    "HAIP",
-    "ICAO DTC",
-    "ISO mDL",
-    "JSON-LD Verifiable Credentials with secp256k1",
-    "JWT VC Presentation Profile",
-    "SD-JWT VCs (w/ X.509 for Issuers)"
+    "haip",
+    "icao-dtc",
+    "iso-mdl",
+    "json-ld-verifiable-credentials-with-secp256k1",
+    "jwt-vc-presentation-profile",
+    "sd-jwt-vcs-w-x-509-for-issuers"
   ],
   "credentialFormats": [
-    "ICAO DTC",
-    "JWT-VC",
-    "JWT",
-    "LDP-VC",
-    "MDOC",
-    "SD-JWT VC",
-    "SD-JWT",
-    "VCDM 1.1"
-  ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
-  ],
-  "keyManagements": [
-    ".well-known/jwt-issuer",
-    "cose key",
-    "did:jwk",
-    "did:key",
-    "did:web",
-    "jwks_uri",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
+    "icao-dtc",
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "mdoc",
+    "sd-jwt-vc",
+    "sd-jwt",
+    "vcdm-1-1"
   ],
   "signingAlgorithms": [
-    "ECDSA"
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "well-known-jwt-issuer",
+    "cose-key",
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "jwks-uri",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk"
   ],
   "statusManagements": [
-    "Token Status List (TSL)"
+    "token-status-list-tsl"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
   ],
   "trustManagements": [
-    "X.509 certificates"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "x-509-certificates"
+  ]
 }

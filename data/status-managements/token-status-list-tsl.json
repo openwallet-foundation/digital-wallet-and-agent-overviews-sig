@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/status-managements.json",
+  "name": "Token Status List (TSL)",
+  "specification": "https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/",
+  "standardization": "IETF (OAuth WG)",
+  "governmentRecognition": false,
+  "category": "Bitstring",
+  "observability": true,
+  "traceability": {
+    "value": true,
+    "description": "potentially possible with malicious issuer by providing a revocation list with a single entry"
+  }
+}

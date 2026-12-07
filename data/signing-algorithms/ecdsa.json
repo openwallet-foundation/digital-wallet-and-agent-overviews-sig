@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/signing-algorithms.json",
+  "name": "ECDSA",
+  "implementationSupport": "many mature implementations",
+  "specification": "X9.62-2005",
+  "standardization": "ANSI",
+  "governmentRecognition": true,
+  "hardwareSupport": true,
+  "unlinkability": false,
+  "securityStrength": "256 / 384 / 512 bit",
+  "postQuantumSecurity": false
+}

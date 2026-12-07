@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:web",
+  "implementationSupport": "https://github.com/w3c-ccg/did-method-web",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "web server"
+  },
+  "keyRotation": true,
+  "keyHistory": false,
+  "party": [
+    "holder",
+    "issuer"
+  ]
+}

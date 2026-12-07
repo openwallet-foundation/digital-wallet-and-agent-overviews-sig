@@ -1,9 +1,12 @@
 {
-  "capability": ["holder"],
-  "company": "AceBlock",
+  "$schema": "../../schemas/wallets.json",
   "name": "AceID Wallet",
-  "$schema": "../../schemas/wallet.json",
-  "openSource": false,
+  "company": "AceBlock",
+  "urlWebsite": "https://www.aceblock.com/modules/aceid/",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://www.aceblock.com/modules/aceid/"
+  "openSource": false,
+  "lastReviewed": "2025-09-08"
 }

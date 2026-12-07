@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/status-managements.json",
+  "name": "Indy Revocation",
+  "implementationSupport": "Indy SDK",
+  "standardization": "AnonCreds",
+  "governmentRecognition": false,
+  "category": "Accumulator",
+  "observability": false,
+  "scalability": {
+    "value": false,
+    "description": "limitations by accumulator size"
+  }
+}

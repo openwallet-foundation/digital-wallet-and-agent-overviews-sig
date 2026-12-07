@@ -1,26 +1,44 @@
 {
-    "capability": ["holder", "verifier"],
-    "name": "Authbound Wallet",
-    "logo": "https://www.google.com/s2/favicons?domain=authbound.io&sz=128",
-    "company": "Authbound",
-    "companyUrl": "https://authbound.io",
-    "contact": "info@authbound.io",
-    "urlWebsite": "https://authbound.io",
-    "openSource": true,
-    "downloadSource": "https://github.com/Authbound/eudi-app-android-wallet",
-    "license": "EUPL-1.2",
-    "executionEnvironment": "edge",
-    "credentialProfiles": [
-      "ISO mDL",
-      "SD-JWT VCs (w/ X.509 for Issuers)"
-    ],
-    "credentialFormats": ["MDOC", "SD-JWT VC"],
-    "issuanceProtocols": ["OpenID4VCI"],
-    "keyManagements": ["pub key in X.509 cert"],
-    "presentationProtocols": ["OpenID4VP"],
-    "signingAlgorithms": ["ECDSA"],
-    "statusManagements": ["JWT/CWT status list"],
-    "trustManagements": ["X.509 certificates"],
-    "$schema": "../../schemas/wallet.json"
-  }
-  
+  "$schema": "../../schemas/wallets.json",
+  "name": "Authbound Wallet",
+  "company": "Authbound",
+  "companyUrl": "https://authbound.io",
+  "urlWebsite": "https://authbound.io",
+  "logo": "https://www.google.com/s2/favicons?domain=authbound.io&sz=128",
+  "contact": "info@authbound.io",
+  "capability": [
+    "holder",
+    "verifier"
+  ],
+  "executionEnvironment": "edge",
+  "openSource": true,
+  "downloadSource": "https://github.com/Authbound/eudi-app-android-wallet",
+  "license": "EUPL-1.2",
+  "lastReviewed": "2026-02-18",
+  "credentialProfiles": [
+    "iso-mdl",
+    "sd-jwt-vcs-w-x-509-for-issuers"
+  ],
+  "credentialFormats": [
+    "mdoc",
+    "sd-jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "pub-key-in-x-509-cert"
+  ],
+  "statusManagements": [
+    "jwt-cwt-status-list"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "x-509-certificates"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/signing-algorithms.json",
+  "name": "CL",
+  "implementationSupport": "Hyperledger Ursa, https://github.com/privacybydesign/gabi ",
+  "specification": "CL-Signatures of there own do not have a formal specification, that is included in Anoncreds",
+  "standardization": "none",
+  "governmentRecognition": {
+    "value": false,
+    "description": "not acknowledged (independent crypto analysis published)"
+  },
+  "performance": "Ursa: up to 7 seconds for a validation and approximately 30 seconds for credential definition generation; IRMA (Yivi): both in less than a second",
+  "hardwareSupport": false,
+  "unlinkability": true,
+  "securityStrength": "equivalent to RSA2048",
+  "postQuantumSecurity": false
+}

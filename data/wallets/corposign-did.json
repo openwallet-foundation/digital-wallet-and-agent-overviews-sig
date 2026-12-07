@@ -1,10 +1,18 @@
 {
-  "capability": ["holder"],
-  "company": "Systems Integration Solutions",
-  "credentialProfiles": ["EBSI"],
-  "logo": "logos/corposign-did.svg",
+  "$schema": "../../schemas/wallets.json",
   "name": "CorpoSign DID",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Systems Integration Solutions",
+  "urlWebsite": "https://sis.lt/",
+  "logo": "logos/corposign-did.svg",
+  "capability": [
+    "holder"
+  ],
+  "platforms": [
+    "android"
+  ],
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=app.sis.mydid.net",
-  "urlWebsite": "https://sis.lt/"
+  "lastReviewed": "2024-10-28",
+  "credentialProfiles": [
+    "ebsi"
+  ]
 }

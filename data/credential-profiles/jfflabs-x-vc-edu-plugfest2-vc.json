@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "JFFLabs x VC-EDU PlugFest2 (VC)",
+  "status": "deprecated",
+  "description": "Interoperability profile used in the PlugFest2",
+  "credentialFormat": "jwt-vc",
+  "signingAlgorithm": "eddsa",
+  "keyManagementIssuer": "did-web",
+  "keyManagementHolder": "did-key"
+}

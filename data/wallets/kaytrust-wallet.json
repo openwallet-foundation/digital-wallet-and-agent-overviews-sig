@@ -1,13 +1,20 @@
 {
-  "capability": ["holder"],
-  "company": "KayTrust",
-  "contact": "did@emeal.nttdata.com",
-  "logo": "logos/kaytrust-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "KayTrust Wallet",
-  "openSource": false,
-  "$schema": "../../schemas/wallet.json",
+  "company": "KayTrust",
+  "urlWebsite": "https://kaytrust.id/",
+  "logo": "logos/kaytrust-wallet.png",
+  "contact": "did@emeal.nttdata.com",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
   "urlAppStore": "https://apps.apple.com/us/app/mytrust-wallet/id1477073898",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.everis.mytrust.app",
-  "urlWebsite": "https://kaytrust.id/"
+  "lastReviewed": "2025-09-08"
 }

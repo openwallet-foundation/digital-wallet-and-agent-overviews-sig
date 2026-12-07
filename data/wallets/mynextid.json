@@ -1,8 +1,13 @@
 {
-  "capability": ["issuer", "holder", "verifier"],
-  "company": "MyNextID",
-  "contact": "info@mynext.id",
+  "$schema": "../../schemas/wallets.json",
   "name": "MyNextID",
-  "$schema": "../../schemas/wallet.json",
-  "urlWebsite": "https://mynext.id/"
+  "company": "MyNextID",
+  "urlWebsite": "https://mynext.id/",
+  "contact": "info@mynext.id",
+  "capability": [
+    "issuer",
+    "holder",
+    "verifier"
+  ],
+  "lastReviewed": "2024-10-28"
 }

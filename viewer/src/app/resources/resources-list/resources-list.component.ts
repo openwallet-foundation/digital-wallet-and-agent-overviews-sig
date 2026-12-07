@@ -1,171 +1,177 @@
-import {
-  AfterViewInit,
-  Component,
-  ElementRef,
-  Input,
-  OnInit,
-  ViewChild,
-  inject,
-} from '@angular/core';
-import { MatSort } from '@angular/material/sort';
+import { AfterViewInit, Component, OnInit, ViewChild, inject } from '@angular/core';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
-import { MatChipInputEvent } from '@angular/material/chips';
-import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
-import { FormControl } from '@angular/forms';
-import { Observable, map, startWith } from 'rxjs';
-import { AppService } from '../../credential-profiles/app.service';
-import { Format, Resources } from '../../credential-profiles/resources';
-import { CommonModule } from '@angular/common';
-import { FormatPipe } from '../../credential-profiles/format.pipe';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { EncodeUriPipe } from '../../shared/encode-uri.pipe';
+import { MatButtonModule } from '@angular/material/button';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { CatalogService } from '../../catalog/catalog.service';
+import { Category, CategoryEntry, Field, Flag } from '../../catalog/catalog.types';
+import { FieldValueComponent } from '../../catalog/field-value.component';
+import { FlagFilterComponent, FlagFilterData } from '../flag-filter/flag-filter.component';
 
-export interface ColumnHeader {
-  header: string;
+export interface Column {
+  /** unique id: field key, or "<refField>.<field>" for fields of referenced entries */
+  id: string;
+  title: string;
   tooltip: string;
+  field: Field;
+  /** set for columns of referenced entries */
+  via?: Field;
 }
 
-type Res = keyof Resources;
+type Row = CategoryEntry & { wallets: number };
 
+/**
+ * Table of all entries of a technology category. Fields of referenced categories
+ * (e.g. the credential format of a credential profile) are added as extra columns.
+ */
 @Component({
   selector: 'app-resources-list',
   imports: [
-    CommonModule,
     MatTableModule,
+    MatSortModule,
     MatPaginatorModule,
-    FormatPipe,
     MatIconModule,
     MatTooltipModule,
+    MatButtonModule,
+    MatChipsModule,
+    MatSlideToggleModule,
     RouterModule,
-    EncodeUriPipe,
+    FieldValueComponent,
   ],
   templateUrl: './resources-list.component.html',
   styleUrls: ['./resources-list.component.scss'],
 })
 export class ResourcesListComponent implements OnInit, AfterViewInit {
   private route = inject(ActivatedRoute);
-  private appService = inject(AppService);
+  private router = inject(Router);
+  private dialog = inject(MatDialog);
+  catalog = inject(CatalogService);
 
-  @Input() data!: Format;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-
   @ViewChild(MatSort) sort!: MatSort;
-  selectedRowIndex = 2;
 
-  constructor() {
-    const resource: Res = decodeURIComponent(
-      this.route.snapshot.paramMap.get('resource') as string
-    ) as Res;
-    if (resource) {
-      this.data = this.appService.getFormat(resource);
-    }
-    this.route.params.subscribe(params => {
-      this.data = this.appService.getFormat(decodeURIComponent(params['resource']) as Res);
-      this.ngOnInit();
-      this.ngAfterViewInit();
+  category?: Category;
+  columns: Column[] = [];
+  displayedColumns: string[] = [];
+  dataSource = new MatTableDataSource<Row>();
+  /** ids of flag columns that must be true */
+  filter: string[] = [];
+  currentOnly = false;
+
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(params => {
+      const param = this.route.snapshot.data['category'] ?? params.get('category');
+      const category = this.catalog.category(param);
+      if (!category) {
+        this.router.navigate(['/']);
+        return;
+      }
+      if (!this.route.snapshot.data['category'] && category.id !== param) {
+        // legacy url, e.g. /resources/Credential%20Format
+        this.router.navigate([category.route], { replaceUrl: true });
+        return;
+      }
+      this.category = category;
+      this.filter = [];
+      this.buildColumns();
+      this.load();
     });
   }
 
-  dataSource = new MatTableDataSource<Record<string, string>>();
-  displayedColumns: string[] = [];
-
-  allColumns: string[] = [];
-  columns: ColumnHeader[] = [];
-  rowCtrl = new FormControl('');
-  filteredRows!: Observable<string[]>;
-  @ViewChild('rowInput') rowInput!: ElementRef<HTMLInputElement>;
-
-  async ngOnInit(): Promise<void> {
-    this.displayedColumns = this.getNames();
-    this.allColumns = this.getNames();
-    this.columns = this.getNames().map(key => ({
-      header: key,
-      tooltip: this.appService.getTooltip(this.data.structure.properties[key]),
-    }));
-    this.dataSource.data = Object.keys(this.data.values)
-      .filter(key => key !== 'structure')
-      .map(key => this.data.values[key]);
-
-    this.filteredRows = this.rowCtrl.valueChanges.pipe(
-      startWith(null),
-      map((row: string | null) =>
-        row
-          ? this._filter(row)
-          : this.allColumns.slice().filter(row => this.displayedColumns.indexOf(row) < 0)
-      )
-    );
-  }
-
   ngAfterViewInit(): void {
-    this.dataSource.sort = this.sort;
     this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+    this.dataSource.sortingDataAccessor = (row, id) => {
+      if (id === 'name') return row.name.toLowerCase();
+      if (id === 'wallets') return row.wallets;
+      const column = this.columns.find(c => c.id === id);
+      const value = column ? this.value(row, column) : undefined;
+      if (value === undefined || value === null) return '￰';
+      if (typeof value === 'object' && 'value' in (value as object)) {
+        return (value as { value: boolean }).value ? '0' : '1';
+      }
+      if (typeof value === 'boolean') return value ? '0' : '1';
+      return String(value).toLowerCase();
+    };
   }
 
-  private getNames(): string[] {
-    return Object.keys(this.data.structure.properties).filter(key => key !== '$schema');
-  }
-
-  jumpTo() {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      const rectRow = document.getElementById('jumpto')?.getBoundingClientRect();
-      const table = document.getElementById('table');
-      const rectTable = table?.getBoundingClientRect();
-      if (rectRow && table && rectTable) {
-        table.scrollTo({
-          left: 0,
-          top: rectRow?.y - rectTable?.y - 120,
-          behavior: 'smooth',
-        });
+  private buildColumns() {
+    const category = this.category!;
+    const columns: Column[] = [];
+    for (const field of this.catalog.detailFields(category)) {
+      columns.push({ id: field.key, title: field.title, tooltip: field.description ?? '', field });
+      const target = field.type === 'ref' ? this.catalog.category(field.to) : undefined;
+      if (target && target.id !== category.id) {
+        for (const sub of this.catalog.detailFields(target)) {
+          columns.push({
+            id: `${field.key}.${sub.key}`,
+            title: `${field.title} – ${sub.title}`,
+            tooltip: sub.description ?? '',
+            field: sub,
+            via: field,
+          });
+        }
       }
     }
+    this.columns = columns;
+    this.displayedColumns = ['name', ...columns.map(c => c.id), 'wallets'];
   }
 
-  isSelected(row: { Name: string }) {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (!id) return false;
-    return row.Name === id;
+  private load() {
+    const category = this.category!;
+    this.dataSource.data = this.catalog
+      .entries(category.id)
+      .filter(e => !this.currentOnly || e.status === 'current')
+      .map(e => ({ ...e, wallets: this.catalog.walletsSupporting(category.id, e.id).length }))
+      .filter(row =>
+        this.filter.every(id => {
+          const column = this.columns.find(c => c.id === id);
+          return column && this.catalog.flagValue(this.value(row, column) as Flag) === true;
+        })
+      );
   }
 
-  selected(event: MatAutocompleteSelectedEvent): void {
-    this.displayedColumns.push(event.option.viewValue);
-    this.rowInput.nativeElement.value = '';
-    this.rowCtrl.setValue(null);
+  value(row: CategoryEntry, column: Column): unknown {
+    if (!column.via) return row[column.field.key];
+    const ref = row[column.via.key] as string | undefined;
+    return ref ? this.catalog.entry(column.via.to!, ref)?.[column.field.key] : undefined;
   }
 
-  remove(value: string) {
-    this.displayedColumns = this.displayedColumns.filter(row => row !== value);
+  filterable(): Column[] {
+    return this.columns.filter(c => c.field.type === 'flag' || c.field.type === 'boolean');
   }
 
-  add(event: MatChipInputEvent): void {
-    const value = (event.value || '').trim();
-
-    // Add our row
-    if (value) {
-      this.displayedColumns.push(value);
-    }
-
-    // Clear the input value
-    event.chipInput.clear();
-
-    this.rowCtrl.setValue(null);
+  openFilter() {
+    this.dialog
+      .open<FlagFilterComponent, FlagFilterData, string[]>(FlagFilterComponent, {
+        data: { columns: this.filterable(), selected: this.filter },
+        minWidth: '400px',
+      })
+      .afterClosed()
+      .subscribe(selected => {
+        if (!selected) return;
+        this.filter = selected;
+        this.load();
+      });
   }
 
-  private _filter(value: string): string[] {
-    const filterValue = value.toLowerCase();
-
-    return this.allColumns
-      .filter(row => row.toLowerCase().includes(filterValue))
-      .filter(row => this.displayedColumns.indexOf(row) < 0);
+  removeFilter(id: string) {
+    this.filter = this.filter.filter(f => f !== id);
+    this.load();
   }
 
-  elementType(value: { Value: string; Description: string }) {
-    if (typeof value === 'undefined') return 'undefined';
-    if (typeof value === 'boolean') return 'icon';
-    if (typeof value.Value !== 'undefined') return 'icon-tooltip';
-    return '';
+  toggleCurrentOnly() {
+    this.currentOnly = !this.currentOnly;
+    this.load();
+  }
+
+  columnTitle(id: string) {
+    return this.columns.find(c => c.id === id)?.title ?? id;
   }
 }

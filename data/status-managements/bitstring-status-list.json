@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/status-managements.json",
+  "name": "Bitstring Status List",
+  "specification": "https://www.w3.org/TR/vc-bitstring-status-list/",
+  "standardization": "W3C VC WG",
+  "governmentRecognition": false,
+  "category": "Bitstring",
+  "observability": true,
+  "traceability": {
+    "value": true,
+    "description": "potentially possible with malicious issuer by providing a revocation list with a single entry"
+  }
+}

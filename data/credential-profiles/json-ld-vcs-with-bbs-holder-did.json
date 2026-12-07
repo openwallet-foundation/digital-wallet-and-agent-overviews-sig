@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "JSON-LD VCs with BBS (Holder DID)",
+  "description": "[Profile description goes here]",
+  "credentialFormat": "ldp-vc",
+  "signingAlgorithm": "bbs-plus-with-public-key-binding",
+  "statusManagement": "status-list-2021",
+  "keyManagementIssuer": "did-web",
+  "keyManagementHolder": "did-key"
+}

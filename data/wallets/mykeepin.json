@@ -1,13 +1,25 @@
 {
-  "capability": ["holder"],
-  "company": "Metadium Technology Inc",
-  "credentialFormats": ["JWT", "JWT-VC"],
-  "logo": "logos/mykeepin.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Wepublic",
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["ECDSA"],
-  "executionEnvironment": "edge",
+  "company": "Metadium Technology Inc",
   "urlWebsite": "https://metadium.com/Portfolio/DApp/Wallet",
+  "logo": "logos/mykeepin.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "urlAppStore": "https://apps.apple.com/kr/app/mykeepin-%EC%BD%94%EC%9D%B8%ED%94%8C%EB%9F%AC%EA%B7%B8-%EB%94%94%EC%A7%80%ED%84%B8-id/id1479166844",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.coinplug.mykeepin"
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.coinplug.mykeepin",
+  "lastReviewed": "2025-09-08",
+  "credentialFormats": [
+    "jwt",
+    "jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa"
+  ]
 }

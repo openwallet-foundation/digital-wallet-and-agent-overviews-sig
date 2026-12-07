@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "SD-JWT VCs (w/ X.509 for Issuers)",
+  "description": "[Profile description goes here]",
+  "credentialFormat": "sd-jwt-vc",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "jwt-cwt-status-list",
+  "keyManagementIssuer": "raw-public-keys-none-jwk",
+  "keyManagementHolder": "did-jwk",
+  "trustManagement": "x-509-certificates"
+}

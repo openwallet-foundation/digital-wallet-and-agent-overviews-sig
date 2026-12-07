@@ -1,16 +1,33 @@
 {
-  "capability": ["holder"],
-  "company": "Mattr Limited",
-  "credentialFormats": ["LDP-VC"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": ["did:key", "did:web"],
-  "logo": "logos/mattr-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "MATTR Showcase Wallet",
-  "openSource": false,
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["BBS+ with public key binding", "EdDSA"],
+  "company": "Mattr Limited",
+  "urlWebsite": "https://learn.mattr.global/tutorials/wallets/overview",
+  "logo": "logos/mattr-wallet.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
   "urlAppStore": "https://apps.apple.com/us/app/mattr-wallet/id1518660243",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=global.mattr.wallet",
-  "urlWebsite": "https://learn.mattr.global/tutorials/wallets/overview"
+  "lastReviewed": "2025-09-08",
+  "credentialFormats": [
+    "ldp-vc"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-key",
+    "did-web"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ]
 }

@@ -1,51 +1,52 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "Frosch Work",
+  "company": "j&s-soft AG",
+  "companyUrl": "https://www.js-soft.com/",
+  "urlWebsite": "https://www.js-soft.com/wallets/",
+  "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png",
   "capability": [
     "issuer",
     "verifier"
   ],
   "executionEnvironment": "edge",
-  "name": "Frosch Work",
-  "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png",
-  "company": "j&s-soft AG",
-  "companyUrl": "https://www.js-soft.com/",
-  "urlWebsite": "https://www.js-soft.com/wallets/",
   "openSource": false,
   "portability": false,
+  "lastReviewed": "2026-08-05",
   "credentialProfiles": [
-    "SD-JWT VCs (w/ X.509 for Issuers)",
-    "x.509"
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "x-509"
   ],
   "credentialFormats": [
-    "MDOC",
-    "SD-JWT VC",
-    "SD-JWT"
-  ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
-  ],
-  "keyManagements": [
-    "did:cheqd",
-    "did:jwk",
-    "did:key",
-    "did:web",
-    "did:webvh",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)",
-    "raw public keys (none jwk)"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
+    "mdoc",
+    "sd-jwt-vc",
+    "sd-jwt"
   ],
   "signingAlgorithms": [
-    "ECDSA",
-    "EdDSA"
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-cheqd",
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "did-webvh",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk",
+    "raw-public-keys-none-jwk"
   ],
   "statusManagements": [
-    "Token Status List (TSL)"
+    "token-status-list-tsl"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
   ],
   "trustManagements": [
-    "Verifier knows Issuers",
-    "X.509 certificates"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

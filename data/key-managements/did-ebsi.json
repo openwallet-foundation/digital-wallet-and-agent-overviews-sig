@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:ebsi",
+  "implementationSupport": "https://ec.europa.eu/digital-building-blocks/wikis/display/EBSIDOC/EBSI+DID+Method",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "dlt"
+  },
+  "keyRotation": true,
+  "keyHistory": true,
+  "party": [
+    "issuer"
+  ]
+}

@@ -11,15 +11,13 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { DependenciesService } from '../dependencies.service';
 import { Dependency } from '../types';
-import schema from '../../../assets/schemas/dependency.json';
 import {
   DependenciesFilterComponent,
   DependencyFilter,
 } from '../dependencies-filter/dependencies-filter.component';
 import { DependenciesAddComponent } from '../dependencies-add/dependencies-add.component';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 
-type DependenciesColumn = keyof typeof schema.properties | 'wallets';
+type DependenciesColumn = keyof Dependency | 'wallets';
 
 @Component({
   selector: 'app-dependency-list-embedded',
@@ -32,7 +30,6 @@ type DependenciesColumn = keyof typeof schema.properties | 'wallets';
     MatTooltipModule,
     MatSortModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
     MatDialogModule,
     MatChipsModule,
     MatButtonModule,

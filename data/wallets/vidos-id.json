@@ -1,48 +1,49 @@
 {
-    "capability": [
-      "verifier"
-    ],
-    "executionEnvironment": "cloud",
-    "name": "Vidos Verifier",
-    "logo": "https://vidos-id.github.io/static-assets/openwallet_foundation/vidos-logo-onwhite.png",
-    "company": "Vidos",
-    "companyUrl": "https://vidos.id",
-    "urlWebsite": "https://vidos.id",
-    "urlWebApp": "https://vidos.id",
-    "openSource": false,
-    "license": "Commercial SaaS",
-    "portability": false,
-    "credentialProfiles": [
-      "JSON-LD VCs with BBS (Credential is Secret)",
-      "JSON-LD VCs with BBS (Holder DID)"
-    ],
-    "credentialFormats": [
-      "JWT-VC",
-      "JWT",
-      "LDP-VC",
-      "VCDM 1.1"
-    ],
-    "issuanceProtocols": [],
-    "keyManagements": [
-      "did:cheqd",
-      "did:ebsi",
-      "did:ion (long form)",
-      "did:jwk",
-      "did:key",
-      "did:peer",
-      "did:web"
-    ],
-    "presentationProtocols": [],
-    "signingAlgorithms": [
-      "BBS+ with public key binding",
-      "ECDSA",
-      "EdDSA",
-      "RSA",
-      "Schnorr"
-    ],
-    "statusManagements": [
-      "Status List 2021"
-    ],
-    "trustManagements": [],
-    "$schema": "../viewer/src/assets/schema.json"
+  "$schema": "../../schemas/wallets.json",
+  "name": "Vidos Verifier",
+  "company": "Vidos",
+  "companyUrl": "https://vidos.id",
+  "urlWebsite": "https://vidos.id",
+  "logo": "https://vidos-id.github.io/static-assets/openwallet_foundation/vidos-logo-onwhite.png",
+  "capability": [
+    "verifier"
+  ],
+  "executionEnvironment": "cloud",
+  "platforms": [
+    "web"
+  ],
+  "openSource": false,
+  "license": "Commercial SaaS",
+  "portability": false,
+  "urlWebApp": "https://vidos.id",
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "json-ld-vcs-with-bbs-credential-is-secret",
+    "json-ld-vcs-with-bbs-holder-did"
+  ],
+  "credentialFormats": [
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "vcdm-1-1"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "ecdsa",
+    "eddsa",
+    "rsa",
+    "schnorr"
+  ],
+  "keyManagements": [
+    "did-cheqd",
+    "did-ebsi",
+    "did-ion-long-form",
+    "did-jwk",
+    "did-key",
+    "did-peer",
+    "did-web"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ]
 }

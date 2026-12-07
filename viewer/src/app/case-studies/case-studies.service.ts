@@ -1,16 +1,17 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { CaseStudy } from './types';
 import { Wallet } from '../wallets/types';
-import { casestudyData } from './case-studies-data';
-import { walletData } from '../wallets/wallets-data';
-import schema from '../../assets/schemas/case-study.json';
+import { CatalogService } from '../catalog/catalog.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CaseStudiesService {
+  private catalog = inject(CatalogService);
+  private data = this.catalog.catalog.caseStudies;
+
   find(id: string) {
-    return casestudyData.find(caseStudy => caseStudy.id === id);
+    return this.data.find(caseStudy => caseStudy.id === id);
   }
 
   /**
@@ -18,20 +19,19 @@ export class CaseStudiesService {
    * @param resourceType
    * @returns
    */
-  getTooltip(resourceType: keyof typeof schema.properties) {
-    return schema.properties[resourceType].description;
+  getTooltip(key: string) {
+    return (
+      this.catalog.config.entities['case-studies'].fields.find(f => f.key === key)?.description ??
+      ''
+    );
   }
 
   getByWallet(wallet: Wallet) {
-    return casestudyData.filter((caseStudy: CaseStudy) =>
-      caseStudy.references?.includes(wallet.id)
-    );
+    return this.data.filter((caseStudy: CaseStudy) => caseStudy.references?.includes(wallet.id));
   }
 
   getWallets(caseStudy: CaseStudy) {
-    return (caseStudy.references as string[]).map(
-      id => walletData.find(wallet => wallet.id === id) as Wallet
-    );
+    return (caseStudy.references as string[]).map(id => this.catalog.wallet(id) as Wallet);
   }
 
   /**
@@ -39,7 +39,7 @@ export class CaseStudiesService {
    * @returns
    */
   getCaseStudies() {
-    return casestudyData.sort(
+    return [...this.data].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
   }
@@ -53,7 +53,7 @@ export class CaseStudiesService {
    */
   getTags() {
     const tags: Record<string, number> = {};
-    casestudyData.forEach(caseStudy => {
+    this.data.forEach(caseStudy => {
       caseStudy.hashTags?.forEach(tag => {
         if (tags[tag]) {
           tags[tag]++;

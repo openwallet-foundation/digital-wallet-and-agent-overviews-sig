@@ -1,20 +1,49 @@
 {
-  "capability": ["holder"],
-  "executionEnvironment": "edge",
+  "$schema": "../../schemas/wallets.json",
   "name": "Anonyome Mobile Wallet",
-  "logo": "logos/anonyome.png",
   "company": "Anonyome Labs",
   "companyUrl": "https://www.anonyome.com",
   "urlWebsite": "https://sudoplatform.com/identity-wallet/",
+  "logo": "logos/anonyome.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
   "openSource": false,
-  "license": "",
-  "credentialProfiles": ["AnonCreds with did:indy"],
-  "credentialFormats": ["AnonCred", "LDP-VC", "VCDM 1.1", "SD-JWT VC", "SD-JWT"],
-  "issuanceProtocols": ["Issue Credential v1", "Issue Credential v2", "OpenID4VCI"],
-  "keyManagements": ["did:indy", "did:key", "did:peer", "link secrets"],
-  "presentationProtocols": ["Present Proof v2", "Present Proof v1.0", "OpenID4VP"],
-  "signingAlgorithms": ["BBS+ with public key binding", "CL", "ECDSA", "EdDSA"],
-  "statusManagements": ["Indy Revocation"],
-  "trustManagements": [],
-  "$schema": "../../schemas/wallet.json"
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred",
+    "ldp-vc",
+    "vcdm-1-1",
+    "sd-jwt-vc",
+    "sd-jwt"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "cl",
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-indy",
+    "did-key",
+    "did-peer",
+    "link-secrets"
+  ],
+  "statusManagements": [
+    "indy-revocation"
+  ],
+  "issuanceProtocols": [
+    "issue-credential-v1",
+    "issue-credential-v2",
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "present-proof-v2",
+    "present-proof-v1-0",
+    "openid4vp"
+  ]
 }

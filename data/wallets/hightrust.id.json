@@ -1,21 +1,20 @@
 {
+  "$schema": "../../schemas/wallets.json",
   "name": "hightrust.id",
-  "logo": "logos/hightrust.png",
   "company": "Megical Oy",
+  "urlWebsite": "https://www.hightrust.id",
+  "logo": "logos/hightrust.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "license": "Commercial software license",
-  "capability": ["holder"],
-  "credentialProfiles": [],
-  "credentialFormats": [],
-  "issuanceProtocols": [],
-  "keyManagements": [],
-  "presentationProtocols": [],
-  "signingAlgorithms": [],
-  "statusManagements": [],
-  "trustManagements": [],
   "urlAppStore": "https://apps.apple.com/fi/app/hightrust-id/id1549852126",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.megical.easyaccess",
-  "urlWebsite": "https://www.hightrust.id",
-  "$schema": "../../schemas/wallet.json"
+  "lastReviewed": "2025-09-08"
 }

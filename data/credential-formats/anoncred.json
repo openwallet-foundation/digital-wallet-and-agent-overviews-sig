@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "AnonCred",
+  "implementationSupport": "https://github.com/hyperledger/anoncreds-rs",
+  "specification": "https://hyperledger.github.io/anoncreds-spec/",
+  "standardization": "Community Spec (draft)",
+  "encodingScheme": "JSON",
+  "richSchemasSemantic": false,
+  "cryptoAgility": false,
+  "selectiveDisclosure": true,
+  "predicates": true,
+  "compatibleSigningAlgorithms": "CL",
+  "compatibleKeyManagementsIssuer": [
+    "did:indy",
+    "did:cheqd"
+  ]
+}

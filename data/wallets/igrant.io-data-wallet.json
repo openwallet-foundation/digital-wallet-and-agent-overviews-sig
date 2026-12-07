@@ -1,55 +1,74 @@
 {
+  "$schema": "../../schemas/wallets.json",
   "name": "iGrant.io Data Wallet",
-  "logo": "logos/igrant.io-wallet.png",
   "company": "iGrant.io (Sweden)",
   "companyUrl": "https://igrant.io/",
+  "urlWebsite": "https://igrant.io/datawallet.html",
+  "logo": "logos/igrant.io-wallet.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android",
+    "web"
+  ],
+  "openSource": false,
+  "license": "Commercial",
+  "portability": true,
   "urlAppStore": "https://apple.co/2Mz9nJp",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=io.igrant.mobileagent",
   "urlWebApp": "https://business.igrant.io/",
-  "urlWebsite": "https://igrant.io/datawallet.html",
-  "openSource": false,
-  "license": "Commercial",
-  "capability": ["holder"],
-  "portability": true,
+  "lastReviewed": "2025-11-07",
   "credentialProfiles": [
-    "AnonCreds with did:indy",
-    "EBSI",
-    "HAIP",
-    "ICAO DTC",
-    "SD-JWT VCs (w/ X.509 for Issuers)",
-    "x.509"
+    "anoncreds-with-did-indy",
+    "ebsi",
+    "haip",
+    "icao-dtc",
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "x-509"
   ],
   "credentialFormats": [
-    "AnonCred",
-    "ICAO DTC",
-    "JWP",
-    "JWT-VC",
-    "JWT",
-    "SD-JWT VC",
-    "SD-JWT",
-    "VCDM 1.1",
+    "anoncred",
+    "icao-dtc",
+    "jwp",
+    "jwt-vc",
+    "jwt",
+    "sd-jwt-vc",
+    "sd-jwt",
+    "vcdm-1-1",
     "x509"
   ],
-  "issuanceProtocols": ["OpenID4VCI"],
+  "signingAlgorithms": [
+    "cl",
+    "ecdsa",
+    "eddsa"
+  ],
   "keyManagements": [
-    ".well-known/jwt-issuer",
-    "did:ebsi",
-    "did:indy",
-    "did:key",
-    "jwks_uri",
-    "link secrets",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)"
+    "well-known-jwt-issuer",
+    "did-ebsi",
+    "did-indy",
+    "did-key",
+    "jwks-uri",
+    "link-secrets",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk"
   ],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["CL", "ECDSA", "EdDSA"],
-  "statusManagements": ["Indy Revocation", "Status List 2021"],
+  "statusManagements": [
+    "indy-revocation",
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
   "trustManagements": [
-    "EBSI Trust Registries",
-    "OpenID Connect Federation",
-    "Verifier knows Issuers",
-    "X.509 certificates"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "ebsi-trust-registries",
+    "openid-connect-federation",
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

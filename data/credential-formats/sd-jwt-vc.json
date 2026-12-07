@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "SD-JWT VC",
+  "iprPolicy": "https://trustee.ietf.org/documents/trust-legal-provisions/",
+  "specification": "https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/",
+  "standardization": "IETF (OAuth WG)",
+  "encodingScheme": "JSON",
+  "richSchemasSemantic": false,
+  "cryptoAgility": true,
+  "selectiveDisclosure": true,
+  "predicates": false,
+  "compatibleSigningAlgorithms": "ECDSA, EdDSA, RSA",
+  "compatibleKeyManagementsIssuer": [
+    "did:key",
+    "did:web",
+    "did:ebsi",
+    "did:iota",
+    "did:jwk",
+    "did:cheqd",
+    "did:velocity"
+  ]
+}

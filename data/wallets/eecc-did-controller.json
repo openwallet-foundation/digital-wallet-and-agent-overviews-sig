@@ -1,20 +1,39 @@
 {
+  "$schema": "../../schemas/wallets.json",
   "name": "DID Controller",
-  "logo": "logos/eecc-did-controller.png",
   "company": "European EPC Competence Center GmbH",
   "companyUrl": "https://id.eecc.de/products/did_controller.html",
+  "urlWebsite": "https://id.eecc.de/products/did_controller.html",
+  "logo": "logos/eecc-did-controller.png",
+  "capability": [
+    "issuer",
+    "holder"
+  ],
   "executionEnvironment": "cloud",
   "openSource": false,
-  "capability": ["issuer", "holder"],
   "portability": false,
-  "urlWebsite": "https://id.eecc.de/products/did_controller.html",
-  "credentialProfiles": [],
-  "credentialFormats": ["LDP-VC"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": ["did:key", "did:web"],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["ECDSA", "EdDSA"],
-  "statusManagements": ["Status List 2021"],
-  "trustManagements": ["Verifier knows Issuers"],
-  "$schema": "../../schemas/wallet.json"
+  "lastReviewed": "2025-09-08",
+  "credentialFormats": [
+    "ldp-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-key",
+    "did-web"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "verifier-knows-issuers"
+  ]
 }

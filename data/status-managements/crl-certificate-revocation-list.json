@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/status-managements.json",
+  "name": "CRL - certificate revocation list",
+  "governmentRecognition": true,
+  "category": "Deny-List",
+  "observability": true
+}

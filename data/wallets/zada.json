@@ -1,18 +1,34 @@
 {
-  "capability": ["holder"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "ZADA",
   "company": "ZADA Solutions",
-  "credentialFormats": ["AnonCred"],
-  "credentialProfiles": ["AnonCreds with did:indy"],
+  "urlWebsite": "https://zada.io/",
+  "logo": "logos/zada.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
   "downloadSource": "https://github.com/lycheeventures/zada-wallet",
   "license": "CC BY NC SA",
-  "logo": "logos/zada.png",
-  "name": "ZADA",
-  "openSource": true,
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["CL", "RSA"],
-  "statusManagements": ["Indy Revocation"],
-  "executionEnvironment": "edge",
   "urlAppStore": "https://apps.apple.com/us/app/zada-wallet/id1578666669",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.zadanetwork.wallet",
-  "urlWebsite": "https://zada.io/"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred"
+  ],
+  "signingAlgorithms": [
+    "cl",
+    "rsa"
+  ],
+  "statusManagements": [
+    "indy-revocation"
+  ]
 }

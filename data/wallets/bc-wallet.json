@@ -1,18 +1,35 @@
 {
-  "capability": ["holder"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "BC Wallet",
   "company": "Government of BC",
-  "credentialFormats": ["AnonCred"],
-  "credentialProfiles": ["AnonCreds with did:indy"],
+  "urlWebsite": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-wallet",
+  "logo": "logos/bc-wallet.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
   "downloadSource": "https://github.com/bcgov/bc-wallet-mobile",
   "license": "Apache 2.0",
-  "logo": "logos/bc-wallet.png",
-  "name": "BC Wallet",
-  "openSource": true,
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["CL"],
-  "executionEnvironment": "edge",
   "urlAppStore": "https://apps.apple.com/us/app/bc-wallet/id1587380443",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ca.bc.gov.BCWallet",
-  "urlWebsite": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-wallet",
-  "dependencies": ["bifold", "credo", "sd-jwt-js"]
+  "dependencies": [
+    "bifold",
+    "credo",
+    "sd-jwt-js"
+  ],
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred"
+  ],
+  "signingAlgorithms": [
+    "cl"
+  ]
 }

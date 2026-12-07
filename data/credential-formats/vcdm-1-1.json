@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "VCDM 1.1",
+  "implementationSupport": "https://jwt.io/libraries",
+  "iprPolicy": "https://www.w3.org/Consortium/Patent-Policy-20200915/#sec-Requirements",
+  "specification": "https://www.w3.org/TR/vc-data-model-1.1/",
+  "standardization": "W3C",
+  "encodingScheme": "JSON, JSON-LD",
+  "richSchemasSemantic": true,
+  "cryptoAgility": true,
+  "selectiveDisclosure": true,
+  "predicates": false,
+  "compatibleSigningAlgorithms": "ECDSA, EdDSA, RSA",
+  "compatibleKeyManagementsIssuer": [
+    "x509",
+    "did methods"
+  ]
+}

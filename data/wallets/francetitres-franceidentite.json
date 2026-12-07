@@ -1,43 +1,46 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "France Identité",
+  "company": "France Titres (ANTS) - Ministère de l'Intérieur",
+  "companyUrl": "https://ants.gouv.fr",
+  "urlWebsite": "https://france-identite.gouv.fr",
+  "logo": "https://playground.france-identite.gouv.fr/doc/assets/logo-fin.png",
   "capability": [
     "issuer",
     "holder"
   ],
-  "name": "France Identité",
-  "logo": "https://playground.france-identite.gouv.fr/doc/assets/logo-fin.png",
-  "company": "France Titres (ANTS) - Ministère de l'Intérieur",
-  "companyUrl": "https://ants.gouv.fr",
-  "urlWebsite": "https://france-identite.gouv.fr",
-  "urlAppStore": "https://apps.apple.com/fr/app/france-identit%C3%A9/id1590142959",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=fr.gouv.franceidentite&hl=fr",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "portability": false,
+  "urlAppStore": "https://apps.apple.com/fr/app/france-identit%C3%A9/id1590142959",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=fr.gouv.franceidentite&hl=fr",
+  "lastReviewed": "2026-03-03",
   "credentialProfiles": [
-    "HAIP",
-    "ISO mDL",
-    "x.509"
+    "haip",
+    "iso-mdl",
+    "x-509"
   ],
   "credentialFormats": [
-    "MDOC"
-  ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
+    "mdoc"
   ],
   "keyManagements": [
-    ".well-known/jwt-issuer",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)"
+    "well-known-jwt-issuer",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
   ],
   "presentationProtocols": [
-    "OpenID4VP"
+    "openid4vp"
   ],
-  "signingAlgorithms": [],
-  "statusManagements": [],
   "trustManagements": [
-    "Trusted Lists",
-    "Verified issuer certificate authority list (VICAL)",
-    "Verifier knows Issuers",
-    "X.509 certificates"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "trusted-lists",
+    "verified-issuer-certificate-authority-list-vical",
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

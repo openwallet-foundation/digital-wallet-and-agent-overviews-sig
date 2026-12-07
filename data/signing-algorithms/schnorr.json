@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/signing-algorithms.json",
+  "name": "Schnorr",
+  "implementationSupport": "many mature implementations",
+  "iprPolicy": "patents expired",
+  "specification": "different curves-different specs",
+  "standardization": "different curves-different standards",
+  "governmentRecognition": {
+    "value": true,
+    "description": "NIST with Curve25519"
+  },
+  "performance": "high",
+  "hardwareSupport": false,
+  "unlinkability": false,
+  "postQuantumSecurity": false
+}

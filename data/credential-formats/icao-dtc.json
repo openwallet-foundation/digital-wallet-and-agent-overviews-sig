@@ -1,0 +1,6 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "ICAO DTC",
+  "standardization": "ICAO",
+  "selectiveDisclosure": true
+}

@@ -1,27 +1,28 @@
 # Viewer
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.7.
+The website of the overview, built with Angular. It contains no knowledge about the data model: columns, filters, detail views and forms are derived from [`config/overview.yaml`](../config/overview.yaml).
 
-## Development server
+## How it works
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+`npm run data` (run automatically before `start` and `build`) executes [`scripts/data.mjs`](scripts/data.mjs), which
 
-## Code scaffolding
+1. loads and validates the config (`scripts/lib/model.mjs`)
+2. generates the JSON schemas and validates all files in `/data`, including references between them (`scripts/lib/schemas.mjs`, `scripts/lib/data.mjs`)
+3. writes the generated schemas to `/schemas` and the issue form to `.github/ISSUE_TEMPLATE/wallet.yml`
+4. builds `src/generated/catalog.json` for the viewer and the public API files in `src/generated/api` (`scripts/lib/catalog.mjs`)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+In the viewer, `src/app/catalog/catalog.service.ts` gives access to the catalog and `src/app/catalog/field-value.component.ts` renders any field based on its type.
 
-## Build
+## Scripts
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+| Command | Description |
+| --- | --- |
+| `npm start` | Dev server on http://localhost:4200 |
+| `npm run build` | Production build into `dist/` |
+| `npm run data` | Validate data, regenerate schemas, catalog and API |
+| `npm run validate` | Validate only and fail if generated files are outdated (CI) |
+| `npm run data:fix` | Rewrite data files in canonical form |
+| `npm run freshness` | List wallets not reviewed within the configured period |
+| `npm run link-check` | Check all links in the data |
+| `npm run lint` / `npm run format` | ESLint / Prettier |
+| `npm run e2e` | Playwright end-to-end tests |

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:indy",
+  "implementationSupport": "https://hyperledger.github.io/indy-did-method/",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "dlt"
+  },
+  "keyRotation": true,
+  "keyHistory": true,
+  "party": [
+    "issuer"
+  ]
+}

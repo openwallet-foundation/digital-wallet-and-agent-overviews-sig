@@ -1,9 +1,0 @@
-{
-  "$schema": "../../schemas/key-management.json",
-  "Name": "did:ion (long form)",
-  "Implementation Support": "https://github.com/decentralized-identity/ion",
-  "Infrastructure for Key Resolution": false,
-  "Key Rotation": false,
-  "Key History": false,
-  "Party": ["holder", "issuer"]
-}

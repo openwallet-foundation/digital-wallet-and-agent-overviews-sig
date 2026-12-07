@@ -1,9 +1,13 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "Dock",
-  "contact": "marketing@dock.io",
-  "downloadSource": "https://github.com/orgs/docknetwork/",
+  "$schema": "../../schemas/wallets.json",
   "name": "Dock Certs",
-  "$schema": "../../schemas/wallet.json",
-  "urlWebsite": "https://www.dock.io/feature/issue-verifiable-credentials"
+  "company": "Dock",
+  "urlWebsite": "https://www.dock.io/feature/issue-verifiable-credentials",
+  "contact": "marketing@dock.io",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
+  "downloadSource": "https://github.com/orgs/docknetwork/",
+  "lastReviewed": "2024-10-28"
 }

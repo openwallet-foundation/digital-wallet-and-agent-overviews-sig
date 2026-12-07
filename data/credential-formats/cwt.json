@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "CWT",
+  "specification": "https://www.rfc-editor.org/rfc/rfc8392.html",
+  "standardization": "IETF",
+  "encodingScheme": "CBOR",
+  "cryptoAgility": true,
+  "selectiveDisclosure": false,
+  "predicates": false
+}

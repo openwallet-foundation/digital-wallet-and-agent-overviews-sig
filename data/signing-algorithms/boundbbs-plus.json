@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/signing-algorithms.json",
+  "name": "BoundBBS+",
+  "iprPolicy": "barely",
+  "standardization": "DIF (intention to transfer to IRTF CFRG)",
+  "governmentRecognition": {
+    "value": false,
+    "description": "not acknowledged"
+  },
+  "hardwareSupport": false,
+  "unlinkability": true,
+  "postQuantumSecurity": false
+}

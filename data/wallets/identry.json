@@ -1,14 +1,30 @@
 {
-  "capability": ["issuer", "holder", "verifier"],
-  "company": "Identry",
-  "credentialFormats": ["AnonCred"],
-  "credentialProfiles": ["AnonCreds with did:indy"],
-  "logo": "logos/identry.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Identry",
+  "company": "Identry",
+  "urlWebsite": "https://identry.io/",
+  "logo": "logos/identry.png",
+  "capability": [
+    "issuer",
+    "holder",
+    "verifier"
+  ],
+  "platforms": [
+    "ios"
+  ],
   "openSource": false,
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["CL"],
-  "statusManagements": ["Indy Revocation"],
   "urlAppStore": "https://apps.apple.com/us/app/identry/id1609224919",
-  "urlWebsite": "https://identry.io/"
+  "lastReviewed": "2024-10-28",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred"
+  ],
+  "signingAlgorithms": [
+    "cl"
+  ],
+  "statusManagements": [
+    "indy-revocation"
+  ]
 }

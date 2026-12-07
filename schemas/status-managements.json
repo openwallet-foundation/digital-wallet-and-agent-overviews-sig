@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/main/schemas/status-managements.json",
+  "$comment": "GENERATED from config/overview.yaml by `cd viewer && npm run data`. Do not edit by hand.",
+  "title": "Status Management",
+  "description": "Mechanisms to communicate the revocation or suspension status of a credential.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema, enables validation in editors"
+    },
+    "name": {
+      "title": "Name",
+      "description": "Human readable name. The id of an entry is its file name (lowercase, dash separated).",
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "title": "Status",
+      "description": "Lifecycle status of this technology. Superseded or deprecated entries stay listed for reference.",
+      "type": "string",
+      "enum": [
+        "current",
+        "superseded",
+        "deprecated"
+      ]
+    },
+    "supersededBy": {
+      "title": "Superseded by",
+      "description": "The entry that replaces this one.",
+      "type": "string",
+      "enum": [
+        "bbf18-cryptographic-accumulator-based-on-rsa",
+        "bitstring-status-list",
+        "crl-certificate-revocation-list",
+        "indy-revocation",
+        "jwt-cwt-status-list",
+        "medium-term-expiration",
+        "non-revocation-token",
+        "rsa-b-cryptographic-accumulator-based-on-rsa",
+        "short-term-expiration",
+        "sltd-database-travel-and-identity-documents",
+        "status-list-2021",
+        "token-status-list-tsl",
+        "validity-credential",
+        "vb20-cryptographic-accumulator-based-on-pairings"
+      ]
+    },
+    "implementationSupport": {
+      "title": "Implementation Support",
+      "description": "Links to SDKs or documentation on how to implement it. Objective field, only link to resources.",
+      "type": "string",
+      "minLength": 1
+    },
+    "iprPolicy": {
+      "title": "IPR Policy",
+      "description": "What is the policy regarding intellectual properties associated with this technology?",
+      "type": "string",
+      "minLength": 1
+    },
+    "specification": {
+      "title": "Specification",
+      "description": "Where is it specified? Ideally a link to the specification.",
+      "type": "string",
+      "minLength": 1
+    },
+    "standardization": {
+      "title": "Standardization (Body, Process)",
+      "description": "Under which standardization body and which standards track/status is it standardized?",
+      "type": "string",
+      "minLength": 1
+    },
+    "governmentRecognition": {
+      "title": "Recognition by government authorities (NIST, BSI, ...)",
+      "description": "Is it recognized in regulatory frameworks of leading government bodies?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "How performant is it?",
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "title": "Category",
+      "description": "Algorithm behind the implementation of the revocation (Bitlist: each credential has a position in the list. Deny-List: revoked credentials will be added on demand. Accumulator: cryptographic proof the holder presents to show that the credential is not revoked)",
+      "type": "string",
+      "minLength": 1
+    },
+    "observability": {
+      "title": "Observability",
+      "description": "Does the verifier have the possibility to observe the revocation status beyond the presentation?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    },
+    "traceability": {
+      "title": "Traceability",
+      "description": "Does the issuer have possibilities to trace the usage of issued credentials through the revocation mechanism?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    },
+    "scalability": {
+      "title": "Scalability",
+      "description": "At what scale has the algorithm/technology been demonstrated to work? Are there any known issues?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    },
+    "offlineFriendliness": {
+      "title": "Offline Friendliness",
+      "description": "Does the revocation mechanism support an authentication if the holder is offline?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

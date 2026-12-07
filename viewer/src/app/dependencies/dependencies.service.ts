@@ -1,9 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Wallet } from '../wallets/types';
-import { dependencyData } from './dependencies-data';
-import schema from '../../assets/schemas/dependency.json';
 import { Dependency } from './types';
-import { walletData } from '../wallets/wallets-data';
+import { CatalogService } from '../catalog/catalog.service';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { GithubRepo, GithubRepoFile } from './github-response';
@@ -13,13 +11,15 @@ import { GithubRepo, GithubRepoFile } from './github-response';
 })
 export class DependenciesService {
   private http = inject(HttpClient);
+  private catalog = inject(CatalogService);
+  private data = this.catalog.catalog.dependencies;
 
   getDependencies(): Dependency[] {
-    return dependencyData;
+    return this.data;
   }
 
   find(id: string) {
-    return dependencyData.find(dependency => dependency.id === id);
+    return this.data.find(dependency => dependency.id === id);
   }
 
   /**
@@ -50,13 +50,13 @@ export class DependenciesService {
   }
 
   /**
-   * Returns the dependencies of a wallet by filtering the dependencyData array by the wallet dependencies
+   * Returns the dependencies of a wallet by filtering the this.data array by the wallet dependencies
    * @param wallet
    * @returns
    */
   getByWallet(wallet: Wallet) {
     if (!wallet.dependencies) return [];
-    return dependencyData.filter(dependency =>
+    return this.data.filter(dependency =>
       (wallet.dependencies as string[]).includes(dependency.id)
     );
   }
@@ -67,7 +67,7 @@ export class DependenciesService {
    * @returns
    */
   getWallets(name: string) {
-    return walletData.filter(wallet => (wallet.dependencies as string[])?.includes(name));
+    return this.catalog.wallets.filter(wallet => (wallet.dependencies as string[])?.includes(name));
   }
 
   /**
@@ -75,8 +75,10 @@ export class DependenciesService {
    * @param resourceType
    * @returns
    */
-  getTooltip(resourceType: keyof typeof schema.properties) {
-    return schema.properties[resourceType].description;
+  getTooltip(key: string) {
+    return (
+      this.catalog.config.entities.dependencies.fields.find(f => f.key === key)?.description ?? ''
+    );
   }
 
   /**

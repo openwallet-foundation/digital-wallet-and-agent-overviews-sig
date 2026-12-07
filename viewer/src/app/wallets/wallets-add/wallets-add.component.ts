@@ -1,25 +1,48 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { FlexLayoutModule } from '@ngbracket/ngx-layout';
-import { WalletsService } from '../wallets.service';
-import { FieldResponse } from '../types';
 import { MatDividerModule } from '@angular/material/divider';
 import { ClipboardModule, Clipboard } from '@angular/cdk/clipboard';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import { CatalogService } from '../../catalog/catalog.service';
+import { Field } from '../../catalog/catalog.types';
+import { WalletsService } from '../wallets.service';
 
+/** field types the form can edit; the others can be added to the JSON by hand */
+const EDITABLE = [
+  'text',
+  'longtext',
+  'url',
+  'contact',
+  'boolean',
+  'date',
+  'enum',
+  'enum[]',
+  'ref[]',
+  'support',
+];
+
+/**
+ * Generates the JSON file of a new wallet. The form is built from the wallet fields
+ * in config/overview.yaml.
+ */
 @Component({
   selector: 'app-wallets-add',
   imports: [
     MatDialogModule,
     MatButtonModule,
-    FlexLayoutModule,
-    FlexLayoutServerModule,
     ReactiveFormsModule,
     MatInputModule,
     MatSelectModule,
@@ -28,68 +51,76 @@ import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
     ClipboardModule,
     MatSnackBarModule,
   ],
-  providers: [WalletsService],
   templateUrl: './wallets-add.component.html',
   styleUrl: './wallets-add.component.scss',
 })
-export class WalletsAddComponent implements OnInit {
+export class WalletsAddComponent {
   walletsService = inject(WalletsService);
+  catalog = inject(CatalogService);
   private clipboard = inject(Clipboard);
   private snackBar = inject(MatSnackBar);
 
-  form!: FormGroup;
-  values!: FieldResponse;
+  fields: Field[] = this.catalog.walletEntity.fields.filter(f => EDITABLE.includes(f.type));
+  manualFields: Field[] = this.catalog.walletEntity.fields.filter(f => !EDITABLE.includes(f.type));
+  form = new FormGroup(
+    Object.fromEntries(
+      this.fields.map(f => [f.key, new FormControl(this.initial(f), this.validators(f))])
+    )
+  );
+  json = toSignal(this.form.valueChanges.pipe(map(() => this.getJSON())), {
+    initialValue: this.getJSON(),
+  });
 
-  async ngOnInit(): Promise<void> {
-    this.values = await this.walletsService.getDefinitions();
-    this.form = new FormGroup({
-      capability: new FormControl([], [Validators.required]),
-      operatorModel: new FormControl([]),
-      type: new FormControl(''),
-      name: new FormControl('', [Validators.required]),
-      logo: new FormControl(''),
-      company: new FormControl('', [Validators.required]),
-      companyUrl: new FormControl(''),
-      urlWebsite: new FormControl('', [Validators.required]),
-      urlAppStore: new FormControl(''),
-      urlGooglePlayStore: new FormControl(''),
-      urlWebApp: new FormControl(''),
-      downloadSource: new FormControl(''),
-      openSource: new FormControl(false),
-      license: new FormControl(''),
-      portability: new FormControl(false),
-    });
-
-    this.walletsService.resources.forEach(resource => {
-      this.form.addControl(resource.id, new FormControl([]));
-    });
+  private initial(field: Field): unknown {
+    if (field.type === 'date') return new Date().toISOString().slice(0, 10);
+    if (['enum[]', 'ref[]', 'support'].includes(field.type)) return [];
+    return field.default ?? '';
   }
 
-  getValues(key: string) {
-    return this.values.definitions[key]?.enum;
+  private validators(field: Field): ValidatorFn[] {
+    const validators: ValidatorFn[] = [];
+    if (field.required) validators.push(Validators.required);
+    if (field.type === 'url') validators.push(Validators.pattern(/^https?:\/\/\S+$/));
+    if (field.maxLength) validators.push(Validators.maxLength(field.maxLength));
+    return validators;
   }
 
-  getJSON() {
-    const removeEmptyStrings = (obj: Record<string, unknown>) => {
-      Object.keys(obj).forEach(key => {
-        if (obj[key] && typeof obj[key] === 'object') {
-          removeEmptyStrings(obj[key] as Record<string, unknown>);
-        } else if (obj[key] === '') {
-          delete obj[key];
-        }
-      });
-    };
+  isSelect(field: Field) {
+    return ['boolean', 'enum', 'enum[]', 'ref[]', 'support'].includes(field.type);
+  }
 
-    const formValue = { ...this.form.value };
-    removeEmptyStrings(formValue);
+  isMultiple(field: Field) {
+    return ['enum[]', 'ref[]', 'support'].includes(field.type);
+  }
 
-    const json = {
-      ...formValue,
-      $schema: '../../schemas/wallet.json',
-    };
-    json.openSource = json.openSource == 'true' ? true : false;
-    json.portability = json.portability == 'true' ? true : false;
-    return JSON.stringify(json, null, 2);
+  /** suggested file name, derived from company and name */
+  fileName(): string {
+    const value = this.form.getRawValue() as Record<string, string>;
+    const slug = `${value['name'] ?? ''}`
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    return `${slug || 'my-wallet'}.json`;
+  }
+
+  getJSON(): string {
+    const value = this.form?.getRawValue() as Record<string, unknown> | undefined;
+    const json: Record<string, unknown> = { $schema: '../../schemas/wallets.json' };
+    for (const field of this.fields) {
+      let v = value?.[field.key];
+      if (v === '' || v === null || v === undefined || (Array.isArray(v) && v.length === 0)) {
+        continue;
+      }
+      if (field.type === 'boolean') v = v === true || v === 'true';
+      json[field.key] = v;
+    }
+    return JSON.stringify(json, null, 2) + '\n';
+  }
+
+  /** opens GitHub with a prefilled new file; GitHub forks the repository and opens a PR */
+  githubUrl(): string {
+    const params = new URLSearchParams({ filename: this.fileName(), value: this.getJSON() });
+    return `${this.catalog.newFileUrl('wallets')}?${params.toString()}`;
   }
 
   copy() {
@@ -98,12 +129,11 @@ export class WalletsAddComponent implements OnInit {
   }
 
   downloadFile() {
-    const json = this.getJSON();
-    const blob = new Blob([json], { type: 'application/json' });
+    const blob = new Blob([this.getJSON()], { type: 'application/json' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${this.form.get('name')?.value}.json`;
+    a.download = this.fileName();
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

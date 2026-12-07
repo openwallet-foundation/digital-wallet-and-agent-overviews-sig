@@ -1,55 +1,60 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "Frosch Wallet",
+  "company": "j&s-soft AG",
+  "companyUrl": "https://www.js-soft.com/",
+  "urlWebsite": "https://www.js-soft.com/wallets/",
+  "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png",
   "capability": [
     "holder"
   ],
   "executionEnvironment": "edge",
-  "name": "Frosch Wallet",
-  "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png",
-  "company": "j&s-soft AG",
-  "companyUrl": "https://www.js-soft.com/",
-  "urlWebsite": "https://www.js-soft.com/wallets/",
-  "urlAppStore": "https://apps.apple.com/es/app/frosch-wallet/id6756783868?l=en-GB",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=app.frosch.prod&hl=de",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "portability": true,
-  "credentialProfiles": [
-    "SD-JWT VCs (w/ X.509 for Issuers)",
-    "x.509"
-  ],
-  "credentialFormats": [
-    "MDOC",
-    "SD-JWT VC",
-    "SD-JWT"
-  ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
-  ],
-  "keyManagements": [
-    "did:cheqd",
-    "did:jwk",
-    "did:key",
-    "did:web",
-    "did:webvh",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)",
-    "raw public keys (none jwk)"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
-  ],
-  "signingAlgorithms": [
-    "ECDSA",
-    "EdDSA"
-  ],
-  "statusManagements": [
-    "Token Status List (TSL)"
-  ],
-  "trustManagements": [
-    "Verifier knows Issuers",
-    "X.509 certificates"
-  ],
+  "urlAppStore": "https://apps.apple.com/es/app/frosch-wallet/id6756783868?l=en-GB",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=app.frosch.prod&hl=de",
   "dependencies": [
     "credo"
   ],
-  "$schema": "../../schemas/wallet.json"
+  "lastReviewed": "2026-08-05",
+  "credentialProfiles": [
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "x-509"
+  ],
+  "credentialFormats": [
+    "mdoc",
+    "sd-jwt-vc",
+    "sd-jwt"
+  ],
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-cheqd",
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "did-webvh",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk",
+    "raw-public-keys-none-jwk"
+  ],
+  "statusManagements": [
+    "token-status-list-tsl"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

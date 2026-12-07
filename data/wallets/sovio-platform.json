@@ -1,60 +1,61 @@
 {
-    "$schema": "../../schemas/wallet.json",
-    "capability": [
-        "issuer",
-        "holder",
-        "verifier"
-    ],
-   "logo": "https://www.ayanworks.com/assets/Landing%20Page/sovio-Wallet%201.svg",
-   "company": "AYANWORKS",
-   "companyUrl": "https://www.ayanworks.com",
-   "urlWebsite": "https://sovio.id/",
-    "credentialFormats": [
-        "AnonCred",
-        "MDOC",
-        "SD-JWT",
-        "VCDM 1.1"
-    ],
-    "credentialProfiles": [
-        "AnonCreds with did:indy",
-        "AnonCreds with did:web",
-        "ISO mDL",
-        "JWT VC Presentation Profile 2",
-        "SD-JWT VCs (w/ X.509 for Issuers)",
-        "JSON-LD Verifiable Credentials with secp256k1"
-    ],
-    "issuanceProtocols": [
-        "Issue Credential v2",
-        "OpenID4VCI"
-    ],
-    "keyManagements": [
-        "did:indy",
-        "did:key",
-        "did:peer",
-        "did:web",
-        "did:polygon",
-        "pub key in X.509 cert"
-    ],
-    "license": "Apache-2.0 license",
-    "name": "CREDEBL Platform",
-    "openSource": false,
-    "portability": true,
-    "presentationProtocols": [
-        "OpenID4VP",
-        "Present Proof v2"
-    ],
-    "signingAlgorithms": [
-        "CL",
-        "ECDSA",
-        "EdDSA"
-    ],
-    "statusManagements": [
-        "Indy Revocation"
-    ],
-    "trustManagements": [
-        "X.509 certificates"
-    ],
-    "dependencies": [
-        "credo"
-    ]
+  "$schema": "../../schemas/wallets.json",
+  "name": "CREDEBL Platform",
+  "company": "AYANWORKS",
+  "companyUrl": "https://www.ayanworks.com",
+  "urlWebsite": "https://sovio.id/",
+  "logo": "https://www.ayanworks.com/assets/Landing%20Page/sovio-Wallet%201.svg",
+  "capability": [
+    "issuer",
+    "holder",
+    "verifier"
+  ],
+  "openSource": false,
+  "license": "Apache-2.0 license",
+  "portability": true,
+  "dependencies": [
+    "credo"
+  ],
+  "lastReviewed": "2026-04-28",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy",
+    "anoncreds-with-did-web",
+    "iso-mdl",
+    "jwt-vc-presentation-profile-2",
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "json-ld-verifiable-credentials-with-secp256k1"
+  ],
+  "credentialFormats": [
+    "anoncred",
+    "mdoc",
+    "sd-jwt",
+    "vcdm-1-1"
+  ],
+  "signingAlgorithms": [
+    "cl",
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-indy",
+    "did-key",
+    "did-peer",
+    "did-web",
+    "did-polygon",
+    "pub-key-in-x-509-cert"
+  ],
+  "statusManagements": [
+    "indy-revocation"
+  ],
+  "issuanceProtocols": [
+    "issue-credential-v2",
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp",
+    "present-proof-v2"
+  ],
+  "trustManagements": [
+    "x-509-certificates"
+  ]
 }

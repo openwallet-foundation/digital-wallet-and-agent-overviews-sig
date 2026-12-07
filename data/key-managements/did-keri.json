@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:keri",
+  "implementationSupport": "https://weboftrust.github.io/did-keri/",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "witness network"
+  },
+  "keyRotation": true,
+  "keyHistory": true,
+  "party": [
+    "holder",
+    "issuer"
+  ]
+}

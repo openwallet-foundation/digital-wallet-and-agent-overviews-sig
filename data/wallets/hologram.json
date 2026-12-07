@@ -1,21 +1,50 @@
 {
-  "capability": ["holder"],
-  "company": "2060",
-  "contact": "a@2060.io",
-  "companyUrl": "https://2060.io",
-  "credentialFormats": ["AnonCred"],
-  "credentialProfiles": ["AnonCreds with did:indy", "AnonCreds with did:web"],
-  "openSource": false,
-  "issuanceProtocols": ["Issue Credential v1", "Issue Credential v2"],
-  "keyManagements": ["did:key", "did:peer", "did:web", "did:indy"],
-  "logo": "logos/hologram.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Hologram",
-  "presentationProtocols": ["Present Proof v1.0", "Present Proof v2"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["ECDSA", "EdDSA", "CL"],
-  "statusManagements": ["Indy Revocation"],
+  "company": "2060",
+  "companyUrl": "https://2060.io",
+  "urlWebsite": "https://2060.io/#download",
+  "logo": "logos/hologram.png",
+  "contact": "a@2060.io",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
   "urlAppStore": "https://apps.apple.com/co/app/hologram-messaging/id6474701855",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=io.twentysixty.mobileagent.m",
-  "urlWebsite": "https://2060.io/#download"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy",
+    "anoncreds-with-did-web"
+  ],
+  "credentialFormats": [
+    "anoncred"
+  ],
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa",
+    "cl"
+  ],
+  "keyManagements": [
+    "did-key",
+    "did-peer",
+    "did-web",
+    "did-indy"
+  ],
+  "statusManagements": [
+    "indy-revocation"
+  ],
+  "issuanceProtocols": [
+    "issue-credential-v1",
+    "issue-credential-v2"
+  ],
+  "presentationProtocols": [
+    "present-proof-v1-0",
+    "present-proof-v2"
+  ]
 }

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "raw public keys (jwk)",
+  "implementationSupport": "https://www.rfc-editor.org/rfc/rfc7517",
+  "iprPolicy": "https://trustee.ietf.org/documents/trust-legal-provisions/",
+  "specification": "https://www.rfc-editor.org/rfc/rfc7517",
+  "keyResolutionInfrastructure": false,
+  "keyRotation": false,
+  "keyHistory": {
+    "value": true,
+    "description": "conditional (with OpenID Connect Federation Key History)"
+  },
+  "party": [
+    "holder",
+    "issuer"
+  ]
+}

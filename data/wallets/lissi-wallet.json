@@ -1,27 +1,51 @@
 {
-  "capability": ["holder"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "Lissi Wallet",
   "company": "Lissi GmbH",
   "companyUrl": "https://www.lissi.id/",
-  "contact": "info@lissi.id",
-  "portability": false,
-  "credentialProfiles": [
-    "HAIP",
-    "ISO mDL",
-    "SD-JWT VCs (w/ X.509 for Issuers)"
-  ],
-  "credentialFormats": ["MDOC", "SD-JWT VC"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": [".well-known/jwt-issuer", "pub key in X.509 cert"],
-  "signingAlgorithms": ["ECDSA"],
-  "statusManagements": ["JWT/CWT status list"],
-  "trustManagements": ["Verifier knows Issuers", "X.509 certificates"],
+  "urlWebsite": "https://www.lissi.id/for-users",
   "logo": "logos/lissi.png",
-  "name": "Lissi Wallet",
-  "openSource": false,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
+  "contact": "info@lissi.id",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
+  "portability": false,
   "urlAppStore": "https://apps.apple.com/de/app/lissi-id-wallet/id6475958390",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=io.lissi.mobile.android&hl=de",
-  "urlWebsite": "https://www.lissi.id/for-users"
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "haip",
+    "iso-mdl",
+    "sd-jwt-vcs-w-x-509-for-issuers"
+  ],
+  "credentialFormats": [
+    "mdoc",
+    "sd-jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "well-known-jwt-issuer",
+    "pub-key-in-x-509-cert"
+  ],
+  "statusManagements": [
+    "jwt-cwt-status-list"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

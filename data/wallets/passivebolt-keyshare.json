@@ -1,43 +1,61 @@
 {
-  "capability": ["holder", "verifier"],
-  "executionEnvironment": "edge",
+  "$schema": "../../schemas/wallets.json",
   "name": "KeyShare",
-  "logo": "logos/passivebolt-keyshare.webp",
   "company": "PassiveBolt",
   "companyUrl": "https://passivebolt.com",
   "urlWebsite": "https://passivebolt.com",
+  "logo": "logos/passivebolt-keyshare.webp",
+  "capability": [
+    "holder",
+    "verifier"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
+  "portability": false,
   "urlAppStore": "https://apps.apple.com/us/app/keyshare/id1628825811",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.passivebolt.keyshare&hl=en_US&pli=1",
-  "openSource": false,
-  "license": "",
-  "portability": false,
+  "lastReviewed": "2025-11-07",
   "credentialProfiles": [
-    "ISO mDL",
-    "JSON-LD VCs with BBS (Credential is Secret)",
-    "JSON-LD VCs with BBS (Holder DID)",
-    "JWT VC Presentation Profile 2",
-    "JWT VC Presentation Profile",
-    "SD-JWT VCs (w/ X.509 for Issuers)"
+    "iso-mdl",
+    "json-ld-vcs-with-bbs-credential-is-secret",
+    "json-ld-vcs-with-bbs-holder-did",
+    "jwt-vc-presentation-profile-2",
+    "jwt-vc-presentation-profile",
+    "sd-jwt-vcs-w-x-509-for-issuers"
   ],
   "credentialFormats": [
-    "CWT",
-    "JWT-VC",
-    "JWT",
-    "LDP-VC",
-    "MDOC",
-    "SD-JWT VC",
-    "SD-JWT",
-    "VCDM 1.1"
+    "cwt",
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "mdoc",
+    "sd-jwt-vc",
+    "sd-jwt",
+    "vcdm-1-1"
   ],
-  "issuanceProtocols": ["ISO 23220-3", "OpenID4VCI"],
-  "keyManagements": [],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "ecdsa",
+    "eddsa"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "iso-23220-3",
+    "openid4vci"
+  ],
   "presentationProtocols": [
-    "OpenID4VP",
-    "Present Proof v2",
-    "Present Proof v1.0"
+    "openid4vp",
+    "present-proof-v2",
+    "present-proof-v1-0"
   ],
-  "signingAlgorithms": ["BBS+ with public key binding", "ECDSA", "EdDSA"],
-  "statusManagements": ["Status List 2021"],
-  "trustManagements": ["OpenID Connect Federation", "X.509 certificates"],
-  "$schema": "../../schemas/wallet.json"
+  "trustManagements": [
+    "openid-connect-federation",
+    "x-509-certificates"
+  ]
 }

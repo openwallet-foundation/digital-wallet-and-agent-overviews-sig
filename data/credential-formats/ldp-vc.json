@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "LDP-VC",
+  "implementationSupport": "https://github.com/digitalbazaar/jsonld.js",
+  "iprPolicy": "https://www.w3.org/Consortium/Patent-Policy-20200915/#sec-Requirements",
+  "specification": "https://www.w3.org/TR/vc-data-model/",
+  "standardization": "W3C",
+  "encodingScheme": "JSON-LD",
+  "richSchemasSemantic": true,
+  "cryptoAgility": true,
+  "selectiveDisclosure": {
+    "value": true,
+    "description": "BBS\nCL-Signatures (CL)\nShort Randomizable Signatures (ps-sig)"
+  },
+  "predicates": {
+    "value": true,
+    "description": "depending on signature algorithm"
+  },
+  "compatibleSigningAlgorithms": "ECDSA, EdDSA, RSA",
+  "compatibleKeyManagementsIssuer": [
+    "did:key",
+    "did:web",
+    "did:ebsi",
+    "did:iota",
+    "did:jwk",
+    "did:cheqd",
+    "did:velocity"
+  ]
+}

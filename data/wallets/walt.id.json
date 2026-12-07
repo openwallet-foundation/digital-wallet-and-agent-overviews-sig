@@ -1,20 +1,50 @@
 {
-  "capability": ["holder", "issuer", "verifier"],
-  "company": "walt.id",
-  "credentialFormats": ["JWT", "LDP-VC", "SD-JWT"],
-  "credentialProfiles": ["EBSI"],
-  "downloadSource": "https://github.com/walt-id/waltid-identity",
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": ["did:key", "did:web", "did:ebsi", "did:jwk", "did:cheqd"],
-  "license": "Apache 2.0",
-  "logo": "logos/walt-id.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "walt.id",
-  "openSource": true,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["ECDSA", "EdDSA", "RSA"],
-  "statusManagements": ["Status List 2021"],
+  "company": "walt.id",
+  "urlWebsite": "https://walt.id/",
+  "logo": "logos/walt-id.png",
+  "capability": [
+    "holder",
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
+  "platforms": [
+    "web"
+  ],
+  "openSource": true,
+  "downloadSource": "https://github.com/walt-id/waltid-identity",
+  "license": "Apache 2.0",
   "urlWebApp": "https://wallet.walt.id/",
-  "urlWebsite": "https://walt.id/"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "ebsi"
+  ],
+  "credentialFormats": [
+    "jwt",
+    "ldp-vc",
+    "sd-jwt"
+  ],
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa",
+    "rsa"
+  ],
+  "keyManagements": [
+    "did-key",
+    "did-web",
+    "did-ebsi",
+    "did-jwk",
+    "did-cheqd"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

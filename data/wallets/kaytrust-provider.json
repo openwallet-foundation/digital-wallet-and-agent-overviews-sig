@@ -1,9 +1,13 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "KayTrust",
+  "$schema": "../../schemas/wallets.json",
   "name": "KayTrust Provider",
-  "openSource": false,
-  "$schema": "../../schemas/wallet.json",
+  "company": "KayTrust",
+  "urlWebsite": "https://developer.kaytrust.id/Provider/",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://developer.kaytrust.id/Provider/"
+  "openSource": false,
+  "lastReviewed": "2025-09-08"
 }

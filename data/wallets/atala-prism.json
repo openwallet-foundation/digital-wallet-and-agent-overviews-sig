@@ -1,11 +1,18 @@
 {
-  "capability": ["holder"],
-  "company": "IOHK",
-  "credentialFormats": ["JWT-VC"],
-  "logo": "logos/atala-prism.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Atala PRISM",
-  "openSource": false,
-  "signingAlgorithms": ["ECDSA"],
+  "company": "IOHK",
   "urlWebsite": "https://atalaprism.io/",
-  "$schema": "../../schemas/wallet.json"
+  "logo": "logos/atala-prism.png",
+  "capability": [
+    "holder"
+  ],
+  "openSource": false,
+  "lastReviewed": "2024-10-28",
+  "credentialFormats": [
+    "jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa"
+  ]
 }

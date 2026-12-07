@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "x.509",
+  "description": "[Profile description goes here]",
+  "credentialFormat": "x509",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "crl-certificate-revocation-list",
+  "keyManagementIssuer": "raw-public-keys-none-jwk",
+  "keyManagementHolder": "raw-public-keys-none-jwk",
+  "trustManagement": "x-509-certificates"
+}

@@ -1,27 +1,39 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "SwissSign Wallet",
+  "company": "SwissSign",
+  "companyUrl": "https://swisssign.com",
+  "urlWebsite": "https://www.swisssign.com/en/identities/wallet/",
+  "logo": "https://www.swisssign.com/.resources/swisssign-base/webresources/favicon_SwissSign/apple-touch-icon.png",
   "capability": [
     "holder"
   ],
-  "executionEnvironment":  "edge",
-  "name": "SwissSign Wallet",
-  "company": "SwissSign",
-  "logo": "https://www.swisssign.com/.resources/swisssign-base/webresources/favicon_SwissSign/apple-touch-icon.png",
-  "companyUrl": "https://swisssign.com",
-  "urlWebsite": "https://www.swisssign.com/en/identities/wallet/",
-  "urlAppStore": "https://apps.apple.com/us/app/swisssign-wallet/id6748002550",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.swisssign.wallet",
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "portability": false,
-  "credentialProfiles": [],
-  "credentialFormats": ["SD-JWT VC"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": ["did:web"],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["ECDSA"],
-  "statusManagements": [],
-  "trustManagements": [],
+  "urlAppStore": "https://apps.apple.com/us/app/swisssign-wallet/id6748002550",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.swisssign.wallet",
   "dependencies": [
     "eudi-wallet"
   ],
-  "$schema": "../../schemas/wallet.json"
+  "lastReviewed": "2025-11-07",
+  "credentialFormats": [
+    "sd-jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "did-web"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

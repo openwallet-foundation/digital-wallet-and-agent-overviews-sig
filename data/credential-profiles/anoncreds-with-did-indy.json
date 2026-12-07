@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "AnonCreds with did:indy",
+  "description": "Well-known default profile in all Hyperledger Indy implementations. A favoured profile due to selective disclosure and predicate capability as well as privacy-preserving revocation mechanism. Standardization in community spec in progress (July 2022).",
+  "credentialFormat": "anoncred",
+  "signingAlgorithm": "cl",
+  "statusManagement": "indy-revocation",
+  "keyManagementIssuer": "did-indy",
+  "keyManagementHolder": "link-secrets",
+  "trustManagement": "verifier-knows-issuers",
+  "specification": "https://hyperledger.github.io/anoncreds-spec/"
+}

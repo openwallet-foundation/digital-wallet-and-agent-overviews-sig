@@ -2,9 +2,6 @@ name: Publish GitHub Pages
 
 on:
   pull_request:
-    types:
-      - opened
-      - synchronize
   push:
     branches:
       - main
@@ -14,68 +11,53 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  packages: write
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: 'pages'
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Cache npm dependencies
-        uses: actions/cache@v4
-        with:
-          path: viewer/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
 
       - name: Install dependencies
         run: cd viewer && npm ci
-      
-      - name: Validate
+
+      # validates config/overview.yaml and all files in /data, and checks that the
+      # generated schemas in /schemas are up to date. Errors are shown on the PR files.
+      - name: Validate data
         run: cd viewer && npm run validate
 
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      
-      - name: Cache npm dependencies
-        uses: actions/cache@v4
-        with:
-          path: viewer/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
 
       - name: Install dependencies
         run: cd viewer && npm ci
 
       - name: Lint
-        run: cd viewer && npm run lint
+        run: cd viewer && npm run lint && npm run format:check
 
       - name: Build Angular app
         run: cd viewer && npm run build -- --configuration production --base-href /digital-wallet-and-agent-overviews-sig/
-      
+
       - name: upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -85,21 +67,13 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Cache npm dependencies
-        uses: actions/cache@v4
-        with:
-          path: viewer/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
 
       - name: Install dependencies
         run: cd viewer && npm ci
@@ -133,12 +107,11 @@ jobs:
           name: viewer
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
           path: '.'
 
       - name: Deploy to GitHub Pages

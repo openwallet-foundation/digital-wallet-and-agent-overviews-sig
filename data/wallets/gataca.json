@@ -1,19 +1,42 @@
 {
-  "capability": ["holder"],
-  "company": "Gataca Inc.",
-  "credentialFormats": ["LDP-VC", "JWT-VC"],
-  "credentialProfiles": ["EBSI"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": ["did:key"],
-  "logo": "logos/gataca.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Gataca Wallet",
-  "openSource": false,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["EdDSA", "RSA"],
-  "statusManagements": ["Status List 2021"],
+  "company": "Gataca Inc.",
+  "urlWebsite": "https://gataca.io/products/wallet/",
+  "logo": "logos/gataca.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
   "urlAppStore": "https://apps.apple.com/us/app/gataca/id1498607616",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.gataca.identity",
-  "urlWebsite": "https://gataca.io/products/wallet/"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "ebsi"
+  ],
+  "credentialFormats": [
+    "ldp-vc",
+    "jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "eddsa",
+    "rsa"
+  ],
+  "keyManagements": [
+    "did-key"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

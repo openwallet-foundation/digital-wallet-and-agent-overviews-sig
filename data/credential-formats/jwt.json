@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "JWT",
+  "implementationSupport": "https://jwt.io/libraries",
+  "iprPolicy": "https://trustee.ietf.org/documents/trust-legal-provisions/",
+  "specification": "https://datatracker.ietf.org/doc/rfc7519/",
+  "standardization": "IETF",
+  "encodingScheme": "compact and JSON serialization",
+  "richSchemasSemantic": false,
+  "cryptoAgility": true,
+  "selectiveDisclosure": false,
+  "predicates": false,
+  "compatibleSigningAlgorithms": "ECDSA, EdDSA, RSA",
+  "compatibleKeyManagementsIssuer": [
+    "did:key",
+    "did:web",
+    "did:ebsi",
+    "did:iota",
+    "did:jwk",
+    "did:cheqd",
+    "did:velocity"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "AnonCreds with did:cheqd",
+  "description": "AnonCreds with did:cheqd",
+  "credentialFormat": "anoncred",
+  "signingAlgorithm": "cl",
+  "statusManagement": "indy-revocation",
+  "keyManagementIssuer": "did-cheqd",
+  "keyManagementHolder": "link-secrets",
+  "specification": "https://docs.cheqd.io/identity/advanced/anoncreds"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "JWT VC Issuer Metadata",
+  "specification": "https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "Issuer keys are resolved via https://<issuer>/.well-known/jwt-vc-issuer"
+  },
+  "party": [
+    "issuer"
+  ]
+}

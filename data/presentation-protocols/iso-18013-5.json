@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/presentation-protocols.json",
+  "name": "ISO/IEC 18013-5 (proximity)",
+  "specification": "ISO/IEC 18013-5:2021",
+  "standardization": "ISO/IEC JTC 1/SC 17 (International Standard)",
+  "channel": [
+    "proximity"
+  ]
+}

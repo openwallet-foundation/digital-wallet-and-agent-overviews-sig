@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "ISO mDL",
+  "description": "[Profile description goes here]",
+  "credentialFormat": "mdoc",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "medium-term-expiration",
+  "keyManagementIssuer": "pub-key-in-x-509-cert",
+  "keyManagementHolder": "cose-key",
+  "trustManagement": "verified-issuer-certificate-authority-list-vical",
+  "specification": "ISO 18013-5"
+}

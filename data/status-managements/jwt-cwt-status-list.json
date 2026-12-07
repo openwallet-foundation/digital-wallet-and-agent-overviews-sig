@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/status-managements.json",
+  "name": "JWT/CWT status list",
+  "status": "superseded",
+  "supersededBy": "token-status-list-tsl",
+  "implementationSupport": "https://github.com/vcstuff/draft-looker-oauth-jwt-cwt-status-list",
+  "specification": "https://datatracker.ietf.org/doc/draft-terbu-oauth-sd-jwt-vc/",
+  "standardization": "IETF Individual",
+  "governmentRecognition": false,
+  "category": "Bitstring",
+  "observability": true,
+  "traceability": {
+    "value": true,
+    "description": "potentially possible with malicious issuer by providing a revocation list with a single entry"
+  }
+}

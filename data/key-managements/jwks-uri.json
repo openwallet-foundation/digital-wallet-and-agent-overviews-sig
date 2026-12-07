@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/key-managements.json",
+  "name": "jwks_uri",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "web server"
+  },
+  "keyRotation": true,
+  "keyHistory": {
+    "value": true,
+    "description": "conditional (with OpenID Connect Federation Key History)"
+  },
+  "party": [
+    "issuer"
+  ]
+}

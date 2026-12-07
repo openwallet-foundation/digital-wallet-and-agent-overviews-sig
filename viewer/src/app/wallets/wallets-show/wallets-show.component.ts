@@ -1,8 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { WalletsService } from '../wallets.service';
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
-import { Wallet } from '../types';
-
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,7 +11,25 @@ import { MatChipsModule } from '@angular/material/chips';
 import { filter, Subscription } from 'rxjs';
 import { CaseStudiesListEmbeddedComponent } from '../../case-studies/case-studies-list-embedded/case-studies-list-embedded.component';
 import { DependencyListEmbeddedComponent } from '../../dependencies/dependencies-list-embedded/dependencies-list-embedded.component';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
+import { CatalogService } from '../../catalog/catalog.service';
+import { Category, Field, Wallet } from '../../catalog/catalog.types';
+import { FieldValueComponent } from '../../catalog/field-value.component';
+import { WalletsService } from '../wallets.service';
+
+/** fields that are shown in the header instead of the attribute list */
+const HEADER_FIELDS = [
+  'name',
+  'company',
+  'companyUrl',
+  'urlWebsite',
+  'logo',
+  'contact',
+  'urlAppStore',
+  'urlGooglePlayStore',
+  'dependencies',
+  'status',
+  'lastReviewed',
+];
 
 @Component({
   selector: 'app-wallets-show',
@@ -23,7 +38,6 @@ import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
     MatSnackBarModule,
     MatButtonModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
     MatIconModule,
     MatListModule,
     MatTooltipModule,
@@ -31,69 +45,74 @@ import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
     MatCardModule,
     CaseStudiesListEmbeddedComponent,
     DependencyListEmbeddedComponent,
+    FieldValueComponent,
   ],
-  providers: [WalletsService],
   templateUrl: './wallets-show.component.html',
   styleUrl: './wallets-show.component.scss',
 })
 export class WalletsShowComponent implements OnInit, OnDestroy {
   walletsService = inject(WalletsService);
+  catalog = inject(CatalogService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  private snachBar = inject(MatSnackBar);
+  private snackBar = inject(MatSnackBar);
 
   wallet?: Wallet;
   logoError = true;
-  private routerSubscription?: Subscription;
   invalid?: string;
+  private routerSubscription?: Subscription;
+
+  /** attributes shown in the overview list, taken from the config */
+  attributes: Field[] = this.catalog.walletEntity.fields.filter(
+    f => f.type !== 'support' && !HEADER_FIELDS.includes(f.key)
+  );
+  categories: Category[] = this.catalog.categories;
 
   async ngOnInit(): Promise<void> {
-    this.walletsService.getErrors();
     this.routerSubscription = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
-        this.loadWallet();
-      });
+      .subscribe(() => this.loadWallet());
     this.loadWallet();
+    await this.walletsService.getErrors();
+    if (this.wallet) this.invalid = this.walletsService.invalidEntry(this.wallet.id);
   }
 
   ngOnDestroy(): void {
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
+    this.routerSubscription?.unsubscribe();
   }
 
-  private async loadWallet() {
+  private loadWallet() {
     const id = this.route.snapshot.paramMap.get('id') as string;
-    this.wallet = await this.walletsService.find(id);
+    this.wallet = this.walletsService.find(id);
     if (!this.wallet) {
-      this.router.navigate(['/']).then(() => this.snachBar.open(`${id} not found`));
+      this.router.navigate(['/wallets']).then(() => this.snackBar.open(`${id} not found`, 'Close'));
+      return;
     }
-    this.invalid = await this.walletsService.invalidEntry(id);
+    this.invalid = this.walletsService.invalidEntry(id);
+  }
+
+  supportField(category: Category) {
+    return this.catalog.walletField(category.walletField)!;
+  }
+
+  supported(category: Category) {
+    return this.wallet?.support[category.id] ?? [];
+  }
+
+  isStale() {
+    return this.wallet ? this.catalog.isStale(this.wallet) : false;
   }
 
   getSupport(value?: string) {
     if (!value) return;
-    if (value.includes('@')) return `mailto:${value}`;
+    if (value.includes('@') && !value.startsWith('http')) return `mailto:${value}`;
     return value;
   }
 
-  /**
-   * Get all references execpt the own one from the list.
-   * @param references
-   * @returns
-   */
-  filterReferences(references: string[]) {
-    return references.filter(reference => reference !== (this.wallet as Wallet).name);
-  }
-
-  /**
-   * Share the wallet
-   * @returns
-   */
   share() {
     if (!navigator.share) {
-      this.snachBar.open('Your browser does not support sharing');
+      navigator.clipboard?.writeText(window.location.href);
+      this.snackBar.open('Link copied to clipboard', 'Close', { duration: 3000 });
       return;
     }
     navigator.share({

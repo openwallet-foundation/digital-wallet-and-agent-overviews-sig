@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "CESR/CESR Proof",
+  "specification": "https://www.ietf.org/archive/id/draft-pfeairheller-cesr-proof-00.html",
+  "standardization": "IETF (intention to go to Blockchain WG)",
+  "cryptoAgility": true,
+  "selectiveDisclosure": true
+}

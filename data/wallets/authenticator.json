@@ -1,15 +1,28 @@
 {
-  "capability": ["holder"],
-  "company": "Microsoft",
-  "credentialFormats": ["JWT-VC"],
-  "keyManagements": ["did:web"],
-  "logo": "logos/authenticator.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Authenticator",
-  "openSource": false,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
+  "company": "Microsoft",
+  "urlWebsite": "https://www.microsoft.com/en-us/security/mobile-authenticator-app",
+  "logo": "logos/authenticator.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
   "urlAppStore": "https://go.microsoft.com/fwlink/p/?linkid=2168643&clcid=0x409",
   "urlGooglePlayStore": "https://go.microsoft.com/fwlink/p/?linkid=2168850&clcid=0x409",
-  "urlWebsite": "https://www.microsoft.com/en-us/security/mobile-authenticator-app"
+  "lastReviewed": "2025-09-08",
+  "credentialFormats": [
+    "jwt-vc"
+  ],
+  "keyManagements": [
+    "did-web"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }
