@@ -1,31 +1,83 @@
 {
-  "data": {
-    "battery-passport": {
-      "stakeholders.0.contact": "https://www.rcsglobal.com/",
-      "url": "https://www.spherity.com/newsroom/catena-x-certified-battery-passport-solution"
+  "credential-profiles": {
+    "ngi-atlantic-for-openid4vcs": {
+      "description": "https://ngiatlantic.info\nhttps://ngiatlantic.eu/funded-experiments/next-generation-ssi-standards",
+      "specification": "https://ngiatlantic.info"
+    },
+    "irma-yivi-wallet": {
+      "description": "https://dominoweb.draco.res.ibm.com/reports/rz3730_revised.pdf"
+    }
+  },
+  "credential-formats": {
+    "acdc": {
+      "specification": "https://trustoverip.github.io/tswg-acdc-specification/"
+    },
+    "idemix-attribute-based-credential": {
+      "implementationSupport": "https://github.com/privacybydesign/gabi (cryptography), https://github.com/privacybydesign/irmago (semantics, wallet, servers, more)"
+    }
+  },
+  "signing-algorithms": {
+    "bbs-plus-with-public-key-binding": {
+      "implementationSupport": "https://github.com/mattrglobal/bbs-signatures"
+    }
+  },
+  "key-managements": {
+    "did-peer": {
+      "implementationSupport": "https://identity.foundation/peer-did-method-spec/index.html"
+    },
+    "did-webvh": {
+      "specification": "https://identity.foundation/didwebvh/v1.0"
+    },
+    "did-key": {
+      "implementationSupport": "https://w3c-ccg.github.io/did-method-key/"
+    },
+    "did-dyne": {
+      "implementationSupport": "https://forkbomb.solutions/component/w3c-did-federate-service/"
+    }
+  },
+  "status-managements": {
+    "rsa-b-cryptographic-accumulator-based-on-rsa": {
+      "specification": "https://eprint.iacr.org/2017/043.pdf"
+    }
+  },
+  "presentation-protocols": {
+    "presentation-exchange-v1": {
+      "specification": "https://identity.foundation/presentation-exchange/spec/v1.0.0/"
+    },
+    "present-proof-v2": {
+      "specification": "https://hyperledger.github.io/aries-rfcs/latest/aip2/0454-present-proof-v2"
+    }
+  },
+  "trust-managements": {
+    "train": {
+      "implementationSupport": "https://gitlab.cc-asp.fraunhofer.de/train"
+    }
+  },
+  "wallets": {
+    "bc-wallet": {
+      "urlWebsite": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-wallet"
     },
     "credebl": {
       "logo": "https://docs.credebl.id/docs/~gitbook/image?url=https%3A%2F%2F292774163-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FnsdydI5ziLfZ8yT3e0r8%252Fuploads%252Fgit-blob-aebb44e64f372d89665a2642d259467d5bb4a39e%252FGitbook%2520Cover%2520Image.png%3Falt%3Dmedia&width=1248&dpr=2&quality=100&sign=5d2292e3&sv=2"
-    },
-    "dock-wallet": {
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.dockapp",
-      "urlAppStore": "https://apps.apple.com/ph/app/dock-wallet/id1565227368",
-      "urlWebsite": "https://www.dock.io/dock-wallet-app"
-    },
-    "anonyome-enterprise-wallet": {
-      "urlWebsite": "https://sudoplatform.com/verifiable-credentials/",
-      "companyUrl": "https://www.anonyome.com"
-    },
-    "endorser-mobile": {
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ch.endorser.mobile"
     },
     "anonyome-wallet": {
       "urlWebsite": "https://sudoplatform.com/identity-wallet/",
       "companyUrl": "https://www.anonyome.com"
     },
+    "anonyome-enterprise-wallet": {
+      "urlWebsite": "https://sudoplatform.com/verifiable-credentials/",
+      "companyUrl": "https://www.anonyome.com"
+    },
+    "dock-wallet": {
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.dockapp",
+      "urlAppStore": "https://apps.apple.com/ph/app/dock-wallet/id1565227368"
+    },
+    "endorser-mobile": {
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ch.endorser.mobile"
+    },
     "essif-wallet": {
-      "urlWebApp": "https://wallet.essif.sk/",
-      "urlWebsite": "https://docs.essif.sk/en/home-english/"
+      "urlWebsite": "https://docs.essif.sk/en/home-english/",
+      "urlWebApp": "https://wallet.essif.sk/"
     },
     "esatus-wallet": {
       "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.esatus.wallet&hl=de_DE&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
@@ -33,9 +85,7 @@
       "urlWebsite": "https://esatus.com/index.html%3Fp=7663&lang=en.html"
     },
     "eudiplo": {
-      "urlWebsite": "https://openwallet-foundation-labs.github.io/eudiplo/main/",
-      "contact": "https://github.com/openwallet-foundation-labs/eudiplo/issues",
-      "downloadSource": "https://github.com/openwallet-foundation-labs/eudiplo"
+      "urlWebsite": "https://openwallet-foundation-labs.github.io/eudiplo/main/"
     },
     "forkbomb-didroom": {
       "urlAppStore": "https://apps.apple.com/app/6670396049"
@@ -43,67 +93,32 @@
     "gimly": {
       "urlWebsite": "https://gimly.io/"
     },
-    "jssoft-frosch-wallet": {
-      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png"
-    },
-    "jssoft-frosch-work": {
-      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png"
-    },
     "identry": {
       "urlAppStore": "https://apps.apple.com/us/app/identry/id1609224919",
       "urlWebsite": "https://identry.io/"
     },
-    "lissi-wallet": {
-      "companyUrl": "https://www.lissi.id/",
-      "urlWebsite": "https://www.lissi.id/for-users"
+    "jssoft-frosch-work": {
+      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png"
     },
-    "lissi-eudi-wallet-connector": {
-      "companyUrl": "https://www.lissi.id/",
-      "urlWebsite": "https://www.lissi.id/eudi-wallet-connector",
-      "urlWebApp": "https://www.lissi.id/?r=0#user-flow"
+    "jssoft-frosch-wallet": {
+      "logo": "https://www.js-soft.com/wp-content/uploads/2022/03/Logo-js-soft.png"
+    },
+    "mykeepin": {
+      "urlWebsite": "https://metadium.com/Portfolio/DApp/Wallet"
+    },
+    "organization-wallet": {
+      "urlWebsite": "https://orgwallet.de/en/"
     },
     "orbit-edge-wallet": {
       "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.northernblock",
       "urlAppStore": "https://apps.apple.com/us/app/orbit-edge/id1508037063",
       "urlWebsite": "https://northernblock.io/orbit-edge-wallet/"
     },
-    "organization-wallet": {
-      "urlWebsite": "https://orgwallet.de/en/"
-    },
-    "mykeepin": {
-      "urlWebsite": "https://metadium.com/Portfolio/DApp/Wallet",
-      "urlAppStore": "https://apps.apple.com/kr/app/mykeepin-%EC%BD%94%EC%9D%B8%ED%94%8C%EB%9F%AC%EA%B7%B8-%EB%94%94%EC%A7%80%ED%84%B8-id/id1479166844"
-    },
     "preparese-mobile": {
       "urlWebsite": "https://www.preparese.info/"
     },
     "mattr-wallet": {
-      "urlWebsite": "https://learn.mattr.global/tutorials/wallets/overview",
-      "urlAppStore": "https://apps.apple.com/us/app/mattr-wallet/id1518660243"
-    },
-    "sowl": {
-      "urlWebsite": "https://esatus.com/en/digital-identity/"
-    },
-    "swisssign-wallet": {
-      "companyUrl": "https://swisssign.com",
-      "urlWebsite": "https://www.swisssign.com/en/identities/wallet/"
-    },
-    "spherity-wallet": {
-      "urlWebsite": "https://www.spherity.com/enterprise-identity-wallet"
-    },
-    "trisic-id": {
-      "urlAppStore": "https://apps.apple.com/us/app/trinsic-id/id1475160728",
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=id.streetcred.apps.mobile",
-      "downloadSource": "https://github.com/trinsic-id/wallet-reference-app",
-      "urlWebsite": "https://trinsic.id/an-introduction-to-the-trinsic-wallet/"
-    },
-    "verida": {
-      "urlAppStore": "https://apps.apple.com/tr/app/verida-wallet/id1546599632",
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=io.verida.vault"
-    },
-    "sphereon-wallet": {
-      "urlWebsite": "https://sphereon.com/sphereon-products/sphereon-wallet/",
-      "downloadSource": "https://github.com/Sphereon-Opensource/ssi-mobile-wallet"
+      "urlWebsite": "https://learn.mattr.global/tutorials/wallets/overview"
     },
     "altme": {
       "urlWebsite": "https://altme.io/",
@@ -113,29 +128,25 @@
       "urlWebsite": "https://atalaprism.io/"
     },
     "authbound-wallet": {
-      "logo": "https://www.google.com/s2/favicons?domain=authbound.io&sz=128",
       "companyUrl": "https://authbound.io",
-      "urlWebsite": "https://authbound.io"
+      "urlWebsite": "https://authbound.io",
+      "logo": "https://www.google.com/s2/favicons?domain=authbound.io&sz=128"
     },
     "authenticator": {
-      "urlAppStore": "https://go.microsoft.com/fwlink/p/?linkid=2168643&clcid=0x409",
-      "urlGooglePlayStore": "https://go.microsoft.com/fwlink/p/?linkid=2168850&clcid=0x409"
+      "urlAppStore": "https://go.microsoft.com/fwlink/p/?linkid=2168643&clcid=0x409"
     },
     "blockcerts-wallet": {
       "urlAppStore": "https://itunes.apple.com/us/app/blockcerts-wallet/id1146921514?mt=8"
     },
     "did-wallet": {
+      "urlWebsite": "https://www.arcblock.io/content/collections/en/did-wallet",
       "urlAppStore": "https://itunes.apple.com/app/id1460083542",
-      "urlWebApp": "https://www.didwallet.io/",
-      "urlWebsite": "https://www.arcblock.io/content/collections/en/did-wallet"
+      "urlWebApp": "https://www.didwallet.io/"
     },
     "digidentity-wallet": {
       "companyUrl": "https://digidentity.eu",
       "urlWebsite": "https://digidentity.eu",
       "urlAppStore": "https://apps.apple.com/app/id916749732"
-    },
-    "dock-certs": {
-      "downloadSource": "https://github.com/orgs/docknetwork/"
     },
     "eecc-verifier": {
       "urlWebsite": "https://ssi.eecc.de/verifier/"
@@ -160,20 +171,8 @@
     "holdr": {
       "urlWebsite": "https://indicio.tech/holdr/"
     },
-    "hovi-business-wallet": {
-      "companyUrl": "https://hovi.id"
-    },
-    "hovi-cloud-wallet": {
-      "companyUrl": "https://hovi.id"
-    },
-    "hovi-mobile-wallet": {
-      "companyUrl": "https://hovi.id"
-    },
     "igrant.io-data-wallet": {
       "urlAppStore": "https://apple.co/2Mz9nJp"
-    },
-    "kaytrust-wallet": {
-      "urlAppStore": "https://apps.apple.com/us/app/mytrust-wallet/id1477073898"
     },
     "learner-credential-wallet": {
       "companyUrl": "https://digitalcredentials.mit.edu/"
@@ -190,95 +189,130 @@
       "companyUrl": "https://www.namirial.com",
       "urlWebApp": "https://wallet-demo.namirial.com"
     },
-    "namirial-wallet": {
-      "companyUrl": "https://www.namirial.com"
-    },
     "nextcert-issuer": {
       "urlWebsite": "https://nextid.com/nextcert-issuer/"
     },
     "orbit-enterprise": {
       "urlWebsite": "https://northernblock.io/orbit-enterprise/"
     },
-    "paradym-wallet": {
-      "urlAppStore": "https://apps.apple.com/nl/app/paradym-wallet/id6449846111?l=en"
-    },
     "passivebolt-keyshare": {
       "companyUrl": "https://passivebolt.com",
       "urlWebsite": "https://passivebolt.com"
     },
-    "procivis-one-verifier": {
-      "urlAppStore": "https://apps.apple.com/at/app/procivis-one-mobile-verifier/id6648778109"
+    "procivis-one-wallet": {
+      "downloadSource": "https://github.com/procivis/one-wallet"
     },
     "selfkey-wallet": {
+      "urlWebsite": "https://selfkey.org/selfkey-wallet/",
+      "downloadSource": "https://github.com/SelfKeyFoundation/Identity-Wallet",
       "urlAppStore": "https://selfkey.org/selfkey-wallet-ios-download",
-      "urlGooglePlayStore": "https://selfkey.org/selfkey-wallet-android-download",
-      "urlWebsite": "https://selfkey.org/selfkey-wallet/"
+      "urlGooglePlayStore": "https://selfkey.org/selfkey-wallet-android-download"
     },
     "sovio-platform": {
-      "companyUrl": "https://www.ayanworks.com"
+      "companyUrl": "https://www.ayanworks.com",
+      "urlWebsite": "https://sovio.id/",
+      "logo": "https://www.ayanworks.com/assets/Landing%20Page/sovio-Wallet%201.svg"
     },
     "sovio-wallet": {
       "companyUrl": "https://www.ayanworks.com",
-      "urlWebsite": "https://sovio.id/"
+      "urlWebsite": "https://sovio.id/",
+      "urlAppStore": "https://apps.apple.com/in/app/sovio-wallet-adeya-wallet/id6463845498"
+    },
+    "sowl": {
+      "urlWebsite": "https://esatus.com/en/digital-identity/"
+    },
+    "sphereon-wallet": {
+      "urlWebsite": "https://sphereon.com/sphereon-products/sphereon-wallet/",
+      "downloadSource": "https://github.com/Sphereon-Opensource/ssi-mobile-wallet",
+      "urlAppStore": "https://apps.apple.com/us/app/sphereon-wallet/id1661096796"
+    },
+    "spherity-wallet": {
+      "urlWebsite": "https://www.spherity.com/enterprise-identity-wallet"
+    },
+    "swisssign-wallet": {
+      "companyUrl": "https://swisssign.com",
+      "urlWebsite": "https://www.swisssign.com/en/identities/wallet/",
+      "logo": "https://www.swisssign.com/.resources/swisssign-base/webresources/favicon_SwissSign/apple-touch-icon.png",
+      "urlAppStore": "https://apps.apple.com/us/app/swisssign-wallet/id6748002550",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.swisssign.wallet"
     },
     "talao": {
+      "urlWebsite": "https://talao.io/",
+      "downloadSource": "https://github.com/TalaoDAO/talao-wallet",
       "urlAppStore": "https://apps.apple.com/app/talao-wallet/id1582183266#?platform=iphone",
-      "urlWebsite": "https://talao.io/"
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=co.talao.wallet"
+    },
+    "trisic-id": {
+      "urlWebsite": "https://trinsic.id/an-introduction-to-the-trinsic-wallet/",
+      "downloadSource": "https://github.com/trinsic-id/wallet-reference-app",
+      "urlAppStore": "https://apps.apple.com/us/app/trinsic-id/id1475160728",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=id.streetcred.apps.mobile"
     },
     "trisic-platform": {
       "urlWebsite": "https://trinsic.id/platform/"
     },
+    "verida": {
+      "urlWebsite": "https://www.verida.io/",
+      "urlAppStore": "https://apps.apple.com/tr/app/verida-wallet/id1546599632",
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=io.verida.vault"
+    },
     "vidcredentials": {
-      "urlWebApp": "https://try.vidchain.net/demo",
-      "urlWebsite": "https://www.validatedid.com/en/vidchain/vidcredentials"
+      "urlWebsite": "https://www.validatedid.com/en/vidchain/vidcredentials",
+      "urlWebApp": "https://try.vidchain.net/demo"
     },
     "vidos-id": {
       "companyUrl": "https://vidos.id",
       "urlWebsite": "https://vidos.id",
+      "logo": "https://vidos-id.github.io/static-assets/openwallet_foundation/vidos-logo-onwhite.png",
       "urlWebApp": "https://vidos.id"
     },
     "vidua": {
       "companyUrl": "https://cleverbase.com/en/",
+      "urlWebsite": "https://cleverbase.com/en/products/cleverbase-wallet/",
       "urlAppStore": "https://apps.apple.com/app/cleverbase/id6443842104",
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=nl.vidua.wallet",
-      "urlWebsite": "https://cleverbase.com/en/products/cleverbase-wallet/"
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=nl.vidua.wallet"
     },
     "vidwallet": {
+      "urlWebsite": "https://www.validatedid.com/en/vidchain/vidwallet",
       "urlAppStore": "https://apps.apple.com/si/app/vidwallet/id1554340592",
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.validatedid.wallet&hl=en_US&gl=US",
-      "urlWebsite": "https://www.validatedid.com/en/vidchain/vidwallet"
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.validatedid.wallet&hl=en_US&gl=US"
     },
     "walt.id": {
+      "urlWebsite": "https://walt.id/",
       "downloadSource": "https://github.com/walt-id/waltid-identity",
-      "urlWebApp": "https://wallet.walt.id/",
-      "urlWebsite": "https://walt.id/"
+      "urlWebApp": "https://wallet.walt.id/"
     },
     "wwwallet": {
+      "urlWebsite": "https://wwwallet.github.io/wallet-docs/",
       "downloadSource": "https://github.com/wwWallet",
-      "urlWebApp": "https://demo.wwwallet.org/",
-      "urlWebsite": "https://wwwallet.github.io/wallet-docs/"
+      "urlWebApp": "https://demo.wwwallet.org/"
     },
     "yivi": {
+      "urlWebsite": "https://irma.app/docs/yivi-app/",
       "downloadSource": "https://github.com/privacybydesign/irmamobile/",
       "urlAppStore": "https://itunes.apple.com/nl/app/irma-authentication/id1294092994",
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=org.irmacard.cardemu",
-      "urlWebsite": "https://irma.app/docs/yivi-app/"
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=org.irmacard.cardemu"
     },
     "yourd-connect": {
-      "logo": "https://cdn.yourd.xyz/yourDLogo.png",
       "companyUrl": "https://www.yourd.xyz",
-      "urlWebsite": "https://www.yourd.xyz/yourd_app"
+      "urlWebsite": "https://www.yourd.xyz/yourd_app",
+      "logo": "https://cdn.yourd.xyz/yourDLogo.png"
     },
     "yourd-studio": {
-      "logo": "https://cdn.yourd.xyz/yourDLogo.png",
       "companyUrl": "https://www.yourd.xyz",
-      "urlWebsite": "https://www.yourd.xyz/yourd_studio"
+      "urlWebsite": "https://www.yourd.xyz/yourd_studio",
+      "logo": "https://cdn.yourd.xyz/yourDLogo.png"
     },
     "zada": {
+      "urlWebsite": "https://zada.io/",
       "downloadSource": "https://github.com/lycheeventures/zada-wallet",
       "urlAppStore": "https://apps.apple.com/us/app/zada-wallet/id1578666669",
-      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.zadanetwork.wallet",
-      "urlWebsite": "https://zada.io/"
+      "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.zadanetwork.wallet"
+    }
+  },
+  "case-studies": {
+    "battery-passport": {
+      "url": "https://www.spherity.com/newsroom/catena-x-certified-battery-passport-solution"
     }
   }
 }

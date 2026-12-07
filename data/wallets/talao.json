@@ -1,4 +1,6 @@
 {
+  "urlWebsite": "https://talao.io/",
+  "downloadSource": "https://github.com/TalaoDAO/talao-wallet",
   "urlAppStore": "https://apps.apple.com/app/talao-wallet/id1582183266#?platform=iphone",
-  "urlWebsite": "https://talao.io/"
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=co.talao.wallet"
 }
