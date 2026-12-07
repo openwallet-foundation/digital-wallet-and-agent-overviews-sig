@@ -3,6 +3,7 @@
   "$id": "https://raw.githubusercontent.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/main/schemas/dependencies.json",
   "$comment": "GENERATED from config/overview.yaml by `cd viewer && npm run data`. Do not edit by hand.",
   "title": "Dependency",
+  "description": "Libraries, SDKs and frameworks wallets and agents are built on.",
   "type": "object",
   "additionalProperties": false,
   "required": [

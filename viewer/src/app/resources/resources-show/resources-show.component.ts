@@ -90,7 +90,8 @@ export class ResourcesShowComponent implements OnInit {
     this.impliedWallets = wallets.filter(w => isImplied(w));
   }
 
+  /** Link to the definition of a field, see DefinitionComponent */
   definitionLink(field: Field): string[] {
-    return ['/definitions', this.category!.title, field.title];
+    return ['/definitions', this.category!.id, field.key];
   }
 }

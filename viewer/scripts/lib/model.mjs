@@ -22,6 +22,7 @@ export const DEFAULT_ID_PATTERN = '^[a-z0-9]+(-[a-z0-9]+)*$';
  * @property {string} type
  * @property {string} title
  * @property {string} [description]
+ * @property {string} [definition]  long-form markdown for the definitions page
  * @property {boolean} [required]
  * @property {boolean} [filter]
  * @property {string} [to]
@@ -35,6 +36,8 @@ export const DEFAULT_ID_PATTERN = '^[a-z0-9]+(-[a-z0-9]+)*$';
  * @property {string} title
  * @property {string} titlePlural
  * @property {string} [description]
+ * @property {string} [definition]   long-form markdown for the definitions page
+ * @property {string} [supportDefinition]  wallets only: explains the technology support fields
  * @property {string} [walletField]  categories only
  * @property {string} [route]        categories only
  * @property {boolean} [inheritReferences]
@@ -45,7 +48,7 @@ export const DEFAULT_ID_PATTERN = '^[a-z0-9]+(-[a-z0-9]+)*$';
 
 /**
  * Reads and validates the configuration.
- * @returns {{ raw: any, site: any, freshness: any, categories: Collection[], entities: Record<string, Collection>, collections: Collection[] }}
+ * @returns {{ raw: any, site: any, freshness: any, commonCategoryFields: Field[], categories: Collection[], entities: Record<string, Collection>, collections: Collection[] }}
  */
 export function loadModel() {
   const raw = parse(readFileSync(CONFIG_FILE, 'utf8'));
@@ -81,6 +84,7 @@ export function loadModel() {
       title: cat.title,
       titlePlural: cat.titlePlural,
       description: cat.description,
+      definition: cat.definition,
       walletField: cat.walletField,
       route: cat.route ?? `/resources/${cat.id}`,
       inheritReferences: cat.inheritReferences ?? false,
@@ -97,6 +101,9 @@ export function loadModel() {
       kind: 'entity',
       title: entity.title,
       titlePlural: entity.titlePlural,
+      description: entity.description,
+      definition: entity.definition,
+      supportDefinition: entity.supportDefinition,
       idPattern: entity.idPattern ?? DEFAULT_ID_PATTERN,
       fields: toFields(entity.fields),
       table: entity.table,
@@ -139,7 +146,12 @@ export function loadModel() {
   if (problems.length) {
     throw new Error(`config/overview.yaml is inconsistent:\n  ${problems.join('\n  ')}`);
   }
-  return { raw, site: raw.site, freshness: raw.freshness, categories, entities, collections };
+  return {
+    raw,
+    site: raw.site,
+    freshness: raw.freshness,
+    commonCategoryFields: toFields(raw.commonCategoryFields),
+    categories, entities, collections };
 }
 
 function dedupeFields(fields, owner, problems) {
