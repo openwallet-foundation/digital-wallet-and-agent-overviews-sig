@@ -17,6 +17,12 @@
 #   text[]    -> list of strings
 #   ref       -> id of an entry in another category/entity (`to`); ref[] -> list of ids
 #   link[]    -> list of { name, url };  contact[] -> list of { name, contact? }
+#
+# Texts:
+#   description -> one line, shown as tooltip, in the JSON schemas and in the issue form
+#   definition  -> optional long-form explanation (markdown) for the definitions page of the viewer
+#                  (/definitions/<category or entity id>/<field key>); categories and entities
+#                  can have one as well
 
 site:
   title: Digital Wallet and Agent Overview
@@ -35,26 +41,42 @@ sharedFields:
     type: text
     title: Implementation Support
     description: Links to SDKs or documentation on how to implement it. Objective field, only link to resources.
+    definition: |-
+      For developers it is important to know to what extent a technology has been implemented. List the software libraries or SDKs that implement it, or link to documentation on how to implement it.
   iprPolicy:
     type: text
     title: IPR Policy
     description: What is the policy regarding intellectual properties associated with this technology?
+    definition: |-
+      Information on the status of patents and knowledge of possible IP rights are important for the adoption of new technologies. List the known status of existing or expired patents, or link to the IPR policies that were in effect for the creation of the standards and specifications.
+
+      The existence of an IPR policy does not guarantee that parties that were not involved in the process hold no patents.
   specification:
     type: text
     title: Specification
     description: Where is it specified? Ideally a link to the specification.
+    definition: |-
+      Specifications are essential for interoperability and security assessments. Whenever a specification is publicly available, link to it.
   standardization:
     type: text
     title: Standardization (Body, Process)
     description: Under which standardization body and which standards track/status is it standardized?
+    definition: |-
+      Under which standardization body and working group the technology is standardized, and the status of the standard (e.g. draft, final specification, recommendation, international standard), or which standards track is intended for emerging technologies.
   governmentRecognition:
     type: flag
     title: Recognition by government authorities (NIST, BSI, ...)
     description: Is it recognized in regulatory frameworks of leading government bodies?
+    definition: |-
+      For regulated use cases, national agencies publish lists of recommended and accepted cryptographic mechanisms, e.g. the German BSI in [TR-02102](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html) or NIST in FIPS 186-5 (Digital Signature Standard). This property describes whether the technology is recommended by such agencies. Use the description of the answer to name them.
   performance:
     type: text
     title: Performance
     description: How performant is it?
+    definition: |-
+      How performant is the technology for issuer, holder and verifier? For signing algorithms this covers signing and verification time and the size of signatures and keys; for status management the computational and bandwidth cost of checking and updating the status.
+
+      Performance depends a lot on the implementation and the hardware, so give the context or a source of the numbers.
 
 # Every category automatically gets these fields in addition to its own.
 commonCategoryFields:
@@ -63,11 +85,21 @@ commonCategoryFields:
     title: Name
     required: true
     description: Human readable name. The id of an entry is its file name (lowercase, dash separated).
+    definition: |-
+      The id of an entry is its file name (lowercase, dash separated); the name is what the overview displays.
+
+      If a technology exists in several versions, add one entry per version when the versions are not backwards compatible or differ in the properties compared here (e.g. *Present Proof v1.0* and *Present Proof v2*). Mark older versions with **Status** and **Superseded by**.
   status:
     type: enum
     title: Status
     description: Lifecycle status of this technology. Superseded or deprecated entries stay listed for reference.
     default: current
+    definition: |-
+      - **Current**: the technology is in use or under active development.
+      - **Superseded**: a newer version or a replacement exists, which **Superseded by** points to. Superseded entries stay listed because deployed wallets still support them, e.g. *Status List 2021* was superseded by *Bitstring Status List*.
+      - **Deprecated**: should not be used for new implementations, e.g. because the work on the specification stopped or it is known to be insecure, without a direct successor.
+
+      The status describes the technology, not its support by a wallet: a wallet keeps listing a superseded technology as long as it supports it.
     values:
       - { value: current, label: Current }
       - { value: superseded, label: Superseded, description: A newer version or replacement exists (see supersededBy) }
@@ -77,6 +109,8 @@ commonCategoryFields:
     to: self
     title: Superseded by
     description: The entry that replaces this one.
+    definition: |-
+      Only set for superseded entries. It is the id of an entry of the same category. The detail page of a superseded entry links to its replacement.
 
 # Technology categories. Wallets reference entries of these categories via `walletField`.
 categories:
@@ -90,136 +124,247 @@ categories:
       management, protocols and trust management. Supporting a profile implies supporting its parts.
     # when a wallet lists a profile, the referenced entries are added to the wallet as "via <profile>"
     inheritReferences: true
+    definition: |-
+      A credential profile is a concrete combination of technologies that together form a complete credential ecosystem: credential format, signing algorithm, key management for issuer and holder, status management, issuance and presentation protocol, and trust management.
+
+      **Implied support.** When a wallet lists a credential profile, it implicitly supports all technologies the profile references. The overview adds them to the wallet, marked as *implied by* the profile, so a wallet does not need to repeat them. List a technology explicitly when the wallet supports it outside of a profile, or to add a version, a note or evidence.
     fields:
       description:
         type: longtext
         title: Description
         required: true
         description: A brief description of the credential profile
+        definition: |-
+          A brief description of the credential profile and the use case or ecosystem it is intended for.
       credentialFormat:
         type: ref
         to: credential-formats
         title: Credential Format
         required: true
+        definition: |-
+          The format of the credentials, e.g. SD-JWT VC, mdoc or AnonCreds.
       signingAlgorithm:
         type: ref
         to: signing-algorithms
         title: Signing Algorithm
         required: true
+        definition: |-
+          The signing algorithm used by the issuer, e.g. ES256, EdDSA or BBS.
       statusManagement:
         type: ref
         to: status-managements
         title: Status Management
+        definition: |-
+          The mechanism to revoke or suspend credentials, e.g. Token Status List, Bitstring Status List or a cryptographic accumulator. Previously called *status algorithm*.
       keyManagementIssuer:
         type: ref
         to: key-managements
         title: Key Management (Issuer)
         required: true
+        definition: |-
+          How the keys of the issuer are managed and resolved, e.g. X.509 certificates, did:web or did:key.
       keyManagementHolder:
         type: ref
         to: key-managements
         title: Key Management (Holder)
         required: true
+        definition: |-
+          How the keys of the holder are managed, e.g. a JWK bound to the credential, did:jwk or link secrets.
       issuanceProtocol:
         type: ref
         to: issuance-protocols
         title: Issuance Protocol
+        definition: |-
+          The protocol used to issue credentials, e.g. OpenID4VCI or Issue Credential v2.
       presentationProtocol:
         type: ref
         to: presentation-protocols
         title: Presentation Protocol
+        definition: |-
+          The protocol used to present credentials, e.g. OpenID4VP, ISO/IEC 18013-5 or Present Proof v2.
       trustManagement:
         type: ref
         to: trust-managements
         title: Trust Management
+        definition: |-
+          How parties establish trust in each other, e.g. X.509 PKI or trust registries.
       specification:
         type: text
         title: Formal Specification
         description: A link to a formal specification of the credential profile.
+        definition: |-
+          A link to a formal specification or profile document that defines the credential profile, e.g. the OpenID4VC High Assurance Interoperability Profile (HAIP).
 
   - id: credential-formats
     title: Credential Format
     titlePlural: Credential Formats
     walletField: credentialFormats
     description: The data model and encoding of a credential.
+    definition: |-
+      The format that is used to store the credential. This normally involves a format combining the claims and the signature into one object.
     use: [implementationSupport, iprPolicy, specification, standardization]
     fields:
       encodingScheme:
         type: text
         title: Encoding Scheme
         description: Data encoding on the storage layer which applies to this credential format
+        definition: |-
+          There are various ways to encode the information within a credential, such as JSON, JSON-LD or CBOR. The encoding scheme impacts the size of credentials and how efficiently they can be parsed.
       richSchemasSemantic:
         type: flag
         title: Rich Schemas-Semantic
         description: Is the credential format able to communicate data or annotations that supports the semantic understanding of the credential data?
+        definition: |-
+          Rich schemas are hierarchically composable, graph-based representations of complex data. They enable a semantic, machine-readable understanding of the credential data.
       cryptoAgility:
         type: flag
         title: Crypto Agility
         description: Is the credential format capable to cover different cryptographic algorithms without any requirements and achieve cryptographic agility, as demanded by regulations?
+        definition: |-
+          To support long-term security, the cryptographic algorithms used for encrypting, signing and hashing should be replaceable without losing features. Crypto agility can mean increasing the number of bits of the keys, or replacing the algorithm with a new one.
+
+          It is difficult to predict when an algorithm needs to be replaced. Typical reasons are:
+
+          - the algorithm is broken and security is suddenly lost,
+          - the available computation power is high enough for a brute force attack in acceptable time,
+          - faster algorithms with the same features and security become available.
+
+          The German BSI publishes a [technical guideline with recommended algorithms and key lengths](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html).
       selectiveDisclosure:
         type: flag
         title: Selective Disclosure
         description: Is the credential format capable of selective disclosure - presenting or revealing a subset of claims/attributes - without relying on architecture and protocol solutions like Just-in-Time issuance or a presentation transformation by a trusted third party?
+        definition: |-
+          Selective disclosure allows a holder to present a subset of the claims of a credential. This minimizes the information about the holder that is shared with the verifier.
+
+          For example, the government issues a passport credential to Alice, including her first name, last name, birthday and social security number. When Alice wants to buy alcohol in a supermarket, she has to prove that she is of legal drinking age. Showing her passport reveals all attributes, although the supermarket only needs her birthday. With selective disclosure she presents her birthday only.
+
+          Selective disclosure can be achieved through:
+
+          1. **signature algorithms** that support it (e.g. BBS or CL signatures),
+          2. a **salted hash approach** in the design of the credential format, where the salted hashes of the claims are signed instead of the claims themselves (e.g. SD-JWT, mdoc),
+          3. **governance**, where a community agrees on signing each attribute separately,
+          4. **architecture**, e.g. just-in-time issuance or a transformation by a trusted third party.
+
+          Only the first two count here, because they are properties of the format and its signature algorithm.
       predicates:
         type: flag
         title: Predicates
         description: Is the credential format able to produce general-purpose predicates, that means attestations without revealing the data, e.g. a proof to be over 18 without revealing the date of birth?
+        definition: |-
+          Predicates further decrease the amount of information shared. A predicate checks a value against a condition, resulting in true or false.
+
+          For example, Alice proves that she is older than 18 with the predicate *age ≥ 18*, without revealing her birthday or her exact age.
+
+          Predicates can also be provided on a governance level, e.g. when the issuer issues common predicates such as *age over 18* as separate claims. Here, only general-purpose predicates are considered, which the holder can derive with zero-knowledge proofs. More information on predicates and zero-knowledge proofs can be found [in this article](https://medium.com/51nodes/selectively-disclosed-verifiable-credentials-79a236b81ee2).
       compatibleSigningAlgorithms:
         type: text
         title: Compatibility with Signing Algorithms
         description: What signing algorithms can the format be combined with?
+        definition: |-
+          Some features rely on specific signing algorithms: selective disclosure of W3C VCs may rely on BBS signatures, while SD-JWT achieves it independently of the signing algorithm. Name the algorithms and, where relevant, which features depend on them.
       compatibleKeyManagementsIssuer:
         type: text[]
         title: Compatibility with Key Management Methods (Issuer)
         description: What key management methods can the credential format be combined with?
+        definition: |-
+          Like the signing algorithms, some features rely on the type of key and how it is resolved. List the key management methods for issuers the format is commonly combined with.
 
   - id: signing-algorithms
     title: Signing Algorithm
     titlePlural: Signing Algorithms
     walletField: signingAlgorithms
     description: Cryptographic algorithm used to sign credentials and presentations.
+    definition: |-
+      The cryptographic algorithm used to create the digital signatures of credentials and presentations.
     use: [implementationSupport, iprPolicy, specification, standardization, governmentRecognition, performance]
     fields:
       hardwareSupport:
         type: flag
         title: Hardware support
         description: Is the signing algorithm supported by common hardware-backed cryptographic implementations, such as Secure Elements, SecureEnclave, HSM, Strongbox, TEE, TPM?
+        definition: |-
+          Hardware support is required for regulated and high-security use cases to prevent duplication and theft of keys and, with that, credential replay. Hardware modules that sign inside smartphones and computers are:
+
+          - Trusted Execution Environments (TEE), e.g. Android StrongBox,
+          - Secure Enclaves,
+          - Secure Elements (SE), including embedded UICCs (eUICC),
+          - Trusted Platform Modules (TPM),
+          - external authenticators.
+
+          In the backend, issuers and cloud wallets use Hardware Security Modules (HSM) or TPMs. While some specialized devices support advanced signature algorithms, the crypto processors of most mainstream devices only support a limited set of established algorithms. The answer reflects the general availability in common hardware.
       unlinkability:
         type: flag
         title: Unlinkability-Uncorrelatability-Blind signatures possible
         description: Is the signing algorithm capable of creating a credential scheme, such that two verification processes can not be linked/correlated by colluding verifiers/relying parties?
+        definition: |-
+          Unlinkability means that an attacker cannot distinguish whether two or more items are related. In an identity ecosystem this applies, for example, when
+
+          - a verifier could link two credentials of a holder,
+          - two selective disclosures of the same credential could be linked,
+          - two colluding verifiers could link two presentations of the same credential.
+
+          This excludes linkability caused by the revealed attributes themselves, and unlinkability that is achieved by the infrastructure (e.g. just-in-time issuance or batch issuance of single-use credentials). The use of unique identifiers may also impact this property.
       securityStrength:
         type: text
         title: Security strength
         description: What level of security strength is common and standardized for this signing algorithm?
+        definition: |-
+          The security strength (in bits) that is common and standardized for the algorithm. It is important for regulated use cases, where it is defined by national agencies, e.g. in BSI TR-02102 or NIST FIPS 186-5.
       postQuantumSecurity:
         type: flag
         title: Post-quantum security
         description: Is the signing algorithm still secure if quantum computing achieves substantial computation power?
+        definition: |-
+          Most widely used signature algorithms are not post-quantum secure: once quantum computers are powerful enough, attackers could forge credentials.
+
+          NIST has standardized [post-quantum signature algorithms](https://csrc.nist.gov/projects/pqc-dig-sig), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), with FN-DSA to follow.
 
   - id: key-managements
     title: Key Management
     titlePlural: Key Managements
     walletField: keyManagements
     description: How keys are bound to identifiers and resolved.
+    definition: |-
+      Key management defines how cryptographic keys are created, bound to identifiers, resolved, rotated and revoked, for issuers as well as for holders.
     use: [implementationSupport, iprPolicy, specification]
     fields:
       keyResolutionInfrastructure:
         type: flag
         title: Infrastructure for Key Resolution
         description: Is there any infrastructure required to resolve keys and/or validate identifier to key binding?
+        definition: |-
+          Some key management methods require an infrastructure to resolve public keys, to validate the binding of an identifier to a key, or to check whether a key was revoked. Examples are:
+
+          - witness networks,
+          - distributed ledgers,
+          - public key infrastructures (PKI),
+          - web servers (e.g. did:web),
+          - none, when the key is embedded in the identifier or the credential (e.g. did:key, did:jwk).
+
+          Some methods, like KERI, support several resolution methods. Use the description of the answer to name the infrastructure.
       keyRotation:
         type: flag
         title: Key Rotation
         description: Can the key referred to in a credential be replaced by another key?
+        definition: |-
+          Rotating keys keeps them fresh and allows replacing a key pair that was compromised. This property defines whether the public key associated with an identifier can be replaced by a new one.
       keyHistory:
         type: flag
         title: Key History
         description: Is it possible to retain and obtain the history of keys related to a certain identifier? In case of key rotation it is important for signed credentials to request older keys that are not used for signing anymore.
+        definition: |-
+          After a key rotation no new credentials are signed with the old key, but credentials signed with it are not necessarily invalid. This property indicates whether the history of keys of an identifier can be retained and obtained, so that older credentials can still be verified.
       party:
         type: enum[]
         title: Party
         description: What party may use this technique?
+        definition: |-
+          Not all key management methods are suitable for every party:
+
+          - **issuer** keys need to be publicly resolvable and stable,
+          - **holder** keys only need to be used for one or a few credentials under the holder's control,
+          - **verifier** keys are used to authenticate the verifier towards the wallet, e.g. in signed presentation requests.
         values:
           - { value: issuer, label: Issuer }
           - { value: holder, label: Holder }
@@ -230,34 +375,60 @@ categories:
     titlePlural: Status Managements
     walletField: statusManagements
     description: Mechanisms to communicate the revocation or suspension status of a credential.
+    definition: |-
+      Status management (previously called *status algorithm*) defines how the revocation or suspension status of a credential is managed by the issuer and checked by the verifier. Common approaches are:
+
+      - **status lists**: each credential has a position in a compressed list of bits published by the issuer, e.g. the IETF *Token Status List* for SD-JWT VC and mdoc, or the W3C *Bitstring Status List* for W3C VCs (successor of *Status List 2021*),
+      - **deny lists**: revoked credentials or certificates are added to a list, e.g. X.509 CRLs,
+      - **cryptographic accumulators**: the holder proves in zero knowledge that the credential is not revoked,
+      - **expiration**: short-lived credentials that are reissued regularly instead of being revoked.
     use: [implementationSupport, iprPolicy, specification, standardization, governmentRecognition, performance]
     fields:
       category:
         type: text
         title: Category
         description: "Algorithm behind the implementation of the revocation (Bitlist: each credential has a position in the list. Deny-List: revoked credentials will be added on demand. Accumulator: cryptographic proof the holder presents to show that the credential is not revoked)"
+        definition: |-
+          - **Bitlist**: each credential has a position in a list (e.g. Token Status List, Bitstring Status List).
+          - **Deny-List**: revoked credentials are added to a list on demand (e.g. CRL).
+          - **Accumulator**: a cryptographic proof the holder presents to show that the credential is not revoked (e.g. CL accumulators).
       observability:
         type: flag
         title: Observability
         description: Does the verifier have the possibility to observe the revocation status beyond the presentation?
+        definition: |-
+          Can the verifier observe the status of a credential after the presentation, e.g. by checking the status list again later? This impacts the privacy of the holder.
       traceability:
         type: flag
         title: Traceability
         description: Does the issuer have possibilities to trace the usage of issued credentials through the revocation mechanism?
+        definition: |-
+          Can the issuer trace the usage of issued credentials through the status mechanism? With a status list that contains a single credential, or with status checks that query the issuer per credential, the issuer can learn when and where a credential is verified.
       scalability:
         type: flag
         title: Scalability
         description: At what scale has the algorithm/technology been demonstrated to work? Are there any known issues?
+        definition: |-
+          Has the mechanism been demonstrated to work at a large scale (e.g. millions of credentials) without known issues? Use the description of the answer to state the demonstrated scale or the known issues.
       offlineFriendliness:
         type: flag
         title: Offline Friendliness
         description: Does the revocation mechanism support an authentication if the holder is offline?
+        definition: |-
+          Can the status be checked when the holder or the verifier is offline or has limited connectivity, e.g. with cached status lists or status proofs embedded in the presentation? Some mechanisms require a connection to a status registry at the time of the check.
 
   - id: issuance-protocols
     title: Issuance Protocol
     titlePlural: Issuance Protocols
     walletField: issuanceProtocols
     description: Protocol used to issue a credential to a holder.
+    definition: |-
+      Issuance protocols define the message flows and data formats to issue credentials from an issuer to a holder. Examples are:
+
+      - **OpenID4VCI**: issuance based on OAuth 2.0,
+      - **Issue Credential v1/v2/v3**: the Aries protocols based on DIDComm,
+      - **ISO/IEC 23220-3**: issuance of mdocs,
+      - **ACDC**: issuance based on KERI.
     use: [specification, standardization]
     fields: {}
 
@@ -266,12 +437,26 @@ categories:
     titlePlural: Presentation Protocols
     walletField: presentationProtocols
     description: Protocol or API used to request and present credentials to a verifier.
+    definition: |-
+      Presentation protocols define the message flows and data formats to request credentials from a holder and present them to a verifier. Examples are:
+
+      - **OpenID4VP**: presentation based on OAuth 2.0, with the Digital Credentials Query Language (DCQL) to request credentials,
+      - **ISO/IEC 18013-5**: presentation of mdocs (e.g. a mobile driving licence) in proximity; the devices are engaged by QR code or NFC and exchange data via BLE, NFC or Wi-Fi Aware,
+      - **ISO/IEC 18013-7**: remote (online) presentation of mdocs, e.g. via OpenID4VP or the W3C Digital Credentials API,
+      - **W3C Digital Credentials API**: a browser API that lets a website request credentials from the wallets on the user's device. It carries the request and response of a presentation protocol, such as OpenID4VP or ISO/IEC 18013-7, and lets the operating system select the wallet. It supports same-device and cross-device flows,
+      - **Present Proof v1/v2**: the Aries protocols based on DIDComm,
+      - **DIF Presentation Exchange**: a format to request and present credentials, used by earlier versions of OpenID4VP.
     use: [specification, standardization]
     fields:
       channel:
         type: enum[]
         title: Channel
         description: Whether the protocol is used remotely (over the internet) or in proximity (e.g. NFC, BLE, QR).
+        definition: |-
+          - **Remote**: the holder and the verifier communicate over the internet, e.g. a website requesting a credential. This includes same-device flows (wallet and website on the same device) and cross-device flows (e.g. scanning a QR code shown on a desktop).
+          - **Proximity**: the holder and the verifier are physically close and communicate directly via a local channel such as NFC, BLE or Wi-Fi Aware, e.g. at a checkpoint or a counter, possibly without internet connection.
+
+          A protocol can support both channels.
         values:
           - { value: remote, label: Remote }
           - { value: proximity, label: Proximity }
@@ -281,6 +466,13 @@ categories:
     titlePlural: Trust Managements
     walletField: trustManagements
     description: How parties establish trust in issuers, verifiers and wallets.
+    definition: |-
+      Trust management defines how trust relationships between issuers, holders, verifiers and wallets are established and verified. Examples are:
+
+      - **trust registries and trusted lists**: centralized or federated lists of trusted issuers, verifiers or wallets,
+      - **X.509 certificate chains**: PKI-based trust hierarchies,
+      - **DID-linked trust frameworks**: decentralized trust based on DID documents,
+      - **governance frameworks**: policy-based trust with accreditation.
     use: [implementationSupport, iprPolicy, standardization, specification]
     fields:
       description:
@@ -293,8 +485,20 @@ entities:
   wallets:
     title: Wallet or Agent
     titlePlural: Wallets and Agents
+    description: Software that can hold, issue or verify credentials.
+    definition: |-
+      A wallet or agent is software that can hold, issue or verify credentials. It can be an app on a mobile device or a computer, a web application, a cloud service, or an SDK to build one.
     # ids are file names; keep the existing, more permissive pattern for stable URLs
     idPattern: '^[a-z0-9][a-z0-9._-]*$'
+    supportDefinition: |-
+      Every technology category adds a field to the wallets that lists the supported entries of that category, e.g. `credentialFormats` or `presentationProtocols`. Each item is the id of an entry, or an object to give details:
+
+      - **id**: the id (file name) of the supported entry,
+      - **version**: the supported version(s), e.g. `1.0` or `draft 13`,
+      - **note**: additional remarks, e.g. limitations,
+      - **evidence**: a link proving the support, e.g. conformance test results or documentation.
+
+      **Implied support.** Supporting a credential profile implies supporting the technologies it references. These are added to the wallet automatically and shown as *implied by* the profile; list them explicitly only to add details or when they are supported outside of the profile.
     fields:
       name:
         type: text
@@ -328,6 +532,8 @@ entities:
         title: Product type
         filter: true
         description: What kind of product this entry is. An entry may be offered in more than one form.
+        definition: |-
+          An entry may be offered in more than one form, e.g. an SDK together with a reference app built on it.
         values:
           - { value: app, label: App, description: 'An end-user application (mobile, web or desktop)' }
           - { value: sdk, label: SDK / library, description: A library or SDK to build your own wallet or agent }
@@ -338,6 +544,10 @@ entities:
         required: true
         filter: true
         description: The roles supported by the wallet or agent
+        definition: |-
+          - **Holder**: receives, stores and presents credentials.
+          - **Issuer**: issues credentials.
+          - **Verifier**: requests and verifies presentations.
         values:
           - { value: holder, label: Holder }
           - { value: issuer, label: Issuer }
@@ -363,8 +573,8 @@ entities:
         filter: true
         description: Where the wallet or agent is intended to be run
         values:
-          - { value: cloud, label: Cloud }
-          - { value: edge, label: Edge }
+          - { value: cloud, label: Cloud, description: "Runs server-side, e.g. a hosted wallet or agent" }
+          - { value: edge, label: Edge, description: "Runs on the user's device (mobile, desktop or browser)" }
       platforms:
         type: enum[]
         title: Platforms
@@ -394,6 +604,8 @@ entities:
         title: Portability
         filter: true
         description: Users can export their data and import them into another device/system
+        definition: |-
+          Users can move their credentials and data to another device or to a wallet of another vendor, without having all credentials reissued.
       urlAppStore:
         type: url
         title: Apple App Store
@@ -410,6 +622,8 @@ entities:
         type: link[]
         title: Conformance & certification
         description: Links to conformance test results or certifications (e.g. OpenID Foundation conformance, EUDI wallet certification)
+        definition: |-
+          Each link has a name and a URL, e.g. the results of the OpenID Foundation conformance tests for OpenID4VCI and OpenID4VP, or a certification as an EUDI wallet. Conformance results are a strong indicator that the listed technologies are supported as specified.
       dependencies:
         type: ref[]
         to: dependencies
@@ -421,6 +635,10 @@ entities:
         filter: true
         default: active
         description: Lifecycle status of the product
+        definition: |-
+          - **Active**: the product is available and maintained.
+          - **Deprecated**: still available, but no longer recommended or maintained.
+          - **Discontinued**: no longer available. The entry stays listed for reference, e.g. because case studies refer to it.
         values:
           - { value: active, label: Active }
           - { value: deprecated, label: Deprecated, description: Still available but no longer recommended or maintained }
@@ -430,6 +648,8 @@ entities:
         title: Last reviewed
         required: true
         description: Date (YYYY-MM-DD) on which the entry was last checked to be correct. Update it whenever you review the entry.
+        definition: |-
+          Entries that were not reviewed for 12 months are marked as possibly outdated, and a monthly workflow lists them so that maintainers can check them. Update the date whenever you verified that the entry is correct, even if nothing changed.
     # Technology support: one field per category (`walletField`) is added automatically.
     # Each value is either an id, or { id, version?, note?, evidence? } to add details.
     table:
@@ -462,6 +682,9 @@ entities:
   dependencies:
     title: Dependency
     titlePlural: Dependencies
+    description: Libraries, SDKs and frameworks wallets and agents are built on.
+    definition: |-
+      A dependency is a software library, SDK or framework that wallets and agents are built on.
     fields:
       name:
         type: text
@@ -494,6 +717,9 @@ entities:
   case-studies:
     title: Case Study
     titlePlural: Case Studies
+    description: Real-world deployments and pilots of digital credentials.
+    definition: |-
+      A case study documents a real-world deployment or pilot of digital credentials and links to the wallets and agents used.
     fields:
       headline:
         type: text

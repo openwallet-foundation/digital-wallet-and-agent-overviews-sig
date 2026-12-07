@@ -67,6 +67,33 @@ test.describe('Technology categories', () => {
   });
 });
 
+test.describe('Definitions', () => {
+  test('should render every category from the config', async ({ page }) => {
+    await page.goto('/definitions');
+    await expect(page.getByRole('heading', { name: 'Status Management', level: 2 })).toBeVisible();
+    await expect(page.locator('#presentation-protocols--channel')).toContainText('Proximity');
+    await expect(page.locator('#wallets--productType')).toBeAttached();
+  });
+
+  test('should open the definition linked from a resource detail page', async ({ page }) => {
+    await page.goto('/resources/presentation-protocols/w3c-digital-credentials-api');
+    await page
+      .locator('dt', { hasText: 'Channel' })
+      .getByRole('link', { name: 'Definition' })
+      .click();
+    await expect(page).toHaveURL(/\/definitions\/presentation-protocols\/channel$/);
+    const definition = page.locator('#presentation-protocols--channel');
+    await expect(definition).toHaveClass(/target/);
+    await expect(definition.getByRole('heading', { name: 'Channel' })).toBeInViewport();
+  });
+
+  test('should redirect title based links of the previous version', async ({ page }) => {
+    await page.goto('/definitions/Credential%20Profile/Status%20Algorithm');
+    await expect(page).toHaveURL(/\/definitions\/credential-profiles\/statusManagement$/);
+    await expect(page.locator('#credential-profiles--statusManagement')).toBeInViewport();
+  });
+});
+
 test.describe('Public API', () => {
   test('should serve the catalog', async ({ request }) => {
     const response = await request.get('/api/wallets.json');

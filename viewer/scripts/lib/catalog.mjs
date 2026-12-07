@@ -75,6 +75,7 @@ export function buildCatalog(model, data) {
     config: {
       site: model.site,
       freshness: model.freshness,
+      commonCategoryFields: model.commonCategoryFields,
       categories: model.categories,
       entities: model.entities,
     },

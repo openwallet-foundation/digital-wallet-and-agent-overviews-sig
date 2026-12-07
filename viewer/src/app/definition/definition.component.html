@@ -1,3 +1,122 @@
-<div class="content" fxLayout="row" fxLayoutGap="16px">
-  <markdown [src]="'assets/def.md'" (ready)="jump()" id="md"></markdown>
+<div class="layout">
+  <nav class="toc" aria-label="Sections">
+    <ul>
+      @for (section of sections; track section.id) {
+        <li>
+          <a [routerLink]="['/definitions', section.id]">{{ section.title }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <main class="content">
+    <h1>Definitions</h1>
+    <p>
+      This page defines the technology categories, wallets and agents, dependencies and case studies
+      of the overview, and each of their fields: its key in the data files, its type, whether it is
+      required, and what it means. Fields that are not required are additional information that
+      <em>should</em> be added as soon as it is known.
+    </p>
+    <p>
+      The definitions are generated from
+      <a [href]="configUrl" target="_blank" rel="noopener">config/overview.yaml</a>, which also
+      defines the JSON schemas of the data. To propose a change of a definition, edit that file.
+    </p>
+    <p>
+      <strong>Out of scope:</strong> a technology readiness level. It is hard to define for
+      technologies that are not yet standardized and it is not a good indicator of maturity: a
+      technology can be mature without being standardized, and standardized without being mature.
+    </p>
+
+    @for (section of sections; track section.id) {
+      <section class="collection" [id]="section.id" [class.target]="target() === section.id">
+        <h2>
+          {{ section.title }}
+          <a
+            class="anchor"
+            [routerLink]="['/definitions', section.id]"
+            [attr.aria-label]="'Link to ' + section.title"
+            >#</a
+          >
+        </h2>
+        @if (section.description) {
+          <p class="description">{{ section.description }}</p>
+        }
+        @if (section.definition) {
+          <div class="definition" [innerHTML]="toHtml(section.definition)"></div>
+        }
+        @if (section.route) {
+          <p>
+            <a [routerLink]="section.route">Browse all {{ section.title | lowercase }} entries</a>
+          </p>
+        }
+
+        @for (field of section.fields; track field.key) {
+          <ng-container
+            *ngTemplateOutlet="fieldTemplate; context: { $implicit: field, section: section }"
+          ></ng-container>
+        }
+
+        @if (section.support) {
+          <h3 class="subsection">Supported technologies</h3>
+          @if (section.support.definition) {
+            <div class="definition" [innerHTML]="toHtml(section.support.definition)"></div>
+          }
+          @for (field of section.support.fields; track field.key) {
+            <ng-container
+              *ngTemplateOutlet="fieldTemplate; context: { $implicit: field, section: section }"
+            ></ng-container>
+          }
+        }
+      </section>
+    }
+  </main>
 </div>
+
+<ng-template #fieldTemplate let-field let-section="section">
+  <article
+    class="field"
+    [id]="anchor(section, field)"
+    [class.target]="target() === anchor(section, field)"
+  >
+    <h3>
+      {{ field.title }}
+      <a
+        class="anchor"
+        [routerLink]="['/definitions', section.id, field.key]"
+        [attr.aria-label]="'Link to ' + field.title"
+        >#</a
+      >
+    </h3>
+    <p class="meta">
+      <code>{{ field.key }}</code> ·
+      {{ typeLabel(field) }}
+      @if (field.to) {
+        <a [routerLink]="['/definitions', field.to]">{{ targetTitle(field) }}</a>
+      }
+      · {{ field.required ? 'required' : 'optional' }}
+      @if (field.default !== undefined) {
+        · default <code>{{ field.default }}</code>
+      }
+      @if (field.maxLength) {
+        · max. {{ field.maxLength }} characters
+      }
+    </p>
+    @if (field.description) {
+      <p class="description">{{ field.description }}</p>
+    }
+    @if (field.definition) {
+      <div class="definition" [innerHTML]="toHtml(field.definition)"></div>
+    }
+    @if (field.values?.length) {
+      <dl class="values">
+        @for (value of field.values; track value.value) {
+          <dt>
+            {{ value.label }} <code>{{ value.value }}</code>
+          </dt>
+          <dd>{{ value.description }}</dd>
+        }
+      </dl>
+    }
+  </article>
+</ng-template>
