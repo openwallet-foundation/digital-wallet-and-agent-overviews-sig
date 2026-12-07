@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormGroup,
   FormControl,
@@ -47,6 +47,7 @@ import { CaseStudy, CaseStudySage } from '../types';
     FormsModule,
   ],
   templateUrl: './case-studies-add.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './case-studies-add.component.scss',
 })
 export class CaseStudiesAddComponent implements OnInit {

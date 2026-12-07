@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CaseStudy } from '../types';
 import { CaseStudiesService } from '../case-studies.service';
 import { MatChipsModule } from '@angular/material/chips';
@@ -21,6 +21,7 @@ import { MatCardModule } from '@angular/material/card';
     MatCardModule,
   ],
   templateUrl: './case-studies-list-embedded.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './case-studies-list-embedded.component.scss',
 })
 export class CaseStudiesListEmbeddedComponent {

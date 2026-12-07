@@ -6,6 +6,7 @@ import {
   PLATFORM_ID,
   ViewChild,
   inject,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -45,6 +46,7 @@ import { WalletsAddComponent } from '../wallets-add/wallets-add.component';
     FieldValueComponent,
   ],
   templateUrl: './wallets-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './wallets-list.component.scss',
 })
 export class WalletsListComponent implements OnInit, AfterViewInit {

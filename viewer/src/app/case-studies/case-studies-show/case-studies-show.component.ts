@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CaseStudiesService } from '../case-studies.service';
 import { CaseStudy } from '../types';
@@ -28,6 +28,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
     MatSnackBarModule,
   ],
   templateUrl: './case-studies-show.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './case-studies-show.component.scss',
 })
 export class CaseStudiesShowComponent implements OnInit {

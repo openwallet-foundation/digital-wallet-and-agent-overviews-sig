@@ -1,4 +1,11 @@
-import { Component, PLATFORM_ID, OnInit, DOCUMENT, inject } from '@angular/core';
+import {
+  Component,
+  PLATFORM_ID,
+  OnInit,
+  DOCUMENT,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { MarkdownModule } from 'ngx-markdown';
@@ -16,6 +23,7 @@ interface HeadingNode {
   selector: 'app-definition',
   imports: [RouterModule, MarkdownModule, MatTreeModule, FlexLayoutModule],
   templateUrl: './definition.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './definition.component.scss',
 })
 export class DefinitionComponent implements OnInit {

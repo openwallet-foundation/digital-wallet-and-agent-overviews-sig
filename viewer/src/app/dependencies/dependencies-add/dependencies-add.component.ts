@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
@@ -31,6 +31,7 @@ import { GithubRepo } from '../github-response';
     ClipboardModule,
   ],
   templateUrl: './dependencies-add.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dependencies-add.component.scss',
 })
 export class DependenciesAddComponent implements OnInit {

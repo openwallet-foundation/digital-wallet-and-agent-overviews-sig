@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -52,6 +52,7 @@ const EDITABLE = [
     MatSnackBarModule,
   ],
   templateUrl: './wallets-add.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './wallets-add.component.scss',
 })
 export class WalletsAddComponent {

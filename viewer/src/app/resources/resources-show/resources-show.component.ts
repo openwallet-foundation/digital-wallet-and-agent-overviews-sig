@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -29,6 +29,7 @@ interface Referenced {
     FieldValueComponent,
   ],
   templateUrl: './resources-show.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './resources-show.component.scss',
 })
 export class ResourcesShowComponent implements OnInit {
