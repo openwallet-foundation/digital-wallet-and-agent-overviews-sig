@@ -1,13 +1,24 @@
 {
-  "capability": ["holder"],
-  "company": "Indicio",
-  "credentialFormats": ["AnonCred"],
-  "credentialProfiles": ["AnonCreds with did:indy"],
-  "logo": "logos/holdr.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Holdr+",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Indicio",
+  "urlWebsite": "https://indicio.tech/holdr/",
+  "logo": "logos/holdr.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "urlAppStore": "https://apps.apple.com/us/app/holdr/id1620628623",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=tech.indicio.holdrplus",
-  "urlWebsite": "https://indicio.tech/holdr/"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred"
+  ]
 }

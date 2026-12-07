@@ -1,22 +1,63 @@
 {
+  "$schema": "../../schemas/wallets.json",
   "name": "Procivis One Verifier",
-  "logo": "logos/procivis-one-verifier.png",
   "company": "Procivis AG",
   "companyUrl": "https://www.procivis.ch",
+  "urlWebsite": "https://www.procivis.ch/",
+  "logo": "logos/procivis-one-verifier.png",
+  "capability": [
+    "verifier"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": false,
   "license": "Commercial",
-  "capability": ["verifier"],
   "portability": true,
-  "urlWebsite": "https://www.procivis.ch/",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ch.procivis.one.verifier.trial",
   "urlAppStore": "https://apps.apple.com/at/app/procivis-one-mobile-verifier/id6648778109",
-  "credentialProfiles": ["ISO mDL", "JSON-LD VCs with BBS (Holder DID)"],
-  "credentialFormats": ["JWT-VC", "JWT", "LDP-VC", "MDOC", "SD-JWT", "SD-JWT VC", "VCDM 1.1", "VCDM 2.0", "x509"],
-  "keyManagements": ["did:jwk", "did:key", "did:web", "pub key in X.509 cert", "cose key", "did:webvh"],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["BBS+ with public key binding", "ECDSA", "EdDSA", "ML-DSA"],
-  "statusManagements": ["Status List 2021", "Validity Credential"],
-  "trustManagements": ["Trusted Lists", "List of Trusted Lists (LoTL)", "List of Trusted Entities (LoTE)"],
-  "$schema": "../../schemas/wallet.json"
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ch.procivis.one.verifier.trial",
+  "lastReviewed": "2026-08-14",
+  "credentialProfiles": [
+    "iso-mdl",
+    "json-ld-vcs-with-bbs-holder-did"
+  ],
+  "credentialFormats": [
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "mdoc",
+    "sd-jwt",
+    "sd-jwt-vc",
+    "vcdm-1-1",
+    "vcdm-2-0",
+    "x509"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "ecdsa",
+    "eddsa",
+    "ml-dsa"
+  ],
+  "keyManagements": [
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "pub-key-in-x-509-cert",
+    "cose-key",
+    "did-webvh"
+  ],
+  "statusManagements": [
+    "status-list-2021",
+    "validity-credential"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "trusted-lists",
+    "list-of-trusted-lists-lotl",
+    "list-of-trusted-entities-lote"
+  ]
 }

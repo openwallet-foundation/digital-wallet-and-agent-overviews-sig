@@ -1,13 +1,16 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "did:webvh",
-  "Implementation Support": "https://didwebvh.info",
-  "Specification": "https://identity.foundation/didwebvh/v1.0",
-  "Infrastructure for Key Resolution": {
-    "Value": true,
-    "Description": "web server"
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:webvh",
+  "implementationSupport": "https://didwebvh.info",
+  "specification": "https://identity.foundation/didwebvh/v1.0",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "web server"
   },
-  "Key Rotation": true,
-  "Key History": true,
-  "Party": ["holder", "issuer"]
+  "keyRotation": true,
+  "keyHistory": true,
+  "party": [
+    "holder",
+    "issuer"
+  ]
 }

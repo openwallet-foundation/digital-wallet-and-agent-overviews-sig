@@ -1,12 +1,15 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "did:keri",
-  "Implementation Support": "https://weboftrust.github.io/did-keri/",
-  "Infrastructure for Key Resolution": {
-    "Value": true,
-    "Description": "witness network"
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:keri",
+  "implementationSupport": "https://weboftrust.github.io/did-keri/",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "witness network"
   },
-  "Key Rotation": true,
-  "Key History": true,
-  "Party": ["holder", "issuer"]
+  "keyRotation": true,
+  "keyHistory": true,
+  "party": [
+    "holder",
+    "issuer"
+  ]
 }

@@ -1,14 +1,17 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "raw public keys (jwk)",
-  "Implementation Support": "https://www.rfc-editor.org/rfc/rfc7517",
-  "IPR Policy": "https://trustee.ietf.org/documents/trust-legal-provisions/",
-  "Specification": "https://www.rfc-editor.org/rfc/rfc7517",
-  "Infrastructure for Key Resolution": false,
-  "Key Rotation": false,
-  "Key History": {
-    "Value": true,
-    "Description": "conditional (with OpenID Connect Federation Key History)"
+  "$schema": "../../schemas/key-managements.json",
+  "name": "raw public keys (jwk)",
+  "implementationSupport": "https://www.rfc-editor.org/rfc/rfc7517",
+  "iprPolicy": "https://trustee.ietf.org/documents/trust-legal-provisions/",
+  "specification": "https://www.rfc-editor.org/rfc/rfc7517",
+  "keyResolutionInfrastructure": false,
+  "keyRotation": false,
+  "keyHistory": {
+    "value": true,
+    "description": "conditional (with OpenID Connect Federation Key History)"
   },
-  "Party": ["holder", "issuer"]
+  "party": [
+    "holder",
+    "issuer"
+  ]
 }

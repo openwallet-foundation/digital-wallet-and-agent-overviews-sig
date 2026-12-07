@@ -1,0 +1,758 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/main/schemas/wallets.json",
+  "$comment": "GENERATED from config/overview.yaml by `cd viewer && npm run data`. Do not edit by hand.",
+  "title": "Wallet or Agent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "company",
+    "urlWebsite",
+    "capability",
+    "lastReviewed"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema, enables validation in editors"
+    },
+    "name": {
+      "title": "Name",
+      "description": "The name of the wallet or agent",
+      "type": "string",
+      "minLength": 1
+    },
+    "company": {
+      "title": "Company",
+      "description": "The name of the company or community developing the wallet or agent",
+      "type": "string",
+      "minLength": 1
+    },
+    "companyUrl": {
+      "title": "Company URL",
+      "description": "The URL of the company website (not the product website)",
+      "type": "string",
+      "format": "uri"
+    },
+    "urlWebsite": {
+      "title": "Website",
+      "description": "A URL to the website of the wallet or agent with more information",
+      "type": "string",
+      "format": "uri"
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "URL of the logo, or a path relative to viewer/src/assets (e.g. logos/my-wallet.png)",
+      "type": "string",
+      "minLength": 1
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "A link to a contact form or an e-mail address for support requests",
+      "type": "string",
+      "minLength": 1
+    },
+    "productType": {
+      "title": "Product type",
+      "description": "What kind of product this entry is. An entry may be offered in more than one form.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "app",
+          "sdk",
+          "service"
+        ]
+      }
+    },
+    "capability": {
+      "title": "Capability",
+      "description": "The roles supported by the wallet or agent",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "holder",
+          "issuer",
+          "verifier"
+        ]
+      }
+    },
+    "operatorModel": {
+      "title": "Operator model",
+      "description": "Modes of operation this entry supports. The three values sit on one axis, degree of human involvement at the moment of operation: user-operated (a person drives each action), agent-operable (an agent may act, with a human remaining the accountable real-time context), autonomous (an agent acts with no human involvement at that moment). This describes what the entry is designed to support, not what happened in a specific transaction; see the IETF operator-of-record claim (opr, draft-aravind-oauth-operator-of-record) for the per-event marker.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "user-operated",
+          "agent-operable",
+          "autonomous"
+        ]
+      }
+    },
+    "executionEnvironment": {
+      "title": "Execution Environment",
+      "description": "Where the wallet or agent is intended to be run",
+      "type": "string",
+      "enum": [
+        "cloud",
+        "edge"
+      ]
+    },
+    "platforms": {
+      "title": "Platforms",
+      "description": "Platforms the wallet or agent is available on",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "ios",
+          "android",
+          "web",
+          "desktop",
+          "server"
+        ]
+      }
+    },
+    "openSource": {
+      "title": "Open Source",
+      "description": "The source code is available under an open-source license",
+      "type": "boolean"
+    },
+    "downloadSource": {
+      "title": "Source code",
+      "description": "The URL to the source code, for example a GitHub repository",
+      "type": "string",
+      "format": "uri"
+    },
+    "license": {
+      "title": "License",
+      "description": "The license(s) of the source code",
+      "type": "string",
+      "minLength": 1
+    },
+    "portability": {
+      "title": "Portability",
+      "description": "Users can export their data and import them into another device/system",
+      "type": "boolean"
+    },
+    "urlAppStore": {
+      "title": "Apple App Store",
+      "description": "Link to the Apple App Store",
+      "type": "string",
+      "format": "uri"
+    },
+    "urlGooglePlayStore": {
+      "title": "Google Play Store",
+      "description": "Link to the Google Play Store",
+      "type": "string",
+      "format": "uri"
+    },
+    "urlWebApp": {
+      "title": "Web app",
+      "description": "Link to the web app, where it can be used with a browser",
+      "type": "string",
+      "format": "uri"
+    },
+    "conformance": {
+      "title": "Conformance & certification",
+      "description": "Links to conformance test results or certifications (e.g. OpenID Foundation conformance, EUDI wallet certification)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "title": "Dependencies",
+      "description": "Relevant dependencies (frameworks, libraries) specific to this wallet or agent",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "title": "Status",
+      "description": "Lifecycle status of the product",
+      "type": "string",
+      "enum": [
+        "active",
+        "deprecated",
+        "discontinued"
+      ]
+    },
+    "lastReviewed": {
+      "title": "Last reviewed",
+      "description": "Date (YYYY-MM-DD) on which the entry was last checked to be correct. Update it whenever you review the entry.",
+      "type": "string",
+      "format": "date"
+    },
+    "credentialProfiles": {
+      "title": "Credential Profiles",
+      "description": "Supported credential profiles. Each entry is an id of data/credential-profiles or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "anoncreds-with-cardano-blockchain",
+              "anoncreds-with-did-cheqd",
+              "anoncreds-with-did-indy",
+              "anoncreds-with-did-web",
+              "diip",
+              "ebsi",
+              "haip",
+              "icao-dtc",
+              "irma-yivi-wallet",
+              "iso-mdl",
+              "jfflabs-x-vc-edu-plugfest2-ldp",
+              "jfflabs-x-vc-edu-plugfest2-vc",
+              "json-ld-vcs-with-bbs-credential-is-secret",
+              "json-ld-vcs-with-bbs-holder-did",
+              "json-ld-verifiable-credentials-with-secp256k1",
+              "jwt-vc-presentation-profile",
+              "jwt-vc-presentation-profile-2",
+              "ngi-atlantic-for-openid4vcs",
+              "sd-jwt-vcs-w-x-509-for-issuers",
+              "x-509"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "anoncreds-with-cardano-blockchain",
+                  "anoncreds-with-did-cheqd",
+                  "anoncreds-with-did-indy",
+                  "anoncreds-with-did-web",
+                  "diip",
+                  "ebsi",
+                  "haip",
+                  "icao-dtc",
+                  "irma-yivi-wallet",
+                  "iso-mdl",
+                  "jfflabs-x-vc-edu-plugfest2-ldp",
+                  "jfflabs-x-vc-edu-plugfest2-vc",
+                  "json-ld-vcs-with-bbs-credential-is-secret",
+                  "json-ld-vcs-with-bbs-holder-did",
+                  "json-ld-verifiable-credentials-with-secp256k1",
+                  "jwt-vc-presentation-profile",
+                  "jwt-vc-presentation-profile-2",
+                  "ngi-atlantic-for-openid4vcs",
+                  "sd-jwt-vcs-w-x-509-for-issuers",
+                  "x-509"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "credentialFormats": {
+      "title": "Credential Formats",
+      "description": "Supported credential formats. Each entry is an id of data/credential-formats or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "acdc",
+              "anoncred",
+              "cesr-cesr-proof",
+              "coconut",
+              "cwt",
+              "gordian-envelope",
+              "icao-dtc",
+              "idemix-attribute-based-credential",
+              "jwp",
+              "jwt",
+              "jwt-vc",
+              "ldp-vc",
+              "mdoc",
+              "sd-jwt",
+              "sd-jwt-vc",
+              "vcdm-1-1",
+              "vcdm-2-0",
+              "x509"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "acdc",
+                  "anoncred",
+                  "cesr-cesr-proof",
+                  "coconut",
+                  "cwt",
+                  "gordian-envelope",
+                  "icao-dtc",
+                  "idemix-attribute-based-credential",
+                  "jwp",
+                  "jwt",
+                  "jwt-vc",
+                  "ldp-vc",
+                  "mdoc",
+                  "sd-jwt",
+                  "sd-jwt-vc",
+                  "vcdm-1-1",
+                  "vcdm-2-0",
+                  "x509"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "signingAlgorithms": {
+      "title": "Signing Algorithms",
+      "description": "Supported signing algorithms. Each entry is an id of data/signing-algorithms or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "bbs-plus-with-public-key-binding",
+              "boundbbs-plus",
+              "cl",
+              "coconut",
+              "ecdsa",
+              "eddsa",
+              "ml-dsa",
+              "ps",
+              "rsa",
+              "schnorr"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "bbs-plus-with-public-key-binding",
+                  "boundbbs-plus",
+                  "cl",
+                  "coconut",
+                  "ecdsa",
+                  "eddsa",
+                  "ml-dsa",
+                  "ps",
+                  "rsa",
+                  "schnorr"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "keyManagements": {
+      "title": "Key Managements",
+      "description": "Supported key managements. Each entry is an id of data/key-managements or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "cose-key",
+              "credential-as-secret",
+              "did-cheqd",
+              "did-dyne",
+              "did-ebsi",
+              "did-hsm",
+              "did-indy",
+              "did-ion-long-form",
+              "did-ion-short-form",
+              "did-jwk",
+              "did-keri",
+              "did-key",
+              "did-peer",
+              "did-polygon",
+              "did-web",
+              "did-webvh",
+              "jwks-uri",
+              "jwt-vc-issuer-metadata",
+              "link-secrets",
+              "pub-key-in-x-509-cert",
+              "raw-public-keys-jwk",
+              "raw-public-keys-none-jwk",
+              "well-known-jwt-issuer"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "cose-key",
+                  "credential-as-secret",
+                  "did-cheqd",
+                  "did-dyne",
+                  "did-ebsi",
+                  "did-hsm",
+                  "did-indy",
+                  "did-ion-long-form",
+                  "did-ion-short-form",
+                  "did-jwk",
+                  "did-keri",
+                  "did-key",
+                  "did-peer",
+                  "did-polygon",
+                  "did-web",
+                  "did-webvh",
+                  "jwks-uri",
+                  "jwt-vc-issuer-metadata",
+                  "link-secrets",
+                  "pub-key-in-x-509-cert",
+                  "raw-public-keys-jwk",
+                  "raw-public-keys-none-jwk",
+                  "well-known-jwt-issuer"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "statusManagements": {
+      "title": "Status Managements",
+      "description": "Supported status managements. Each entry is an id of data/status-managements or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "bbf18-cryptographic-accumulator-based-on-rsa",
+              "bitstring-status-list",
+              "crl-certificate-revocation-list",
+              "indy-revocation",
+              "jwt-cwt-status-list",
+              "medium-term-expiration",
+              "non-revocation-token",
+              "rsa-b-cryptographic-accumulator-based-on-rsa",
+              "short-term-expiration",
+              "sltd-database-travel-and-identity-documents",
+              "status-list-2021",
+              "token-status-list-tsl",
+              "validity-credential",
+              "vb20-cryptographic-accumulator-based-on-pairings"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "bbf18-cryptographic-accumulator-based-on-rsa",
+                  "bitstring-status-list",
+                  "crl-certificate-revocation-list",
+                  "indy-revocation",
+                  "jwt-cwt-status-list",
+                  "medium-term-expiration",
+                  "non-revocation-token",
+                  "rsa-b-cryptographic-accumulator-based-on-rsa",
+                  "short-term-expiration",
+                  "sltd-database-travel-and-identity-documents",
+                  "status-list-2021",
+                  "token-status-list-tsl",
+                  "validity-credential",
+                  "vb20-cryptographic-accumulator-based-on-pairings"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "issuanceProtocols": {
+      "title": "Issuance Protocols",
+      "description": "Supported issuance protocols. Each entry is an id of data/issuance-protocols or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "acdc",
+              "coconut",
+              "iso-23220-3",
+              "issue-credential-v1",
+              "issue-credential-v2",
+              "issue-credential-v3",
+              "openid4vci"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "acdc",
+                  "coconut",
+                  "iso-23220-3",
+                  "issue-credential-v1",
+                  "issue-credential-v2",
+                  "issue-credential-v3",
+                  "openid4vci"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "presentationProtocols": {
+      "title": "Presentation Protocols",
+      "description": "Supported presentation protocols. Each entry is an id of data/presentation-protocols or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "iso-18013-5",
+              "iso-18013-7",
+              "openid4vp",
+              "present-proof-v1-0",
+              "present-proof-v2",
+              "presentation-exchange-v1",
+              "w3c-digital-credentials-api"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "iso-18013-5",
+                  "iso-18013-7",
+                  "openid4vp",
+                  "present-proof-v1-0",
+                  "present-proof-v2",
+                  "presentation-exchange-v1",
+                  "w3c-digital-credentials-api"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "trustManagements": {
+      "title": "Trust Managements",
+      "description": "Supported trust managements. Each entry is an id of data/trust-managements or an object { id, version, note, evidence }.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ebsi-trust-registries",
+              "irma-yivi-schemes",
+              "list-of-trusted-entities-lote",
+              "list-of-trusted-lists-lotl",
+              "openid-connect-federation",
+              "train",
+              "trusted-lists",
+              "verified-issuer-certificate-authority-list-vical",
+              "verifier-knows-issuers",
+              "x-509-certificates"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "ebsi-trust-registries",
+                  "irma-yivi-schemes",
+                  "list-of-trusted-entities-lote",
+                  "list-of-trusted-lists-lotl",
+                  "openid-connect-federation",
+                  "train",
+                  "trusted-lists",
+                  "verified-issuer-certificate-authority-list-vical",
+                  "verifier-knows-issuers",
+                  "x-509-certificates"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "description": "Supported version(s), e.g. \"1.0\" or \"draft 13\""
+              },
+              "note": {
+                "type": "string",
+                "description": "Additional remarks, e.g. limitations"
+              },
+              "evidence": {
+                "type": "string",
+                "format": "uri",
+                "description": "Link proving the support, e.g. conformance test results or documentation"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

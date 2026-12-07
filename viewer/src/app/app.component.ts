@@ -6,14 +6,14 @@ import { MatDialog } from '@angular/material/dialog';
 import { InfoComponent } from './info/info.component';
 import { MatButtonModule } from '@angular/material/button';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { Title, Meta } from '@angular/platform-browser';
 import { filter, switchMap, map } from 'rxjs';
 import { SeoInformation } from './seo-resolver';
-import { AppService } from './credential-profiles/app.service';
+import { CatalogService } from './catalog/catalog.service';
+import { Category } from './catalog/catalog.types';
 
 @Component({
   selector: 'app-root',
@@ -22,7 +22,6 @@ import { AppService } from './credential-profiles/app.service';
     MatToolbarModule,
     MatButtonModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
     MatMenuModule,
     MatDividerModule,
     MatIconModule,
@@ -40,9 +39,9 @@ export class AppComponent implements OnInit {
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
   private dialog = inject(MatDialog);
-  private appService = inject(AppService);
+  private catalog = inject(CatalogService);
 
-  tabs: string[] = [];
+  tabs: Category[] = this.catalog.resourceCategories;
 
   showInfo() {
     this.dialog.open(InfoComponent);
@@ -85,7 +84,7 @@ export class AppComponent implements OnInit {
             this.metaService.updateTag({
               property: 'og:image',
               content: information.image.startsWith('logos')
-                ? `https://openwallet-foundation.github.io/digital-wallet-and-agent-overviews-sig/assets/${information.image}`
+                ? `${this.catalog.config.site.url}assets/${information.image}`
                 : information.image,
             });
           } else {
@@ -97,9 +96,5 @@ export class AppComponent implements OnInit {
           });
         }
       });
-    this.appService.getElements();
-    this.tabs = Object.keys(this.appService.getElements()).filter(
-      key => key !== 'Credential Profile' && key !== 'defs'
-    );
   }
 }

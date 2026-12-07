@@ -19,8 +19,8 @@
     </button>
     <button mat-button [matMenuTriggerFor]="resourceMenu">Resources</button>
     <mat-menu #resourceMenu="matMenu">
-      @for (tab of tabs; track tab) {
-        <a [routerLink]="['resources', tab]" mat-menu-item>{{ tab }}</a>
+      @for (tab of tabs; track tab.id) {
+        <a [routerLink]="tab.route" mat-menu-item>{{ tab.titlePlural }}</a>
       }
     </mat-menu>
     <a

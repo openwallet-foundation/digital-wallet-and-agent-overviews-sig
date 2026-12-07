@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/presentation-protocols.json",
+  "name": "ISO/IEC 18013-7 (remote)",
+  "specification": "ISO/IEC TS 18013-7:2024",
+  "standardization": "ISO/IEC JTC 1/SC 17 (Technical Specification)",
+  "channel": [
+    "remote"
+  ]
+}

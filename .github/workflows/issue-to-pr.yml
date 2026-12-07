@@ -1,0 +1,59 @@
+name: Wallet issue to pull request
+
+# When a maintainer adds the label "create-pr" to an issue created with the
+# "Add a wallet or agent" form, the issue is converted into a pull request.
+# Only users with triage permissions can add labels, so untrusted issues never run this
+# automatically. The issue content is only written into a JSON data file, which is
+# validated by the normal CI of the pull request.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  create-pr:
+    if: github.event.label.name == 'create-pr' && contains(github.event.issue.labels.*.name, 'new-wallet')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
+
+      - name: Install dependencies
+        run: cd viewer && npm ci
+
+      - name: Create data file
+        id: file
+        env:
+          # passed via env, never interpolated into the script
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          id=$(cd viewer && node scripts/issue-to-pr.mjs)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Validate
+        run: cd viewer && npm run data
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: wallet/issue-${{ github.event.issue.number }}
+          title: 'Add ${{ steps.file.outputs.id }}'
+          commit-message: 'Add ${{ steps.file.outputs.id }} (closes #${{ github.event.issue.number }})'
+          signoff: true
+          body: |
+            Created from #${{ github.event.issue.number }} by @${{ github.event.issue.user.login }}.
+
+            Closes #${{ github.event.issue.number }}
+
+            Please check the entry and add a logo (`viewer/src/assets/logos/`) if available.
+          add-paths: |
+            data/wallets/${{ steps.file.outputs.id }}.json

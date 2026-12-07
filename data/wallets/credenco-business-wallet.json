@@ -1,59 +1,63 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "Credenco Business Wallet",
+  "company": "Credenco B.V.",
+  "companyUrl": "https://www.credenco.com",
+  "urlWebsite": "https://docs.acc.credenco.com",
+  "logo": "https://static.wixstatic.com/media/fadea3_d2eed032fe264705991b1a51381d6e30~mv2.png/v1/fill/w_74,h_68,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20credenco.png",
   "capability": [
     "issuer",
     "holder",
     "verifier"
   ],
-  "name": "Credenco Business Wallet",
-  "logo": "https://static.wixstatic.com/media/fadea3_d2eed032fe264705991b1a51381d6e30~mv2.png/v1/fill/w_74,h_68,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20credenco.png",
-  "company": "Credenco B.V.",
-  "companyUrl": "https://www.credenco.com",
-  "urlWebsite": "https://docs.acc.credenco.com",
-  "urlWebApp": "https://wallet.acc.credenco.com",
+  "executionEnvironment": "cloud",
+  "platforms": [
+    "web"
+  ],
   "openSource": false,
   "portability": true,
+  "urlWebApp": "https://wallet.acc.credenco.com",
+  "lastReviewed": "2025-11-08",
   "credentialProfiles": [
-    "DIIP",
-    "EBSI",
-    "SD-JWT VCs (w/ X.509 for Issuers)"
+    "diip",
+    "ebsi",
+    "sd-jwt-vcs-w-x-509-for-issuers"
   ],
   "credentialFormats": [
-    "JWT-VC",
-    "JWT",
-    "LDP-VC",
-    "SD-JWT VC",
-    "SD-JWT",
-    "VCDM 1.1",
-    "VCDM 2.0"
-  ],
-  "executionEnvironment": "cloud",
-  "issuanceProtocols": [
-    "OpenID4VCI"
-  ],
-  "keyManagements": [
-    "did:ebsi",
-    "did:jwk",
-    "did:web"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP",
-    "Presentation Exchange v1"
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "sd-jwt-vc",
+    "sd-jwt",
+    "vcdm-1-1",
+    "vcdm-2-0"
   ],
   "signingAlgorithms": [
-    "ECDSA",
-    "EdDSA",
-    "RSA"
+    "ecdsa",
+    "eddsa",
+    "rsa"
+  ],
+  "keyManagements": [
+    "did-ebsi",
+    "did-jwk",
+    "did-web"
   ],
   "statusManagements": [
-    "Status List 2021",
-    "Token Status List (TSL)",
-    "medium-term expiration",
-    "short-term expiration"
+    "status-list-2021",
+    "token-status-list-tsl",
+    "medium-term-expiration",
+    "short-term-expiration"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp",
+    "presentation-exchange-v1"
   ],
   "trustManagements": [
-    "EBSI Trust Registries",
-    "Trusted Lists",
-    "Verifier knows Issuers"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "ebsi-trust-registries",
+    "trusted-lists",
+    "verifier-knows-issuers"
+  ]
 }

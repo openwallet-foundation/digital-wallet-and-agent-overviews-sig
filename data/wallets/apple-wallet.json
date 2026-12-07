@@ -1,10 +1,13 @@
 {
-  "capability": ["holder"],
-  "company": "Apple",
-  "logo": "logos/apple-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Apple Wallet",
-  "openSource": false,
-  "$schema": "../../schemas/wallet.json",
+  "company": "Apple",
+  "urlWebsite": "https://www.apple.com/wallet/",
+  "logo": "logos/apple-wallet.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
-  "urlWebsite": "https://www.apple.com/wallet/"
+  "openSource": false,
+  "lastReviewed": "2025-09-08"
 }

@@ -1,18 +1,28 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { FieldResponse, Resource, ResourceType, Wallet } from './types';
-import schema from '../../assets/schemas/wallet.json';
-import { walletData } from './wallets-data';
+import { CatalogService } from '../catalog/catalog.service';
+import { Field, Wallet } from '../catalog/catalog.types';
 import { CaseStudiesService } from '../case-studies/case-studies.service';
 import { DependenciesService } from '../dependencies/dependencies.service';
-import fields from '../../assets/schemas/fields.json';
-import { AppService } from '../credential-profiles/app.service';
 
 type ErrorFile = Record<
   'wallets' | 'case-studies' | 'dependencies',
   Record<string, Record<string, string>>
 >;
+
+/** Filter of the wallet list: field key -> selected value(s) */
+export type WalletFilter = Record<string, string | string[] | null | undefined>;
+
+export type ColumnKind = 'name' | 'company' | 'apps' | 'caseStudies' | 'field';
+
+export interface WalletColumn {
+  id: string;
+  title: string;
+  tooltip?: string;
+  kind: ColumnKind;
+  field?: Field;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -20,206 +30,190 @@ type ErrorFile = Record<
 export class WalletsService {
   private httpClient = inject(HttpClient);
   private caseStudiesService = inject(CaseStudiesService);
-  private depenciesService = inject(DependenciesService);
-  private appService = inject(AppService);
+  private dependenciesService = inject(DependenciesService);
+  readonly catalog = inject(CatalogService);
 
-  resources: Resource[] = [
-    {
-      id: 'credentialProfiles',
-      schemaId: 'Credential-Profile',
-      name: 'Supported Profiles',
-    },
-    {
-      id: 'credentialFormats',
-      schemaId: 'Credential-Format',
-      name: 'Supported Formats',
-    },
-    {
-      id: 'issuanceProtocols',
-      schemaId: 'Issuance-Protocol',
-      name: 'Supported Issuance Protocols',
-    },
-    {
-      id: 'keyManagements',
-      schemaId: 'Key-Management',
-      name: 'Supported Key Managements',
-    },
-    {
-      id: 'presentationProtocols',
-      schemaId: 'Presentation-Protocol',
-      name: 'Supported Presentation Protocols',
-    },
-    {
-      id: 'signingAlgorithms',
-      schemaId: 'Signing-Algorithm',
-      name: 'Supported Signing Algorithms',
-    },
-    {
-      id: 'statusManagements',
-      schemaId: 'Status-Algorithm',
-      name: 'Supported Status Managements',
-    },
-    {
-      id: 'trustManagements',
-      schemaId: 'Trust-Management',
-      name: 'Supported Trust Managements',
-    },
-  ];
+  private errors?: Record<string, Record<string, string>>;
+  private errorsRequest?: Promise<Record<string, Record<string, string>>>;
 
-  errors!: Record<string, Record<string, string>>;
-
-  constructor() {
-    this.errors = {};
-    this.init();
+  loadWallets(): Wallet[] {
+    return this.catalog.wallets;
   }
 
-  async init() {
-    this.getErrors().then(
-      errors => (this.errors = errors),
-      err => console.log(err)
-    );
+  find(id: string) {
+    return this.catalog.wallet(id);
   }
 
-  /**
-   * Loads the wallets from the assets folder
-   * @returns
-   */
-  loadWallets() {
-    // can be optimized
-    walletData.map(data => {
-      // loop over the profiles and add the values to the resource if not included yet
-      data.credentialProfiles?.forEach(profileName => {
-        const profile = this.appService.getProfile(profileName);
-        this.appService.extraValues.forEach(resourceKey => {
-          const resource = profile[resourceKey] as string;
-          const mappedKey = this.appService.mappedValues[resourceKey];
-          let values = data[mappedKey as keyof Wallet] as string[];
-          if (values === undefined) {
-            values = [];
-          }
-          if (!values.includes(resource)) {
-            values.push(resource);
-          }
-          (data[mappedKey as keyof Wallet] as string[]) = values;
-        });
-      });
-      return data;
-    });
-    return walletData;
+  getCompany(id: string) {
+    return this.find(id)?.company;
   }
 
-  /**
-   * Returns all case studies that are connected to this wallet or agent.
-   * @param wallet
-   * @returns
-   */
   getCaseStudies(wallet: Wallet) {
     return this.caseStudiesService.getByWallet(wallet);
   }
 
-  /**
-   * Returns all depdendencies that belong to this wallet or agent.
-   * @param wallet
-   * @returns
-   */
   getDependencies(wallet: Wallet) {
-    return this.depenciesService.getByWallet(wallet);
+    return this.dependenciesService.getByWallet(wallet);
   }
 
-  /**
-   * Returns the company name of a wallet or agent.
-   * @param id
-   * @returns
-   */
-  getCompany(id: string) {
-    return this.loadWallets().find(wallet => wallet.id === id)?.company;
+  /** Field of a wallet: attribute key or category id (mapped to its support field) */
+  field(keyOrCategory: string): Field | undefined {
+    const category = this.catalog.category(keyOrCategory);
+    return this.catalog.walletField(category?.walletField ?? keyOrCategory);
   }
 
-  /**
-   * Gets the definitions from the Credential Profile comparison SIG
-   * @returns
-   */
-  async getDefinitions() {
-    return fields as FieldResponse;
+  /** Value of a field, support fields are read from wallet.support */
+  value(wallet: Wallet, field: Field): unknown {
+    return field.type === 'support' ? wallet.support[field.to!] : wallet[field.key];
   }
 
-  find(id: string) {
-    return this.loadWallets().find(wallet => wallet.id === id);
+  getTooltip(key: string) {
+    return this.field(key)?.description ?? '';
   }
 
-  /**
-   * Returns the link to the resource to the credential comparison SIG
-   * @param resourceType
-   * @param key
-   * @returns
-   */
-  getLink(resourceType: ResourceType, key: string) {
-    const url = '';
-    // encodeURIComponent doesn't encode () but Angular router treats them as auxiliary route syntax
-    const encodedKey = encodeURIComponent(key).replaceAll('(', '%28').replaceAll(')', '%29');
-    switch (resourceType) {
-      case 'credentialProfiles':
-        return `${url}/credential-profiles/${encodedKey}`;
-      case 'credentialFormats':
-        return `${url}/resources/Credential%20Format/${encodedKey}`;
-      case 'issuanceProtocols':
-        return `${url}/resources/Issuance%20Protocol/${encodedKey}`;
-      case 'keyManagements':
-        return `${url}/resources/Key%20Management/${encodedKey}`;
-      case 'presentationProtocols':
-        return `${url}/resources/Presentation%20Protocol/${encodedKey}`;
-      case 'signingAlgorithms':
-        return `${url}/resources/Signing%20Algorithm/${encodedKey}`;
-      case 'statusManagements':
-        return `${url}/resources/Status%20Management/${encodedKey}`;
-      case 'trustManagements':
-        return `${url}/resources/Trust%20Management/${encodedKey}`;
+  /** Columns of the table as configured in config/overview.yaml */
+  columns(): WalletColumn[] {
+    const ids = this.catalog.walletEntity.table?.columns ?? ['name', 'company'];
+    return ids.map(id => {
+      switch (id) {
+        case 'name':
+        case 'company':
+          return { id, kind: id, title: this.field(id)!.title, tooltip: this.getTooltip(id) };
+        case 'apps':
+          return {
+            id,
+            kind: 'apps',
+            title: 'Apps',
+            tooltip: 'Links to the app stores and web app',
+          };
+        case 'caseStudies':
+          return {
+            id,
+            kind: 'caseStudies',
+            title: 'Case Studies',
+            tooltip: 'Number of case studies',
+          };
+        default: {
+          const field = this.field(id)!;
+          return { id, kind: 'field', title: field.title, tooltip: field.description, field };
+        }
+      }
+    });
+  }
+
+  /** Fields offered in the filter dialog */
+  filterFields(): Field[] {
+    return this.catalog.walletEntity.fields.filter(f => f.filter);
+  }
+
+  /** Options of a filter field */
+  options(field: Field): { value: string; label: string }[] {
+    if (field.type === 'boolean') {
+      return [
+        { value: 'true', label: 'Yes' },
+        { value: 'false', label: 'No' },
+      ];
     }
+    if (field.type === 'support' || field.type === 'ref[]') {
+      if (field.to === 'dependencies') {
+        return this.dependenciesService
+          .getDependencies()
+          .map(d => ({ value: d.id, label: d.name }));
+      }
+      return this.catalog
+        .entries(field.to!)
+        .map(e => ({
+          value: e.id,
+          label: e.status === 'current' ? e.name : `${e.name} (${e.status})`,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+    }
+    return (field.values ?? []).map(v => ({ value: v.value, label: v.label }));
+  }
+
+  /** Whether the wallet matches all active filters */
+  matches(wallet: Wallet, filter: WalletFilter): boolean {
+    return Object.entries(filter).every(([key, selected]) => {
+      if (selected === null || selected === undefined || selected === '') return true;
+      if (Array.isArray(selected) && selected.length === 0) return true;
+      const field = this.catalog.walletField(key);
+      if (!field) return true;
+      const value = this.value(wallet, field);
+      switch (field.type) {
+        case 'boolean':
+          return String(value ?? false) === selected;
+        case 'enum':
+          return Array.isArray(selected) ? selected.includes(value as string) : value === selected;
+        case 'support':
+          return (selected as string[]).every(id =>
+            (value as { id: string }[] | undefined)?.some(s => s.id === id)
+          );
+        default:
+          return (selected as string[]).every(v => (value as string[] | undefined)?.includes(v));
+      }
+    });
+  }
+
+  /** Human readable description of the active filters */
+  describeFilter(filter: WalletFilter): string[] {
+    return Object.entries(filter).flatMap(([key, selected]) => {
+      const field = this.catalog.walletField(key);
+      if (!field || selected === null || selected === undefined || selected === '') return [];
+      const values = Array.isArray(selected) ? selected : [selected];
+      if (values.length === 0) return [];
+      const options = this.options(field);
+      const labels = values.map(v => options.find(o => o.value === v)?.label ?? v);
+      return [`${field.title}: ${labels.join(', ')}`];
+    });
+  }
+
+  /** Value used to sort a column */
+  sortValue(wallet: Wallet, column: WalletColumn): string | number {
+    const empty = '￰';
+    switch (column.kind) {
+      case 'name':
+        return wallet.name;
+      case 'company':
+        return wallet.company ?? empty;
+      case 'apps':
+        return wallet.urlGooglePlayStore ?? wallet.urlAppStore ?? wallet.urlWebApp ?? empty;
+      case 'caseStudies':
+        return this.getCaseStudies(wallet).length;
+    }
+    const field = column.field!;
+    const value = this.value(wallet, field);
+    if (value === undefined || value === null || value === '') return empty;
+    if (field.type === 'boolean') return value ? '0' : '1';
+    if (field.type === 'support') {
+      const list = value as { id: string }[];
+      return list.length
+        ? list.map(s => this.catalog.entryName(field.to!, s.id)).join(', ')
+        : empty;
+    }
+    if (Array.isArray(value)) return value.length ? value.join(', ') : empty;
+    return String(value);
   }
 
   /**
-   * Returns the tooltip for the resource
-   * @param resourceType
-   * @returns
-   */
-  getTooltip(resourceType: keyof typeof schema.properties) {
-    return schema.properties[resourceType].description;
-  }
-
-  /**
-   * Returns the logo url. It's either an absolute url or a relative path to the assets folder
-   * @param url
-   * @returns
-   */
-  getLogo(url?: string) {
-    if (!url) return;
-    if (url.startsWith('http')) return url;
-    return `assets/${url}`;
-  }
-
-  /**
-   * It will check the error branch of the repo where the error messages are located.
-   * @param id name of the wallet
+   * Errors found by the weekly link checker, published on the "errors" branch.
    */
   invalidEntry(id: string) {
-    if (!this.errors || !this.errors[id]) return '';
+    if (!this.errors?.[id]) return '';
     return Object.keys(this.errors[id])
-      .map(key => `${key}: ${this.errors[id][key]}`)
+      .map(key => `${key}: ${this.errors![id][key]}`)
       .join(', ');
   }
 
-  /**
-   * Get the errors from the error file
-   * @returns
-   */
   getErrors(): Promise<Record<string, Record<string, string>>> {
-    //TODO: right now this has to be called with every call to get the errors. This should be fixed.
-    return this.errors
-      ? Promise.resolve(this.errors)
-      : firstValueFrom(
-          this.httpClient.get<ErrorFile>(
-            `https://raw.githubusercontent.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/refs/heads/errors/errors.json`
-          )
-        ).then(res => (this.errors = res.wallets));
+    if (this.errors) return Promise.resolve(this.errors);
+    const { repository } = this.catalog.config.site;
+    this.errorsRequest ??= firstValueFrom(
+      this.httpClient.get<ErrorFile>(
+        `https://raw.githubusercontent.com/${repository}/refs/heads/errors/errors.json`
+      )
+    )
+      .then(res => (this.errors = res.wallets ?? {}))
+      .catch(() => (this.errors = {}));
+    return this.errorsRequest;
   }
 }

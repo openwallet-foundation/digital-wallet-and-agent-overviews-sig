@@ -1,22 +1,66 @@
 {
+  "$schema": "../../schemas/wallets.json",
   "name": "Procivis One Desk",
-  "logo": "logos/procivis-one-core.png",
   "company": "Procivis AG",
   "companyUrl": "https://www.procivis.ch",
+  "urlWebsite": "https://www.procivis.ch/",
+  "logo": "logos/procivis-one-core.png",
+  "capability": [
+    "issuer",
+    "verifier",
+    "holder"
+  ],
   "executionEnvironment": "cloud",
+  "platforms": [
+    "web"
+  ],
   "openSource": false,
   "license": "Commercial",
-  "capability": ["issuer", "verifier", "holder"],
   "portability": true,
-  "urlWebsite": "https://www.procivis.ch/",
   "urlWebApp": "https://docs.procivis.ch/trial",
-  "credentialProfiles": ["ISO mDL", "JSON-LD VCs with BBS (Holder DID)"],
-  "credentialFormats": ["JWT-VC", "JWT", "LDP-VC", "MDOC", "SD-JWT", "SD-JWT VC", "VCDM 1.1", "VCDM 2.0", "x509"],
-  "issuanceProtocols": ["OpenID4VCI", "ISO 23220-3"],
-  "keyManagements": ["did:jwk", "did:key", "did:web", "pub key in X.509 cert", "cose key", "did:webvh"],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["BBS+ with public key binding", "ECDSA", "EdDSA", "ML-DSA"],
-  "statusManagements": ["Status List 2021"],
-  "trustManagements": ["Trusted Lists", "List of Trusted Lists (LoTL)", "List of Trusted Entities (LoTE)"],
-  "$schema": "../../schemas/wallet.json"
+  "lastReviewed": "2026-08-14",
+  "credentialProfiles": [
+    "iso-mdl",
+    "json-ld-vcs-with-bbs-holder-did"
+  ],
+  "credentialFormats": [
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "mdoc",
+    "sd-jwt",
+    "sd-jwt-vc",
+    "vcdm-1-1",
+    "vcdm-2-0",
+    "x509"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "ecdsa",
+    "eddsa",
+    "ml-dsa"
+  ],
+  "keyManagements": [
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "pub-key-in-x-509-cert",
+    "cose-key",
+    "did-webvh"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci",
+    "iso-23220-3"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "trusted-lists",
+    "list-of-trusted-lists-lotl",
+    "list-of-trusted-entities-lote"
+  ]
 }

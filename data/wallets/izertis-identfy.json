@@ -1,33 +1,56 @@
 {
-  "capability": ["holder"],
-  "executionEnvironment": "edge",
+  "$schema": "../../schemas/wallets.json",
   "name": "Identfy",
-  "logo": "logos/izertis-identfy-logo-blue.png",
   "company": "Izertis, S.A.",
   "companyUrl": "https://www.izertis.com/en/",
   "urlWebsite": "https://identfy.es/",
-  "urlAppStore": "https://apps.apple.com/do/app/identfy/id6476503276",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.identfywallet.app",
-  "downloadSource": "https://github.com/izertis/identfy-holder-wallet",
+  "logo": "logos/izertis-identfy-logo-blue.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
   "openSource": true,
+  "downloadSource": "https://github.com/izertis/identfy-holder-wallet",
   "license": "Dual: AGPL-3.0 and Commercial License",
   "portability": false,
+  "urlAppStore": "https://apps.apple.com/do/app/identfy/id6476503276",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.identfywallet.app",
+  "lastReviewed": "2026-03-16",
   "credentialProfiles": [
-    "EBSI",
-    "JWT VC Presentation Profile 2",
-    "JWT VC Presentation Profile"
+    "ebsi",
+    "jwt-vc-presentation-profile-2",
+    "jwt-vc-presentation-profile"
   ],
-  "credentialFormats": ["JWT-VC", "JWT", "VCDM 1.1"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": ["did:ebsi","did:jwk","did:key"],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["ECDSA"],
+  "credentialFormats": [
+    "jwt-vc",
+    "jwt",
+    "vcdm-1-1"
+  ],
+  "signingAlgorithms": [
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "did-ebsi",
+    "did-jwk",
+    "did-key"
+  ],
   "statusManagements": [
-    "Status List 2021",
-    "Validity Credential",
-    "medium-term expiration",
-    "short-term expiration"
+    "status-list-2021",
+    "validity-credential",
+    "medium-term-expiration",
+    "short-term-expiration"
   ],
-  "trustManagements": ["EBSI Trust Registries"],
-  "$schema": "../../schemas/wallet.json"
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "ebsi-trust-registries"
+  ]
 }

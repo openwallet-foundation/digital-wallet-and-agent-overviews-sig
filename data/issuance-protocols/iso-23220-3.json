@@ -1,4 +1,4 @@
 {
-  "$schema": "../../schemas/issuance-protocol.json",
-  "Name": "ISO 23220-3"
+  "$schema": "../../schemas/issuance-protocols.json",
+  "name": "ISO 23220-3"
 }

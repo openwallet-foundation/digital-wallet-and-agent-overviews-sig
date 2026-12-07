@@ -1,7 +1,9 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "did:cheqd",
-  "Specification": "https://docs.cheqd.io/identity/architecture/adr-list/adr-001-cheqd-did-method",
-  "Implementation Support": "https://docs.cheqd.io/identity/sdk/understanding-sdks",
-  "Party": ["issuer"]
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:cheqd",
+  "implementationSupport": "https://docs.cheqd.io/identity/sdk/understanding-sdks",
+  "specification": "https://docs.cheqd.io/identity/architecture/adr-list/adr-001-cheqd-did-method",
+  "party": [
+    "issuer"
+  ]
 }

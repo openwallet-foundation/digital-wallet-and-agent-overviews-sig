@@ -7,7 +7,6 @@ import { CommonModule } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 import { MatButtonModule } from '@angular/material/button';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 import { MatCardModule } from '@angular/material/card';
 
 @Component({
@@ -18,7 +17,6 @@ import { MatCardModule } from '@angular/material/card';
     CommonModule,
     MatDividerModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
     MatButtonModule,
     MatCardModule,
   ],
@@ -31,7 +29,7 @@ export class CaseStudiesListEmbeddedComponent {
   @Input() caseStudies: CaseStudy[] = [];
 
   constructor() {
-    this.caseStudies = this.caseStudies.sort(
+    this.caseStudies = [...this.caseStudies].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
   }

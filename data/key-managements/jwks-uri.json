@@ -1,14 +1,16 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "jwks_uri",
-  "Infrastructure for Key Resolution": {
-    "Value": true,
-    "Description": "web server"
+  "$schema": "../../schemas/key-managements.json",
+  "name": "jwks_uri",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "web server"
   },
-  "Key Rotation": true,
-  "Key History": {
-    "Value": true,
-    "Description": "conditional (with OpenID Connect Federation Key History)"
+  "keyRotation": true,
+  "keyHistory": {
+    "value": true,
+    "description": "conditional (with OpenID Connect Federation Key History)"
   },
-  "Party": ["issuer"]
+  "party": [
+    "issuer"
+  ]
 }

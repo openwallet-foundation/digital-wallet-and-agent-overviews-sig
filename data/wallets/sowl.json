@@ -1,11 +1,19 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "esatus AG",
-  "credentialFormats": ["AnonCred"],
-  "credentialProfiles": ["AnonCreds with did:indy"],
-  "logo": "logos/esatus-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "SOWL",
-  "$schema": "../../schemas/wallet.json",
+  "company": "esatus AG",
+  "urlWebsite": "https://esatus.com/en/digital-identity/",
+  "logo": "logos/esatus-wallet.png",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://esatus.com/en/digital-identity/"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred"
+  ]
 }

@@ -1,13 +1,20 @@
 {
-  "capability": ["holder"],
-  "company": "Trinsic",
-  "downloadSource": "https://github.com/trinsic-id/wallet-reference-app",
-  "logo": "logos/trisic-id.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Trinsic ID",
-  "openSource": true,
-  "$schema": "../../schemas/wallet.json",
+  "company": "Trinsic",
+  "urlWebsite": "https://trinsic.id/an-introduction-to-the-trinsic-wallet/",
+  "logo": "logos/trisic-id.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
+  "downloadSource": "https://github.com/trinsic-id/wallet-reference-app",
   "urlAppStore": "https://apps.apple.com/us/app/trinsic-id/id1475160728",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=id.streetcred.apps.mobile",
-  "urlWebsite": "https://trinsic.id/an-introduction-to-the-trinsic-wallet/"
+  "lastReviewed": "2025-09-08"
 }

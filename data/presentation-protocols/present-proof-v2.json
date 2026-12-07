@@ -1,5 +1,10 @@
 {
-  "$schema": "../../schemas/presentation-protocol.json",
-  "Name": "Present Proof v2",
-  "Specification": "https://hyperledger.github.io/aries-rfcs/latest/aip2/0454-present-proof-v2"
+  "$schema": "../../schemas/presentation-protocols.json",
+  "name": "Present Proof v2",
+  "specification": "https://hyperledger.github.io/aries-rfcs/latest/aip2/0454-present-proof-v2",
+  "standardization": "Hyperledger Aries RFC 0454",
+  "channel": [
+    "remote",
+    "proximity"
+  ]
 }

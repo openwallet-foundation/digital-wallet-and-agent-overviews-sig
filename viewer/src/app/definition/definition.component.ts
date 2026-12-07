@@ -4,7 +4,6 @@ import { isPlatformBrowser } from '@angular/common';
 import { MarkdownModule } from 'ngx-markdown';
 import { MatTreeModule } from '@angular/material/tree';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 
 interface HeadingNode {
   name: string;
@@ -15,7 +14,7 @@ interface HeadingNode {
 
 @Component({
   selector: 'app-definition',
-  imports: [RouterModule, MarkdownModule, MatTreeModule, FlexLayoutModule, FlexLayoutServerModule],
+  imports: [RouterModule, MarkdownModule, MatTreeModule, FlexLayoutModule],
   templateUrl: './definition.component.html',
   styleUrl: './definition.component.scss',
 })

@@ -1,15 +1,33 @@
 {
-  "capability": ["issuer", "holder", "verifier"],
-  "company": "Spherity GmbH",
-  "credentialFormats": ["LDP-VC"],
-  "issuanceProtocols": ["Issue Credential v3"],
-  "logo": "logos/spherity-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Spherity Wallet",
-  "openSource": false,
-  "presentationProtocols": ["Presentation Exchange v1"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["BBS+ with public key binding", "ECDSA", "EdDSA", "RSA"],
-  "statusManagements": ["Status List 2021"],
+  "company": "Spherity GmbH",
+  "urlWebsite": "https://www.spherity.com/enterprise-identity-wallet",
+  "logo": "logos/spherity-wallet.png",
+  "capability": [
+    "issuer",
+    "holder",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://www.spherity.com/enterprise-identity-wallet"
+  "openSource": false,
+  "lastReviewed": "2025-09-08",
+  "credentialFormats": [
+    "ldp-vc"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "ecdsa",
+    "eddsa",
+    "rsa"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "issue-credential-v3"
+  ],
+  "presentationProtocols": [
+    "presentation-exchange-v1"
+  ]
 }

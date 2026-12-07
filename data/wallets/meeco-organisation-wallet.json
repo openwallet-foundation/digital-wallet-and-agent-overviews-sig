@@ -1,31 +1,49 @@
 {
-  "capability": ["issuer", "verifier"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "Meeco Organisation Wallet",
   "company": "Meeco Group Pty Ltd",
   "companyUrl": "https://meeco.me/",
-  "credentialFormats": ["JWT-VC", "SD-JWT VC"],
-  "credentialProfiles": [
-    "HAIP",
-    "JWT VC Presentation Profile",
-    "SD-JWT VCs (w/ X.509 for Issuers)"
-  ],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": [
-    "did:key",
-    "did:jwk",
-    "did:web",
-    ".well-known/jwt-issuer",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)"
-  ],
   "urlWebsite": "https://meeco.me/",
-  "license": "Commercial",
   "logo": "logos/meeco.png",
-  "name": "Meeco Organisation Wallet",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
+  "executionEnvironment": "cloud",
   "openSource": false,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["EdDSA", "ECDSA"],
-  "statusManagements": ["Status List 2021"],
-  "trustManagements": ["X.509 certificates"],
-  "executionEnvironment": "cloud"
+  "license": "Commercial",
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "haip",
+    "jwt-vc-presentation-profile",
+    "sd-jwt-vcs-w-x-509-for-issuers"
+  ],
+  "credentialFormats": [
+    "jwt-vc",
+    "sd-jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "eddsa",
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "did-key",
+    "did-jwk",
+    "did-web",
+    "well-known-jwt-issuer",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "x-509-certificates"
+  ]
 }

@@ -1,14 +1,14 @@
 {
-  "$schema": "../../schemas/signing-algorithm.json",
-  "Name": "EdDSA",
-  "Implementation Support": "many mature implementations",
-  "Recognition by government authorities (NIST, BSI, ...)": {
-    "Value": true,
-    "Description": "widely accepted, though still behind ECDSA"
+  "$schema": "../../schemas/signing-algorithms.json",
+  "name": "EdDSA",
+  "implementationSupport": "many mature implementations",
+  "governmentRecognition": {
+    "value": true,
+    "description": "widely accepted, though still behind ECDSA"
   },
-  "Performance": "high",
-  "Hardware support": false,
-  "Unlinkability-Uncorrelatability-Blind signatures possible": false,
-  "Security strength": "257 / 384 / 512 bit",
-  "Post-quantum security": false
+  "performance": "high",
+  "hardwareSupport": false,
+  "unlinkability": false,
+  "securityStrength": "257 / 384 / 512 bit",
+  "postQuantumSecurity": false
 }

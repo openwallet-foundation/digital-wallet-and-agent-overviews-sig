@@ -1,5 +1,6 @@
 {
-  "$schema": "../../schemas/issuance-protocol.json",
-  "Name": "OpenID4VCI",
-  "Specification": "https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html"
+  "$schema": "../../schemas/issuance-protocols.json",
+  "name": "OpenID4VCI",
+  "specification": "https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html",
+  "standardization": "OpenID Foundation, Digital Credentials Protocols WG (Final Specification)"
 }

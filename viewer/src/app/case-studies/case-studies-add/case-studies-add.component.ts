@@ -26,7 +26,6 @@ import { WalletsService } from '../../wallets/wallets.service';
 import { MatChipInputEvent, MatChipsModule } from '@angular/material/chips';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Wallet } from '../../wallets/types';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 import { CaseStudy, CaseStudySage } from '../types';
 
 @Component({
@@ -41,7 +40,6 @@ import { CaseStudy, CaseStudySage } from '../types';
     MatButtonModule,
     MatAutocompleteModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
     MatSnackBarModule,
     ClipboardModule,
     MatChipsModule,
@@ -91,9 +89,9 @@ export class CaseStudiesAddComponent implements OnInit {
       ]),
     });
     this.allHashTags = this.caseStudiesService.getTags();
-    this.references = this.walletsService
-      .loadWallets()
-      .sort((a, b) => a.id.toLowerCase().localeCompare(b.id.toLowerCase()));
+    this.references = [...this.walletsService.loadWallets()].sort((a, b) =>
+      a.id.toLowerCase().localeCompare(b.id.toLowerCase())
+    );
     this.setFilter('');
   }
 
@@ -180,8 +178,8 @@ export class CaseStudiesAddComponent implements OnInit {
     }
 
     const json = {
+      $schema: '../../schemas/case-studies.json',
       ...formValue,
-      $schema: '../../schemas/case-study.json',
     };
     return JSON.stringify(json, null, 2);
   }
@@ -206,7 +204,7 @@ export class CaseStudiesAddComponent implements OnInit {
   }
 
   addDemoEntry() {
-    const caseStudy: Omit<CaseStudy, 'id'> = {
+    const caseStudy: Omit<CaseStudy, 'id' | 'editUrl'> = {
       headline:
         'Spherity and RCS Global introduce the first Catena-X Certified Battery Passport Solution',
       summary:
@@ -223,7 +221,6 @@ export class CaseStudiesAddComponent implements OnInit {
           name: 'RCS Global',
         },
       ],
-      $schema: '../../schemas/case-study.json',
     };
     this.form.patchValue(caseStudy);
   }

@@ -1,0 +1,547 @@
+# yaml-language-server: $schema=./overview.schema.json
+#
+# Central configuration of the Digital Wallet and Agent Overview.
+#
+# This file is the single source of truth for the data model:
+#   - the JSON schemas in /schemas are GENERATED from it (`cd viewer && npm run data`)
+#   - validation of all files in /data is derived from it
+#   - the viewer reads columns, filters, detail views and the "add" form from it
+#
+# Adding a new technology category = add an entry under `categories` + a folder in /data.
+# Adding a new wallet attribute    = add an entry under `entities.wallets.fields`.
+#
+# Field types:
+#   text, longtext, url, contact (url or e-mail), boolean, date,
+#   flag      -> boolean, or { value: boolean, description: string } to explain the answer
+#   enum      -> one of `values`;  enum[] -> list of `values`
+#   text[]    -> list of strings
+#   ref       -> id of an entry in another category/entity (`to`); ref[] -> list of ids
+#   link[]    -> list of { name, url };  contact[] -> list of { name, contact? }
+
+site:
+  title: Digital Wallet and Agent Overview
+  repository: openwallet-foundation/digital-wallet-and-agent-overviews-sig
+  branch: main
+  url: https://openwallet-foundation.github.io/digital-wallet-and-agent-overviews-sig/
+
+freshness:
+  # entries whose `lastReviewed` is older than this are marked as stale in the viewer
+  # and listed by the monthly freshness workflow
+  staleAfterMonths: 12
+
+# Fields that can be reused by categories via `use:`
+sharedFields:
+  implementationSupport:
+    type: text
+    title: Implementation Support
+    description: Links to SDKs or documentation on how to implement it. Objective field, only link to resources.
+  iprPolicy:
+    type: text
+    title: IPR Policy
+    description: What is the policy regarding intellectual properties associated with this technology?
+  specification:
+    type: text
+    title: Specification
+    description: Where is it specified? Ideally a link to the specification.
+  standardization:
+    type: text
+    title: Standardization (Body, Process)
+    description: Under which standardization body and which standards track/status is it standardized?
+  governmentRecognition:
+    type: flag
+    title: Recognition by government authorities (NIST, BSI, ...)
+    description: Is it recognized in regulatory frameworks of leading government bodies?
+  performance:
+    type: text
+    title: Performance
+    description: How performant is it?
+
+# Every category automatically gets these fields in addition to its own.
+commonCategoryFields:
+  name:
+    type: text
+    title: Name
+    required: true
+    description: Human readable name. The id of an entry is its file name (lowercase, dash separated).
+  status:
+    type: enum
+    title: Status
+    description: Lifecycle status of this technology. Superseded or deprecated entries stay listed for reference.
+    default: current
+    values:
+      - { value: current, label: Current }
+      - { value: superseded, label: Superseded, description: A newer version or replacement exists (see supersededBy) }
+      - { value: deprecated, label: Deprecated, description: Should not be used for new implementations }
+  supersededBy:
+    type: ref
+    to: self
+    title: Superseded by
+    description: The entry that replaces this one.
+
+# Technology categories. Wallets reference entries of these categories via `walletField`.
+categories:
+  - id: credential-profiles
+    title: Credential Profile
+    titlePlural: Credential Profiles
+    walletField: credentialProfiles
+    route: /credential-profiles
+    description: >-
+      A credential profile is a combination of format, signing algorithm, key management, status
+      management, protocols and trust management. Supporting a profile implies supporting its parts.
+    # when a wallet lists a profile, the referenced entries are added to the wallet as "via <profile>"
+    inheritReferences: true
+    fields:
+      description:
+        type: longtext
+        title: Description
+        required: true
+        description: A brief description of the credential profile
+      credentialFormat:
+        type: ref
+        to: credential-formats
+        title: Credential Format
+        required: true
+      signingAlgorithm:
+        type: ref
+        to: signing-algorithms
+        title: Signing Algorithm
+        required: true
+      statusManagement:
+        type: ref
+        to: status-managements
+        title: Status Management
+      keyManagementIssuer:
+        type: ref
+        to: key-managements
+        title: Key Management (Issuer)
+        required: true
+      keyManagementHolder:
+        type: ref
+        to: key-managements
+        title: Key Management (Holder)
+        required: true
+      issuanceProtocol:
+        type: ref
+        to: issuance-protocols
+        title: Issuance Protocol
+      presentationProtocol:
+        type: ref
+        to: presentation-protocols
+        title: Presentation Protocol
+      trustManagement:
+        type: ref
+        to: trust-managements
+        title: Trust Management
+      specification:
+        type: text
+        title: Formal Specification
+        description: A link to a formal specification of the credential profile.
+
+  - id: credential-formats
+    title: Credential Format
+    titlePlural: Credential Formats
+    walletField: credentialFormats
+    description: The data model and encoding of a credential.
+    use: [implementationSupport, iprPolicy, specification, standardization]
+    fields:
+      encodingScheme:
+        type: text
+        title: Encoding Scheme
+        description: Data encoding on the storage layer which applies to this credential format
+      richSchemasSemantic:
+        type: flag
+        title: Rich Schemas-Semantic
+        description: Is the credential format able to communicate data or annotations that supports the semantic understanding of the credential data?
+      cryptoAgility:
+        type: flag
+        title: Crypto Agility
+        description: Is the credential format capable to cover different cryptographic algorithms without any requirements and achieve cryptographic agility, as demanded by regulations?
+      selectiveDisclosure:
+        type: flag
+        title: Selective Disclosure
+        description: Is the credential format capable of selective disclosure - presenting or revealing a subset of claims/attributes - without relying on architecture and protocol solutions like Just-in-Time issuance or a presentation transformation by a trusted third party?
+      predicates:
+        type: flag
+        title: Predicates
+        description: Is the credential format able to produce general-purpose predicates, that means attestations without revealing the data, e.g. a proof to be over 18 without revealing the date of birth?
+      compatibleSigningAlgorithms:
+        type: text
+        title: Compatibility with Signing Algorithms
+        description: What signing algorithms can the format be combined with?
+      compatibleKeyManagementsIssuer:
+        type: text[]
+        title: Compatibility with Key Management Methods (Issuer)
+        description: What key management methods can the credential format be combined with?
+
+  - id: signing-algorithms
+    title: Signing Algorithm
+    titlePlural: Signing Algorithms
+    walletField: signingAlgorithms
+    description: Cryptographic algorithm used to sign credentials and presentations.
+    use: [implementationSupport, iprPolicy, specification, standardization, governmentRecognition, performance]
+    fields:
+      hardwareSupport:
+        type: flag
+        title: Hardware support
+        description: Is the signing algorithm supported by common hardware-backed cryptographic implementations, such as Secure Elements, SecureEnclave, HSM, Strongbox, TEE, TPM?
+      unlinkability:
+        type: flag
+        title: Unlinkability-Uncorrelatability-Blind signatures possible
+        description: Is the signing algorithm capable of creating a credential scheme, such that two verification processes can not be linked/correlated by colluding verifiers/relying parties?
+      securityStrength:
+        type: text
+        title: Security strength
+        description: What level of security strength is common and standardized for this signing algorithm?
+      postQuantumSecurity:
+        type: flag
+        title: Post-quantum security
+        description: Is the signing algorithm still secure if quantum computing achieves substantial computation power?
+
+  - id: key-managements
+    title: Key Management
+    titlePlural: Key Managements
+    walletField: keyManagements
+    description: How keys are bound to identifiers and resolved.
+    use: [implementationSupport, iprPolicy, specification]
+    fields:
+      keyResolutionInfrastructure:
+        type: flag
+        title: Infrastructure for Key Resolution
+        description: Is there any infrastructure required to resolve keys and/or validate identifier to key binding?
+      keyRotation:
+        type: flag
+        title: Key Rotation
+        description: Can the key referred to in a credential be replaced by another key?
+      keyHistory:
+        type: flag
+        title: Key History
+        description: Is it possible to retain and obtain the history of keys related to a certain identifier? In case of key rotation it is important for signed credentials to request older keys that are not used for signing anymore.
+      party:
+        type: enum[]
+        title: Party
+        description: What party may use this technique?
+        values:
+          - { value: issuer, label: Issuer }
+          - { value: holder, label: Holder }
+          - { value: verifier, label: Verifier }
+
+  - id: status-managements
+    title: Status Management
+    titlePlural: Status Managements
+    walletField: statusManagements
+    description: Mechanisms to communicate the revocation or suspension status of a credential.
+    use: [implementationSupport, iprPolicy, specification, standardization, governmentRecognition, performance]
+    fields:
+      category:
+        type: text
+        title: Category
+        description: "Algorithm behind the implementation of the revocation (Bitlist: each credential has a position in the list. Deny-List: revoked credentials will be added on demand. Accumulator: cryptographic proof the holder presents to show that the credential is not revoked)"
+      observability:
+        type: flag
+        title: Observability
+        description: Does the verifier have the possibility to observe the revocation status beyond the presentation?
+      traceability:
+        type: flag
+        title: Traceability
+        description: Does the issuer have possibilities to trace the usage of issued credentials through the revocation mechanism?
+      scalability:
+        type: flag
+        title: Scalability
+        description: At what scale has the algorithm/technology been demonstrated to work? Are there any known issues?
+      offlineFriendliness:
+        type: flag
+        title: Offline Friendliness
+        description: Does the revocation mechanism support an authentication if the holder is offline?
+
+  - id: issuance-protocols
+    title: Issuance Protocol
+    titlePlural: Issuance Protocols
+    walletField: issuanceProtocols
+    description: Protocol used to issue a credential to a holder.
+    use: [specification, standardization]
+    fields: {}
+
+  - id: presentation-protocols
+    title: Presentation Protocol
+    titlePlural: Presentation Protocols
+    walletField: presentationProtocols
+    description: Protocol or API used to request and present credentials to a verifier.
+    use: [specification, standardization]
+    fields:
+      channel:
+        type: enum[]
+        title: Channel
+        description: Whether the protocol is used remotely (over the internet) or in proximity (e.g. NFC, BLE, QR).
+        values:
+          - { value: remote, label: Remote }
+          - { value: proximity, label: Proximity }
+
+  - id: trust-managements
+    title: Trust Management
+    titlePlural: Trust Managements
+    walletField: trustManagements
+    description: How parties establish trust in issuers, verifiers and wallets.
+    use: [implementationSupport, iprPolicy, standardization, specification]
+    fields:
+      description:
+        type: longtext
+        title: Description
+        description: Explanation or link to a source how this trust management approach works
+
+# Entities that are not technology categories.
+entities:
+  wallets:
+    title: Wallet or Agent
+    titlePlural: Wallets and Agents
+    # ids are file names; keep the existing, more permissive pattern for stable URLs
+    idPattern: '^[a-z0-9][a-z0-9._-]*$'
+    fields:
+      name:
+        type: text
+        title: Name
+        required: true
+        description: The name of the wallet or agent
+      company:
+        type: text
+        title: Company
+        required: true
+        description: The name of the company or community developing the wallet or agent
+      companyUrl:
+        type: url
+        title: Company URL
+        description: The URL of the company website (not the product website)
+      urlWebsite:
+        type: url
+        title: Website
+        required: true
+        description: A URL to the website of the wallet or agent with more information
+      logo:
+        type: text
+        title: Logo
+        description: URL of the logo, or a path relative to viewer/src/assets (e.g. logos/my-wallet.png)
+      contact:
+        type: contact
+        title: Contact
+        description: A link to a contact form or an e-mail address for support requests
+      productType:
+        type: enum[]
+        title: Product type
+        filter: true
+        description: What kind of product this entry is. An entry may be offered in more than one form.
+        values:
+          - { value: app, label: App, description: 'An end-user application (mobile, web or desktop)' }
+          - { value: sdk, label: SDK / library, description: A library or SDK to build your own wallet or agent }
+          - { value: service, label: Service, description: A hosted or self-hostable service or platform }
+      capability:
+        type: enum[]
+        title: Capability
+        required: true
+        filter: true
+        description: The roles supported by the wallet or agent
+        values:
+          - { value: holder, label: Holder }
+          - { value: issuer, label: Issuer }
+          - { value: verifier, label: Verifier }
+      operatorModel:
+        type: enum[]
+        title: Operator model
+        filter: true
+        description: >-
+          Modes of operation this entry supports. The three values sit on one axis, degree of human
+          involvement at the moment of operation: user-operated (a person drives each action),
+          agent-operable (an agent may act, with a human remaining the accountable real-time context),
+          autonomous (an agent acts with no human involvement at that moment). This describes what the
+          entry is designed to support, not what happened in a specific transaction; see the IETF
+          operator-of-record claim (opr, draft-aravind-oauth-operator-of-record) for the per-event marker.
+        values:
+          - { value: user-operated, label: User-operated }
+          - { value: agent-operable, label: Agent-operable }
+          - { value: autonomous, label: Autonomous }
+      executionEnvironment:
+        type: enum
+        title: Execution Environment
+        filter: true
+        description: Where the wallet or agent is intended to be run
+        values:
+          - { value: cloud, label: Cloud }
+          - { value: edge, label: Edge }
+      platforms:
+        type: enum[]
+        title: Platforms
+        filter: true
+        description: Platforms the wallet or agent is available on
+        values:
+          - { value: ios, label: iOS }
+          - { value: android, label: Android }
+          - { value: web, label: Web }
+          - { value: desktop, label: Desktop }
+          - { value: server, label: Server }
+      openSource:
+        type: boolean
+        title: Open Source
+        filter: true
+        description: The source code is available under an open-source license
+      downloadSource:
+        type: url
+        title: Source code
+        description: The URL to the source code, for example a GitHub repository
+      license:
+        type: text
+        title: License
+        description: The license(s) of the source code
+      portability:
+        type: boolean
+        title: Portability
+        filter: true
+        description: Users can export their data and import them into another device/system
+      urlAppStore:
+        type: url
+        title: Apple App Store
+        description: Link to the Apple App Store
+      urlGooglePlayStore:
+        type: url
+        title: Google Play Store
+        description: Link to the Google Play Store
+      urlWebApp:
+        type: url
+        title: Web app
+        description: Link to the web app, where it can be used with a browser
+      conformance:
+        type: link[]
+        title: Conformance & certification
+        description: Links to conformance test results or certifications (e.g. OpenID Foundation conformance, EUDI wallet certification)
+      dependencies:
+        type: ref[]
+        to: dependencies
+        title: Dependencies
+        description: Relevant dependencies (frameworks, libraries) specific to this wallet or agent
+      status:
+        type: enum
+        title: Status
+        filter: true
+        default: active
+        description: Lifecycle status of the product
+        values:
+          - { value: active, label: Active }
+          - { value: deprecated, label: Deprecated, description: Still available but no longer recommended or maintained }
+          - { value: discontinued, label: Discontinued, description: No longer available }
+      lastReviewed:
+        type: date
+        title: Last reviewed
+        required: true
+        description: Date (YYYY-MM-DD) on which the entry was last checked to be correct. Update it whenever you review the entry.
+    # Technology support: one field per category (`walletField`) is added automatically.
+    # Each value is either an id, or { id, version?, note?, evidence? } to add details.
+    table:
+      # column order of the wallet table; ids are field keys, category ids or one of the
+      # built-in columns: apps (store/web app links), caseStudies
+      columns:
+        - name
+        - company
+        - productType
+        - executionEnvironment
+        - platforms
+        - openSource
+        - license
+        - capability
+        - operatorModel
+        - portability
+        - apps
+        - dependencies
+        - caseStudies
+        - credential-profiles
+        - credential-formats
+        - issuance-protocols
+        - presentation-protocols
+        - key-managements
+        - signing-algorithms
+        - status-managements
+        - trust-managements
+        - lastReviewed
+
+  dependencies:
+    title: Dependency
+    titlePlural: Dependencies
+    fields:
+      name:
+        type: text
+        title: Name
+        required: true
+        description: A unique name of the dependency
+      url:
+        type: url
+        title: URL
+        required: true
+        description: A link to the dependency, ideally to the GitHub repository to fetch the latest version
+      description:
+        type: longtext
+        title: Description
+        description: A short description of the dependency
+      license:
+        type: text
+        title: License
+        description: The license of the dependency
+      language:
+        type: text
+        title: Language
+        required: true
+        description: The programming language of the dependency
+      community:
+        type: url
+        title: Community
+        description: A link to interact with the community of the dependency, e.g. a Slack or Discord channel
+
+  case-studies:
+    title: Case Study
+    titlePlural: Case Studies
+    fields:
+      headline:
+        type: text
+        title: Headline
+        required: true
+        maxLength: 60
+        description: Name of the case study, max 60 chars
+      summary:
+        type: longtext
+        title: Summary
+        required: true
+        maxLength: 1000
+        description: Short summary of the case study, max 1000 chars
+      references:
+        type: ref[]
+        to: wallets
+        title: Wallets and agents
+        required: true
+        description: The ids (file names) of the wallets or agents involved
+      createdAt:
+        type: date
+        title: Created at
+        required: true
+        description: The date the case study was added
+      stage:
+        type: enum
+        title: Stage
+        required: true
+        description: The stage of the case study
+        values:
+          - { value: poc, label: Proof of concept }
+          - { value: production, label: Production }
+          - { value: retired, label: Retired }
+      imageUrl:
+        type: url
+        title: Image
+        required: true
+        description: URL to the image of the case study
+      url:
+        type: url
+        title: URL
+        required: true
+        description: URL to the case study
+      hashTags:
+        type: text[]
+        title: Hashtags
+        description: List of hashtags that are relevant for the case study
+      stakeholders:
+        type: contact[]
+        title: Stakeholders
+        description: List of stakeholders that are relevant for the case study

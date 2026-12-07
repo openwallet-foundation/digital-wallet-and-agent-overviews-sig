@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/main/schemas/case-studies.json",
+  "$comment": "GENERATED from config/overview.yaml by `cd viewer && npm run data`. Do not edit by hand.",
+  "title": "Case Study",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "headline",
+    "summary",
+    "references",
+    "createdAt",
+    "stage",
+    "imageUrl",
+    "url"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema, enables validation in editors"
+    },
+    "headline": {
+      "title": "Headline",
+      "description": "Name of the case study, max 60 chars",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "summary": {
+      "title": "Summary",
+      "description": "Short summary of the case study, max 1000 chars",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "references": {
+      "title": "Wallets and agents",
+      "description": "The ids (file names) of the wallets or agents involved",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "title": "Created at",
+      "description": "The date the case study was added",
+      "type": "string",
+      "format": "date"
+    },
+    "stage": {
+      "title": "Stage",
+      "description": "The stage of the case study",
+      "type": "string",
+      "enum": [
+        "poc",
+        "production",
+        "retired"
+      ]
+    },
+    "imageUrl": {
+      "title": "Image",
+      "description": "URL to the image of the case study",
+      "type": "string",
+      "format": "uri"
+    },
+    "url": {
+      "title": "URL",
+      "description": "URL to the case study",
+      "type": "string",
+      "format": "uri"
+    },
+    "hashTags": {
+      "title": "Hashtags",
+      "description": "List of hashtags that are relevant for the case study",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stakeholders": {
+      "title": "Stakeholders",
+      "description": "List of stakeholders that are relevant for the case study",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contact": {
+            "type": "string",
+            "description": "URL or e-mail address"
+          }
+        }
+      }
+    }
+  }
+}

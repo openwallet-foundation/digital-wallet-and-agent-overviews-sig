@@ -8,44 +8,78 @@ test.describe('Home Page', () => {
 
   test('should have navigation links', async ({ page }) => {
     await page.goto('/');
-    // Navigation uses buttons, not links
     await expect(page.getByRole('button', { name: /wallets/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /dependencies/i })).toBeVisible();
   });
 });
 
 test.describe('Wallets Page', () => {
-  test('should display wallets list', async ({ page }) => {
+  test('should display the configured columns', async ({ page }) => {
     await page.goto('/wallets');
-    await page.waitForLoadState('networkidle');
-    // Check for wallet-related content on page
-    await expect(page.locator('body')).toContainText(/wallet|agent/i);
+    await expect(page.getByRole('columnheader', { name: 'Name' })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: 'Credential Formats' })).toBeAttached();
+    await expect(page.locator('tr.mat-mdc-row').first()).toBeVisible();
   });
 
-  test('should be able to filter wallets', async ({ page }) => {
+  test('should filter by the url fragment', async ({ page }) => {
+    const filter = encodeURIComponent(JSON.stringify({ credentialFormats: ['mdoc'] }));
+    await page.goto(`/wallets#${filter}`);
+    await expect(page.getByText('Credential Formats: MDOC')).toBeVisible();
+    const rows = page.locator('tr.mat-mdc-row');
+    await expect(rows.first()).toBeVisible();
+    const all = await page.locator('tr.mat-mdc-row').count();
     await page.goto('/wallets');
-    // Wait for the page to load
-    await page.waitForLoadState('networkidle');
-    // Check that wallet cards or table rows are displayed
-    const walletItems = page.locator('mat-card, .wallet-item, [class*="wallet"], mat-row, tr');
-    await expect(walletItems.first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('tr.mat-mdc-row').first()).toBeVisible();
+    expect(await page.locator('tr.mat-mdc-row').count()).toBeGreaterThan(all);
+  });
+
+  test('should show a wallet with its supported technologies', async ({ page }) => {
+    await page.goto('/wallets/eudiplo');
+    await expect(page.getByRole('heading', { name: 'Eudiplo' })).toBeVisible();
+    await expect(page.getByText('Supported technologies')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'SD-JWT VC' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Suggest a change/ })).toBeVisible();
+  });
+
+  test('should generate the json of a new wallet', async ({ page }) => {
+    await page.goto('/wallets#add');
+    await expect(page.getByRole('heading', { name: /Add a wallet or agent/ })).toBeVisible();
+    await page.getByLabel('Name').first().fill('My Wallet');
+    await expect(page.locator('textarea[readonly]')).toHaveValue(/"name": "My Wallet"/);
   });
 });
 
-test.describe('Credential Profiles Page', () => {
+test.describe('Technology categories', () => {
   test('should display credential profiles', async ({ page }) => {
     await page.goto('/credential-profiles');
-    await page.waitForLoadState('networkidle');
-    // Check for credential profile content
-    await expect(page.locator('body')).toContainText(/credential|profile/i);
+    await expect(page.getByRole('heading', { name: 'Credential Profiles' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'HAIP', exact: true })).toBeVisible();
+  });
+
+  test('should display a resource with the wallets supporting it', async ({ page }) => {
+    await page.goto('/resources/credential-formats/sd-jwt-vc');
+    await expect(page.getByText(/Supported by \d+ wallets and agents/)).toBeVisible();
+  });
+
+  test('should redirect links of the previous version', async ({ page }) => {
+    await page.goto('/resources/Credential%20Format/SD-JWT%20VC');
+    await expect(page).toHaveURL(/\/resources\/credential-formats\/sd-jwt-vc$/);
+  });
+});
+
+test.describe('Public API', () => {
+  test('should serve the catalog', async ({ request }) => {
+    const response = await request.get('/api/wallets.json');
+    expect(response.ok()).toBeTruthy();
+    const wallets = await response.json();
+    expect(wallets.length).toBeGreaterThan(0);
+    expect(wallets[0].support).toBeDefined();
   });
 });
 
 test.describe('Dependencies Page', () => {
   test('should display dependencies list', async ({ page }) => {
     await page.goto('/dependencies');
-    await page.waitForLoadState('networkidle');
-    // Check for dependency content
     await expect(page.locator('body')).toContainText(/dependenc/i);
   });
 });
@@ -53,8 +87,6 @@ test.describe('Dependencies Page', () => {
 test.describe('Case Studies Page', () => {
   test('should display case studies', async ({ page }) => {
     await page.goto('/case-studies');
-    await page.waitForLoadState('networkidle');
-    // Check for case study content
     await expect(page.locator('body')).toContainText(/case|stud/i);
   });
 });

@@ -1,3 +1,11 @@
 #!/bin/sh
+set -e
 
-cd viewer && npx lint-staged
+cd viewer
+npx lint-staged
+
+# validate data and regenerate the schemas when data or the config changed
+if git diff --cached --name-only | grep -qE '^(data|config)/'; then
+  node scripts/data.mjs
+  git add ../schemas ../.github/ISSUE_TEMPLATE
+fi

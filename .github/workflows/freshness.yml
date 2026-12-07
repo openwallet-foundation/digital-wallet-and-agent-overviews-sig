@@ -1,0 +1,44 @@
+name: Freshness report
+
+# Once a month, lists the wallet entries whose `lastReviewed` date is older than
+# `freshness.staleAfterMonths` (config/overview.yaml) in a single, auto-updated issue.
+on:
+  schedule:
+    - cron: '0 6 1 * *' # 06:00 UTC on the first day of every month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
+
+      - name: Install dependencies
+        run: cd viewer && npm ci
+
+      - name: Create report
+        run: cd viewer && npm run --silent freshness -- --markdown > ../freshness.md
+
+      - name: Create or update issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: 'Entries due for review'
+          LABEL: freshness
+        run: |
+          gh label create "$LABEL" --color FBCA04 --description "Entries due for review" 2>/dev/null || true
+          number=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file freshness.md
+          else
+            gh issue create --title "$TITLE" --label "$LABEL" --body-file freshness.md
+          fi

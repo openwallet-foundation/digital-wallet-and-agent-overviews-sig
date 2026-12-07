@@ -1,8 +1,10 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "did:ion (short form)",
-  "Infrastructure for Key Resolution": true,
-  "Key Rotation": true,
-  "Key History": true,
-  "Party": ["issuer"]
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:ion (short form)",
+  "keyResolutionInfrastructure": true,
+  "keyRotation": true,
+  "keyHistory": true,
+  "party": [
+    "issuer"
+  ]
 }

@@ -1,0 +1,187 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/main/schemas/signing-algorithms.json",
+  "$comment": "GENERATED from config/overview.yaml by `cd viewer && npm run data`. Do not edit by hand.",
+  "title": "Signing Algorithm",
+  "description": "Cryptographic algorithm used to sign credentials and presentations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema, enables validation in editors"
+    },
+    "name": {
+      "title": "Name",
+      "description": "Human readable name. The id of an entry is its file name (lowercase, dash separated).",
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "title": "Status",
+      "description": "Lifecycle status of this technology. Superseded or deprecated entries stay listed for reference.",
+      "type": "string",
+      "enum": [
+        "current",
+        "superseded",
+        "deprecated"
+      ]
+    },
+    "supersededBy": {
+      "title": "Superseded by",
+      "description": "The entry that replaces this one.",
+      "type": "string",
+      "enum": [
+        "bbs-plus-with-public-key-binding",
+        "boundbbs-plus",
+        "cl",
+        "coconut",
+        "ecdsa",
+        "eddsa",
+        "ml-dsa",
+        "ps",
+        "rsa",
+        "schnorr"
+      ]
+    },
+    "implementationSupport": {
+      "title": "Implementation Support",
+      "description": "Links to SDKs or documentation on how to implement it. Objective field, only link to resources.",
+      "type": "string",
+      "minLength": 1
+    },
+    "iprPolicy": {
+      "title": "IPR Policy",
+      "description": "What is the policy regarding intellectual properties associated with this technology?",
+      "type": "string",
+      "minLength": 1
+    },
+    "specification": {
+      "title": "Specification",
+      "description": "Where is it specified? Ideally a link to the specification.",
+      "type": "string",
+      "minLength": 1
+    },
+    "standardization": {
+      "title": "Standardization (Body, Process)",
+      "description": "Under which standardization body and which standards track/status is it standardized?",
+      "type": "string",
+      "minLength": 1
+    },
+    "governmentRecognition": {
+      "title": "Recognition by government authorities (NIST, BSI, ...)",
+      "description": "Is it recognized in regulatory frameworks of leading government bodies?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "How performant is it?",
+      "type": "string",
+      "minLength": 1
+    },
+    "hardwareSupport": {
+      "title": "Hardware support",
+      "description": "Is the signing algorithm supported by common hardware-backed cryptographic implementations, such as Secure Elements, SecureEnclave, HSM, Strongbox, TEE, TPM?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    },
+    "unlinkability": {
+      "title": "Unlinkability-Uncorrelatability-Blind signatures possible",
+      "description": "Is the signing algorithm capable of creating a credential scheme, such that two verification processes can not be linked/correlated by colluding verifiers/relying parties?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    },
+    "securityStrength": {
+      "title": "Security strength",
+      "description": "What level of security strength is common and standardized for this signing algorithm?",
+      "type": "string",
+      "minLength": 1
+    },
+    "postQuantumSecurity": {
+      "title": "Post-quantum security",
+      "description": "Is the signing algorithm still secure if quantum computing achieves substantial computation power?",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": "string",
+              "description": "Explains the answer"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

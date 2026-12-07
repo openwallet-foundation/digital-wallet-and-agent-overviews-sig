@@ -1,24 +1,67 @@
 {
+  "$schema": "../../schemas/wallets.json",
   "name": "Procivis One Wallet",
-  "logo": "logos/procivis-one-wallet.png",
   "company": "Procivis AG",
   "companyUrl": "https://www.procivis.ch",
-  "executionEnvironment": "edge",
-  "openSource": true,
-  "license": "Apache-2.0",
-  "capability": ["holder"],
-  "portability": true,
   "urlWebsite": "https://www.procivis.ch/",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ch.procivis.one.wallet.trial",
-  "urlAppStore": "https://apps.apple.com/us/app/procivis-one-wallet/id6480111491",
+  "logo": "logos/procivis-one-wallet.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
   "downloadSource": "https://github.com/procivis/one-wallet",
-  "credentialProfiles": ["ISO mDL", "JSON-LD VCs with BBS (Holder DID)"],
-  "credentialFormats": ["JWT-VC", "JWT", "LDP-VC", "MDOC", "SD-JWT", "SD-JWT VC", "VCDM 1.1", "VCDM 2.0", "x509"],
-  "issuanceProtocols": ["OpenID4VCI", "ISO 23220-3"],
-  "keyManagements": ["did:jwk", "did:key", "did:web", "pub key in X.509 cert", "cose key", "did:webvh"],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["BBS+ with public key binding", "ECDSA", "EdDSA", "ML-DSA"],
-  "statusManagements": ["Status List 2021"],
-  "trustManagements": ["Trusted Lists", "List of Trusted Lists (LoTL)", "List of Trusted Entities (LoTE)"],
-  "$schema": "../../schemas/wallet.json"
+  "license": "Apache-2.0",
+  "portability": true,
+  "urlAppStore": "https://apps.apple.com/us/app/procivis-one-wallet/id6480111491",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=ch.procivis.one.wallet.trial",
+  "lastReviewed": "2026-08-14",
+  "credentialProfiles": [
+    "iso-mdl",
+    "json-ld-vcs-with-bbs-holder-did"
+  ],
+  "credentialFormats": [
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "mdoc",
+    "sd-jwt",
+    "sd-jwt-vc",
+    "vcdm-1-1",
+    "vcdm-2-0",
+    "x509"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "ecdsa",
+    "eddsa",
+    "ml-dsa"
+  ],
+  "keyManagements": [
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "pub-key-in-x-509-cert",
+    "cose-key",
+    "did-webvh"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci",
+    "iso-23220-3"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "trusted-lists",
+    "list-of-trusted-lists-lotl",
+    "list-of-trusted-entities-lote"
+  ]
 }

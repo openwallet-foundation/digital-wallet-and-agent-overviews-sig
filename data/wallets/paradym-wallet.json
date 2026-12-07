@@ -1,27 +1,58 @@
 {
-  "capability": ["holder"],
-  "company": "Animo Solutions",
-  "contact": "ana@animo.id",
-  "credentialFormats": ["JWT-VC", "AnonCred", "SD-JWT VC"],
-  "downloadSource": "https://github.com/animo/paradym-wallet",
-  "issuanceProtocols": ["OpenID4VCI", "Issue Credential v2"],
-  "keyManagements": ["did:jwk", "did:key", "did:web", "did:cheqd", "did:indy"],
-  "logo": "logos/paradym-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Paradym Wallet",
-  "openSource": true,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["EdDSA", "ECDSA"],
-  "executionEnvironment": "edge",
-  "license": "Apache 2.0",
-  "statusManagements": ["Indy Revocation", "JWT/CWT status list"],
-  "dependencies": ["credo", "sd-jwt-js"],
-  "credentialProfiles": [
-    "AnonCreds with did:cheqd",
-    "AnonCreds with did:indy",
-    "DIIP"
+  "company": "Animo Solutions",
+  "urlWebsite": "https://docs.paradym.id/integrating-with-a-holder-wallet/paradym-wallet",
+  "logo": "logos/paradym-wallet.png",
+  "contact": "ana@animo.id",
+  "capability": [
+    "holder"
   ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
+  "downloadSource": "https://github.com/animo/paradym-wallet",
+  "license": "Apache 2.0",
   "urlAppStore": "https://apps.apple.com/nl/app/paradym-wallet/id6449846111?l=en",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=id.paradym.wallet",
-  "urlWebsite": "https://docs.paradym.id/integrating-with-a-holder-wallet/paradym-wallet"
+  "dependencies": [
+    "credo",
+    "sd-jwt-js"
+  ],
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "anoncreds-with-did-cheqd",
+    "anoncreds-with-did-indy",
+    "diip"
+  ],
+  "credentialFormats": [
+    "jwt-vc",
+    "anoncred",
+    "sd-jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "eddsa",
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "did-jwk",
+    "did-key",
+    "did-web",
+    "did-cheqd",
+    "did-indy"
+  ],
+  "statusManagements": [
+    "indy-revocation",
+    "jwt-cwt-status-list"
+  ],
+  "issuanceProtocols": [
+    "openid4vci",
+    "issue-credential-v2"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

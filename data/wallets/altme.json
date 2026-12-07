@@ -1,46 +1,61 @@
 {
-  "capability": ["holder"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "Altme",
   "company": "Talao",
+  "urlWebsite": "https://altme.io/",
+  "logo": "logos/altme.png",
+  "contact": "contact@altme.io",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
+  "downloadSource": "https://github.com/TalaoDAO/AltMe",
+  "license": "Apache 2.0",
+  "urlAppStore": "https://apps.apple.com/fr/app/altme/id1633216869",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=co.altme.alt.me.altme",
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "ebsi",
+    "haip",
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "x-509"
+  ],
   "credentialFormats": [
-    "JWT-VC",
-    "JWT",
-    "LDP-VC",
-    "SD-JWT VC",
-    "SD-JWT",
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "sd-jwt-vc",
+    "sd-jwt",
     "x509"
   ],
-  "contact": "contact@altme.io",
-  "urlWebsite": "https://altme.io/",
-  "credentialProfiles": [
-    "EBSI",
-    "HAIP",
-    "SD-JWT VCs (w/ X.509 for Issuers)",
-    "x.509"
+  "signingAlgorithms": [
+    "ecdsa",
+    "eddsa"
   ],
-  "downloadSource": "https://github.com/TalaoDAO/AltMe",
   "keyManagements": [
-    ".well-known/jwt-issuer",
-    "did:ebsi",
-    "did:key",
-    "did:jwk",
-    "did:web",
-    "jwks_uri",
-    "pub key in X.509 cert"
+    "well-known-jwt-issuer",
+    "did-ebsi",
+    "did-key",
+    "did-jwk",
+    "did-web",
+    "jwks-uri",
+    "pub-key-in-x-509-cert"
   ],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["ECDSA", "EdDSA"],
-  "statusManagements": ["JWT/CWT status list", "Status List 2021"],
+  "statusManagements": [
+    "jwt-cwt-status-list",
+    "status-list-2021"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
   "trustManagements": [
-    "EBSI Trust Registries",
-    "Verifier knows Issuers",
-    "X.509 certificates"
-  ],
-  "license": "Apache 2.0",
-  "logo": "logos/altme.png",
-  "name": "Altme",
-  "openSource": true,
-  "$schema": "../../schemas/wallet.json",
-  "executionEnvironment": "edge",
-  "urlAppStore": "https://apps.apple.com/fr/app/altme/id1633216869",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=co.altme.alt.me.altme"
+    "ebsi-trust-registries",
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

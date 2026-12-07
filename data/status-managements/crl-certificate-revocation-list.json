@@ -1,7 +1,7 @@
 {
-  "$schema": "../../schemas/status-algorithm.json",
-  "Name": "CRL - certificate revocation list",
-  "Recognition by government authorities (NIST, BSI, ...)": true,
-  "Category": "Deny-List",
-  "Observability": true
+  "$schema": "../../schemas/status-managements.json",
+  "name": "CRL - certificate revocation list",
+  "governmentRecognition": true,
+  "category": "Deny-List",
+  "observability": true
 }

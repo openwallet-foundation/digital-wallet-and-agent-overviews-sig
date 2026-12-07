@@ -48,3 +48,32 @@ h2 {
 #resources {
   padding: 0 16px;
 }
+
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px 32px;
+}
+
+.label {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.status {
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #eee;
+  vertical-align: middle;
+}
+
+.notice {
+  margin-top: 16px;
+}
+
+.hint {
+  font-size: small;
+  opacity: 0.7;
+}

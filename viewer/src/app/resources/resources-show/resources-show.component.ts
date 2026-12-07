@@ -1,75 +1,96 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { AppService } from '../../credential-profiles/app.service';
-import { Resources } from '../../credential-profiles/resources';
-
 import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { FlexLayoutModule } from '@ngbracket/ngx-layout';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { CatalogService } from '../../catalog/catalog.service';
+import { Category, CategoryEntry, Field, Wallet } from '../../catalog/catalog.types';
+import { FieldValueComponent } from '../../catalog/field-value.component';
 
+interface Referenced {
+  field: Field;
+  category: Category;
+  entry: CategoryEntry;
+}
+
+/** Detail view of an entry of any technology category */
 @Component({
   selector: 'app-resources-show',
   imports: [
     MatIconModule,
     RouterModule,
-    MatListModule,
     MatCardModule,
     MatButtonModule,
-    FlexLayoutModule,
-    FlexLayoutServerModule,
+    MatDividerModule,
+    MatTooltipModule,
+    FieldValueComponent,
   ],
   templateUrl: './resources-show.component.html',
   styleUrl: './resources-show.component.scss',
 })
 export class ResourcesShowComponent implements OnInit {
   private route = inject(ActivatedRoute);
-  private snachBar = inject(MatSnackBar);
+  private snackBar = inject(MatSnackBar);
   private router = inject(Router);
-  appService = inject(AppService);
+  catalog = inject(CatalogService);
 
-  values: { type: string; key: string; value: string }[] = [];
-  resource!: string;
-  res?: Record<string, string | { Value: string; Description: string }>;
-
-  private encodeForRouter(value: string): string {
-    // encodeURIComponent doesn't encode () but Angular router treats them as auxiliary route syntax
-    return encodeURIComponent(value).replace(/\(/g, '%28').replace(/\)/g, '%29');
-  }
-
-  getDefinitionLink(resource: string, key: string): string {
-    return `/definitions/${this.encodeForRouter(resource)}/${this.encodeForRouter(key)}`;
-  }
+  category?: Category;
+  entry?: CategoryEntry;
+  fields: Field[] = [];
+  /** entries this entry references, e.g. the format of a profile */
+  referenced: Referenced[] = [];
+  /** entries referencing this entry, e.g. profiles using a format */
+  referencedBy: ReturnType<CatalogService['referencedBy']> = [];
+  directWallets: Wallet[] = [];
+  impliedWallets: Wallet[] = [];
+  supersededByField?: Field;
 
   ngOnInit(): void {
-    const id = decodeURIComponent(this.route.snapshot.paramMap.get('id') as string);
-    console.log(id);
-    this.resource = decodeURIComponent(this.route.snapshot.paramMap.get('resource') as string);
-    this.res = this.appService.getValues(this.resource as keyof Resources)?.[id];
-    if (!this.res) {
-      this.router.navigate(['/']);
-      this.snachBar.open(`Resource ${id} not found`, 'Close');
-    }
-    this.values = Object.keys(this.res)
-      .filter(key => key !== '$schema')
-      .map(key => {
-        let value = this.res![key];
-        let type = 'text';
-        if (typeof value === 'string' && value.startsWith('http')) {
-          type = 'link';
-        } else if (Array.isArray(value)) {
-          value = value.join(', ');
-        } else if (typeof value === 'object') {
-          value = `${value.Value} (${value.Description})`;
-        }
-        return {
-          type,
-          key,
-          value,
-        };
-      });
+    this.route.paramMap.subscribe(params => {
+      const categoryParam = this.route.snapshot.data['category'] ?? params.get('category');
+      const id = params.get('id');
+      this.category = this.catalog.category(categoryParam);
+      this.entry = this.category ? this.catalog.entry(this.category.id, id) : undefined;
+      if (!this.category || !this.entry) {
+        this.router.navigate(['/']);
+        this.snackBar.open(`${id} not found`, 'Close', { duration: 5000 });
+        return;
+      }
+      if (
+        this.entry.id !== id ||
+        (!this.route.snapshot.data['category'] && this.category.id !== categoryParam)
+      ) {
+        // legacy url using names, redirect to the canonical one
+        this.router.navigate([this.category.route, this.entry.id], { replaceUrl: true });
+        return;
+      }
+      this.load(this.category, this.entry);
+    });
+  }
+
+  private load(category: Category, entry: CategoryEntry) {
+    this.fields = this.catalog.detailFields(category);
+    this.supersededByField = category.fields.find(f => f.key === 'supersededBy');
+    this.referenced = this.fields
+      .filter(f => f.type === 'ref' && f.to !== category.id && entry[f.key])
+      .map(field => ({
+        field,
+        category: this.catalog.category(field.to)!,
+        entry: this.catalog.entry(field.to!, entry[field.key] as string)!,
+      }))
+      .filter(r => r.entry);
+    this.referencedBy = this.catalog.referencedBy(category.id, entry.id);
+    const wallets = this.catalog.walletsSupporting(category.id, entry.id);
+    const isImplied = (w: Wallet) =>
+      w.support[category.id].find(s => s.id === entry.id)?.via?.length;
+    this.directWallets = wallets.filter(w => !isImplied(w));
+    this.impliedWallets = wallets.filter(w => isImplied(w));
+  }
+
+  definitionLink(field: Field): string[] {
+    return ['/definitions', this.category!.title, field.title];
   }
 }

@@ -1,8 +1,11 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "raw public keys (none jwk)",
-  "Infrastructure for Key Resolution": false,
-  "Key Rotation": false,
-  "Key History": false,
-  "Party": ["holder", "issuer"]
+  "$schema": "../../schemas/key-managements.json",
+  "name": "raw public keys (none jwk)",
+  "keyResolutionInfrastructure": false,
+  "keyRotation": false,
+  "keyHistory": false,
+  "party": [
+    "holder",
+    "issuer"
+  ]
 }

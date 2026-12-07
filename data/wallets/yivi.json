@@ -1,17 +1,30 @@
 {
-  "capability": ["holder"],
+  "$schema": "../../schemas/wallets.json",
+  "name": "Yivi",
   "company": "Privacy by Design Foundation",
-  "credentialFormats": ["Idemix attribute-based credential"],
-  "credentialProfiles": ["IRMA (Yivi) wallet"],
+  "urlWebsite": "https://irma.app/docs/yivi-app/",
+  "logo": "logos/yivi.png",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
   "downloadSource": "https://github.com/privacybydesign/irmamobile/",
   "license": "GPLv3",
-  "logo": "logos/yivi.png",
-  "name": "Yivi",
-  "openSource": true,
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["CL"],
-  "executionEnvironment": "edge",
   "urlAppStore": "https://itunes.apple.com/nl/app/irma-authentication/id1294092994",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=org.irmacard.cardemu",
-  "urlWebsite": "https://irma.app/docs/yivi-app/"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "irma-yivi-wallet"
+  ],
+  "credentialFormats": [
+    "idemix-attribute-based-credential"
+  ],
+  "signingAlgorithms": [
+    "cl"
+  ]
 }

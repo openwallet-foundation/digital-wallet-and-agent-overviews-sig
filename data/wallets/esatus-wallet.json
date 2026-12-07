@@ -1,17 +1,34 @@
 {
-  "capability": ["holder"],
-  "company": "esatus AG",
-  "credentialFormats": ["AnonCred"],
-  "credentialProfiles": ["AnonCreds with did:indy"],
-  "issuanceProtocols": ["Issue Credential v2"],
-  "logo": "logos/esatus-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "esatus Wallet",
-  "openSource": false,
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["CL"],
-  "statusManagements": ["Indy Revocation"],
+  "company": "esatus AG",
+  "urlWebsite": "https://esatus.com/index.html%3Fp=7663&lang=en.html",
+  "logo": "logos/esatus-wallet.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
   "urlAppStore": "https://apps.apple.com/us/app/esatus-wallet/id1496769057?itsct=apps_box&itscg=30200",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.esatus.wallet&hl=de_DE&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1",
-  "urlWebsite": "https://esatus.com/index.html%3Fp=7663&lang=en.html"
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred"
+  ],
+  "signingAlgorithms": [
+    "cl"
+  ],
+  "statusManagements": [
+    "indy-revocation"
+  ],
+  "issuanceProtocols": [
+    "issue-credential-v2"
+  ]
 }

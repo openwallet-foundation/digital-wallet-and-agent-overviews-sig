@@ -1,13 +1,13 @@
 {
-  "$schema": "../../schemas/status-algorithm.json",
-  "Name": "Indy Revocation",
-  "Implementation Support": "Indy SDK",
-  "Standardization (Body, Process)": "AnonCreds",
-  "Recognition by government authorities (NIST, BSI, ...)": false,
-  "Category": "Accumulator",
-  "Observability": false,
-  "Scalability": {
-    "Value": false,
-    "Description": "limitations by accumulator size"
+  "$schema": "../../schemas/status-managements.json",
+  "name": "Indy Revocation",
+  "implementationSupport": "Indy SDK",
+  "standardization": "AnonCreds",
+  "governmentRecognition": false,
+  "category": "Accumulator",
+  "observability": false,
+  "scalability": {
+    "value": false,
+    "description": "limitations by accumulator size"
   }
 }

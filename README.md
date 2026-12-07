@@ -6,71 +6,70 @@ The goal of this SIG is to continuously develop and maintain a comprehensive ove
 
 ## Overview
 
-This repository is holding multiple JSON files that are used to generate the overview. The elements are each defined with a JSON Schema that is used to validate the input. The JSON Schema can be found in the `schemas` folder. The resources are stored in the `data` folder, where each resource has its own folder.
+The overview is **config driven**. Everything lives in this repository as plain files:
+
+| Path | Purpose |
+| --- | --- |
+| [`config/overview.yaml`](config/overview.yaml) | The data model: technology categories, wallet attributes, which fields are shown as columns or filters. The single source of truth. |
+| [`data/`](data) | One JSON file per entry, one folder per category or entity (`data/wallets`, `data/credential-formats`, ...). The file name is the id. |
+| [`schemas/`](schemas) | JSON schemas **generated** from the config. Every data file points to its schema via `$schema`, so editors offer validation and auto completion. |
+| [`viewer/`](viewer) | The Angular website. It reads columns, filters, detail views and forms from the config, so it needs no change when the model changes. |
 
 ```mermaid
----
-title: Overview
----
+flowchart LR
+    config[config/overview.yaml] --> build["npm run data<br/>(validate + generate)"]
+    data[data/**/*.json] --> build
+    build --> schemas[schemas/*.json]
+    build --> issue[.github/ISSUE_TEMPLATE/wallet.yml]
+    build --> catalog[catalog.json]
+    catalog --> viewer[Website]
+    catalog --> api["/api/*.json, wallets.csv"]
+```
+
+The data model:
+
+```mermaid
 classDiagram
     direction TB
+    class WalletAndAgent["Wallet and Agent"]
+    class Dependency
+    class CaseStudy["Case Study"]
+    class CredentialProfile["Credential Profile"]
+    class Technology["Technology categories<br/>(formats, signing algorithms, key management,<br/>status management, issuance and presentation protocols,<br/>trust management)"]
 
-    class WalletAndAgent["Wallet and Agent"] {
-    }
-
-    class Dependency {
-    }
-
-    class CaseStudy["Case Study"] {
-    }
-
-    class CredentialProfile["Credential Profile"] {
-    }
-
-    class CredentialFormat["Credential Format"] {
-    }
-
-    class SigningAlgorithm["Signing Algorithm"] {
-    }
-
-    class StatusManagement["Status Management"] {
-    }
-
-    class KeyManagement["Key Management"] {
-    }
-
-    class IssuanceProtocol["Issuance Protocol"] {
-    }
-
-    class PresentationProtocol["Presentation Protocol"] {
-    }
-
-    class TrustManagement["Trust Management"] {
-    }
-
-    WalletAndAgent --> Dependency : 1..*
+    WalletAndAgent --> Dependency : 0..*
     CaseStudy --> WalletAndAgent : 1..*
-    WalletAndAgent --> CredentialProfile : 1..*
-    WalletAndAgent --> CredentialFormat : 1..*
-    WalletAndAgent --> SigningAlgorithm : 1..*
-    WalletAndAgent --> StatusManagement : 1..*
-    WalletAndAgent --> KeyManagement : 1..*
-    WalletAndAgent --> IssuanceProtocol : 1..*
-    WalletAndAgent --> PresentationProtocol : 1..*
-    WalletAndAgent --> TrustManagement : 1..*
-    CredentialProfile --> CredentialFormat : 1..*
-    CredentialProfile --> SigningAlgorithm : 1..*
-    CredentialProfile --> StatusManagement : 1..*
-    CredentialProfile --> KeyManagement : 1..*
-    CredentialProfile --> IssuanceProtocol : 1..*
-    CredentialProfile --> PresentationProtocol : 1..*
-    CredentialProfile --> TrustManagement : 1..*
-
-    style WalletAndAgent fill:#add8e6
-    style CredentialProfile fill:#90ee90
-    style Dependency fill:#ffffe0
-    style CaseStudy fill:#f08080
+    WalletAndAgent --> CredentialProfile : supports 0..*
+    WalletAndAgent --> Technology : supports 0..*
+    CredentialProfile --> Technology : combines
 ```
+
+A wallet that supports a credential profile automatically supports the technologies the profile is made of; the overview shows them as "implied".
+
+### Common tasks
+
+All commands are run in the `viewer` folder after `npm install`.
+
+| Task | How |
+| --- | --- |
+| Validate everything | `npm run data` (also regenerates `schemas/` and the issue form) |
+| Format data files (key order, `$schema`) | `npm run data:fix` |
+| Run the website locally | `npm start`, then open http://localhost:4200 |
+| List entries not reviewed for a long time | `npm run freshness` |
+| Add a technology (e.g. a new presentation protocol) | Add a JSON file to the category folder, e.g. `data/presentation-protocols/my-protocol.json` |
+| Add a technology category | Add an entry to `categories` in `config/overview.yaml` and create the folder in `data/` |
+| Add a wallet attribute | Add a field to `entities.wallets.fields` in `config/overview.yaml`; to show it in the table, add it to `table.columns` |
+
+Supported field types are documented at the top of [`config/overview.yaml`](config/overview.yaml). The CI validates the config and all data on every pull request and fails if the generated files are outdated.
+
+### Public data
+
+The website publishes the complete data set for reuse, e.g. `https://openwallet-foundation.github.io/digital-wallet-and-agent-overviews-sig/api/wallets.json`:
+
+- `api/catalog.json`: everything, including the config
+- `api/wallets.json` and `api/wallets.csv`: all wallets and agents
+- `api/categories/<category>.json`: all entries of a technology category
+- `api/schemas/<collection>.json`: the JSON schemas
 
 ### Wallet and Agent Overview
 
@@ -80,23 +79,21 @@ The core of this project is the overview of digital wallets and agents. It shoul
 
 Each wallet and agent is capable to link to relevant dependencies like frameworks or libraries that are relevant. The linking will support the overview of the technology stack of the wallet or agent. We encourage developers to only link to relevant dependencies that are specific for the wallet or agent to avoid a long list of dependencies.
 
-The dependencies will be add as a new object in the `dependencies` folder and then linked by the unique filename in each wallet or agent object. To generate the JSON object, you can use the form provided when clicking "Add Dependency" in the upper right corner of the overview.
+The dependencies are added as a new file in the `data/dependencies` folder and then linked by their id (the file name without `.json`) in the `dependencies` list of a wallet or agent. To generate the JSON object, you can use the form provided when clicking "Add Dependency" in the upper right corner of the overview.
 
 ### Case Studies
 
-We are looking for case studies of the use of wallets and agents in the field. These case studies can be used to show the applicability of the wallets and agents in real life situations. The case studies will be added as a new object in the `case-studies` folder, referencing the wallets or agents by their filename. To generate the JSON object, you can use the form provided when clicking "Add Case Study" in the upper right corner of the overview.
+We are looking for case studies of the use of wallets and agents in the field. These case studies can be used to show the applicability of the wallets and agents in real life situations. The case studies are added as a new file in the `data/case-studies` folder, referencing the wallets or agents by their id (file name). To generate the JSON object, you can use the form provided when clicking "Add Case Study" in the upper right corner of the overview.
 
 ### Credential profiles
 
-When dealing with digital credentials, it is important to know which credential profiles are supported by the wallet or agent. Each profile is based on specific formats, algorithms or protocols. These resources can be compared objectify in an overview to pick the right profile and therefore the best fitting wallet or agent for a specific use case. The content is based on the  [credential format comparison SIG](https://github.com/openwallet-foundation/credential-format-comparison-sig) that got merged into this overview.
+When dealing with digital credentials, it is important to know which credential profiles are supported by the wallet or agent. Each profile is based on specific formats, algorithms or protocols. These resources can be compared objectify in an overview to pick the right profile and therefore the best fitting wallet or agent for a specific use case. The content is based on the [credential format comparison SIG](https://github.com/openwallet-foundation/credential-format-comparison-sig) that got merged into this overview. Technologies that are superseded or deprecated stay listed, marked with their `status`.
 
 ## Participating
 
 This SIG is an open group and we welcome new participants. There is no requirement to be a member of the OpenWallet Foundation to participate.
 
 If you are interested in participating, please join the [OpenWallet Foundation Discord](https://discord.gg/fYEbfjWAkP) and participate in the discussion in the [#digital-wallet-and-agent-overviews-sig](https://discord.gg/fYEbfjWAkP) channel.
-
-**Upcoming meetings:**
 
 In case you have an [openprofile](https://openprofile.dev/) with the same mail address as your calendar invitation, you can access all the recordings of the past meetings.
 
@@ -108,7 +105,19 @@ We strive to create a comprehensive and unbiased platform where every provider c
 
 ### How can I add my digital wallet or agent?
 
-Contributing to the overview can be done through filling in the form provided when clicking "Add Wallet/agent" in the upper right corner of the overview. The created JSON file can be submitted via a GITHUB pull request.
+There are three ways:
+
+1. **Website:** click "Add Wallet" in the [overview](https://openwallet-foundation.github.io/digital-wallet-and-agent-overviews-sig/), fill in the form and click "Create on GitHub". GitHub opens a prefilled file in your fork and guides you to a pull request.
+2. **Issue form:** open an [issue](https://github.com/openwallet-foundation/digital-wallet-and-agent-overviews-sig/issues/new?template=wallet.yml). A maintainer turns it into a pull request.
+3. **Pull request:** add `data/wallets/<your-wallet>.json` yourself. Set `"$schema": "../../schemas/wallets.json"` to get validation and auto completion in your editor.
+
+Technologies are referenced by their id, e.g. `"credentialFormats": ["sd-jwt-vc", "mdoc"]`. To add details, use an object instead: `{ "id": "openid4vp", "version": "1.0", "evidence": "https://link-to-conformance-results" }`.
+
+### Keeping entries up to date
+
+Each wallet has a `lastReviewed` date. Entries not reviewed for 12 months are marked as possibly outdated on the website and listed in a monthly "Entries due for review" issue. Please check your entry regularly and update the date, even if nothing else changed. Products that are no longer available can be marked with `"status": "discontinued"` instead of being removed.
+
+You can add yourself as code owner of your entry in [`.github/CODEOWNERS`](.github/CODEOWNERS), so you are asked to review changes to it.
 
 ## Target Audience
 
@@ -116,4 +125,4 @@ This overview should be usable by persons and organizations. Anyone willing to u
 
 ## Connection to other OWF groups
 
-This SIG was accepted by the TAC on [September 20, 2023](../meetings/2023/2023-09-20.md). See [Digital Wallet and Agent Overviews SIG Proposal](https://github.com/openwallet-foundation/tac/issues/56) for more details.
+This SIG was accepted by the TAC on September 20, 2023. See [Digital Wallet and Agent Overviews SIG Proposal](https://github.com/openwallet-foundation/tac/issues/56) for more details.

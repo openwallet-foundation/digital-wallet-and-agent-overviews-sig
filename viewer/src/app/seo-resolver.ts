@@ -4,8 +4,7 @@ import { Observable, of } from 'rxjs';
 import { WalletsService } from './wallets/wallets.service';
 import { CaseStudiesService } from './case-studies/case-studies.service';
 import { DependenciesService } from './dependencies/dependencies.service';
-import { AppService } from './credential-profiles/app.service';
-import { IProfile, Resources } from './credential-profiles/resources';
+import { CatalogService } from './catalog/catalog.service';
 
 export interface SeoInformation {
   title: string;
@@ -20,7 +19,7 @@ export class SeoResolver implements Resolve<SeoInformation> {
   private walletsService = inject(WalletsService);
   private caseStudiesService = inject(CaseStudiesService);
   private dependenciesService = inject(DependenciesService);
-  private appService = inject(AppService);
+  private catalog = inject(CatalogService);
 
   resolve(route: ActivatedRouteSnapshot): Observable<SeoInformation> {
     const id = route.paramMap.get('id');
@@ -35,11 +34,10 @@ export class SeoResolver implements Resolve<SeoInformation> {
               description: `An application provided by ${wallet.company}`,
               image: wallet.logo,
             }
-          : {
-              title: 'Wallet Not Found',
-            }
+          : { title: 'Wallet Not Found' }
       );
-    } else if (path?.startsWith('case-studies')) {
+    }
+    if (path?.startsWith('case-studies')) {
       const caseStudy = this.caseStudiesService.find(id!);
       return of(
         caseStudy
@@ -53,27 +51,31 @@ export class SeoResolver implements Resolve<SeoInformation> {
             }
           : { title: 'Case Study Not Found' }
       );
-    } else if (path?.startsWith('dependencies')) {
+    }
+    if (path?.startsWith('dependencies')) {
       const dependency = this.dependenciesService.find(id!);
       return of(
         dependency
           ? { title: dependency.name, description: dependency.description }
           : { title: 'Dependency Not Found' }
       );
-    } else if (path?.startsWith('credential-profiles')) {
-      const profile: IProfile = this.appService.getProfile(id!);
-      return of(profile ? { title: profile.Name } : { title: 'Profile Not Found' });
-    } else if (path?.startsWith('resources')) {
-      const resource = decodeURIComponent(route.paramMap.get('resource') as string);
-      if (!id) {
-        return of({ title: resource });
-      } else {
-        const decodedId = decodeURIComponent(id);
-        const res = this.appService.getValues(resource as keyof Resources)?.[decodedId];
-        return of(res ? { title: `${resource}: ${res['Name']}` } : { title: 'Resource Not Found' });
-      }
     }
-
+    // technology categories (credential profiles and resources)
+    const category = this.catalog.category(
+      route.data['category'] ?? route.paramMap.get('category')
+    );
+    if (category) {
+      if (!id) return of({ title: category.titlePlural, description: category.description });
+      const entry = this.catalog.entry(category.id, id);
+      return of(
+        entry
+          ? {
+              title: `${category.title}: ${entry.name}`,
+              description: (entry['description'] as string | undefined) ?? category.description,
+            }
+          : { title: `${category.title} Not Found` }
+      );
+    }
     return of({ title: 'Not Found' });
   }
 }

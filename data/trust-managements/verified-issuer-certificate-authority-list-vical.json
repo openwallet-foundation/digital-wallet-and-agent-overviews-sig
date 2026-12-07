@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/trust-management.json",
-  "Name": "Verified issuer certificate authority list (VICAL)",
-  "Specification": "ISO 18013-5, Annex C"
+  "$schema": "../../schemas/trust-managements.json",
+  "name": "Verified issuer certificate authority list (VICAL)",
+  "specification": "ISO 18013-5, Annex C"
 }

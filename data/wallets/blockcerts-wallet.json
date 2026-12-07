@@ -1,13 +1,20 @@
 {
-  "capability": ["holder"],
-  "company": "Hyland Credentials (formerly: Learning Machine)",
-  "downloadSource": "https://github.com/blockchain-certificates",
-  "logo": "logos/blockcerts-wallet.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Blockcerts Wallet",
-  "openSource": true,
-  "$schema": "../../schemas/wallet.json",
+  "company": "Hyland Credentials (formerly: Learning Machine)",
+  "urlWebsite": "https://www.blockcerts.org/about.html",
+  "logo": "logos/blockcerts-wallet.png",
+  "capability": [
+    "holder"
+  ],
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": true,
+  "downloadSource": "https://github.com/blockchain-certificates",
   "urlAppStore": "https://itunes.apple.com/us/app/blockcerts-wallet/id1146921514?mt=8",
   "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=com.learningmachine.android.app&hl=en",
-  "urlWebsite": "https://www.blockcerts.org/about.html"
+  "lastReviewed": "2025-09-08"
 }

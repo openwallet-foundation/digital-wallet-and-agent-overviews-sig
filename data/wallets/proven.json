@@ -1,10 +1,14 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "Indicio",
+  "$schema": "../../schemas/wallets.json",
   "name": "Proven",
-  "openSource": false,
+  "company": "Indicio",
+  "urlWebsite": "https://indicio.tech/indicio-proven/",
   "logo": "logos/proven.png",
-  "$schema": "../../schemas/wallet.json",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://indicio.tech/indicio-proven/"
+  "openSource": false,
+  "lastReviewed": "2025-09-08"
 }

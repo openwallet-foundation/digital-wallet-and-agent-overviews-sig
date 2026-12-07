@@ -1,13 +1,13 @@
 {
-  "$schema": "../../schemas/credential-format.json",
-  "Name": "JWP",
-  "Specification": "https://github.com/json-web-proofs/json-web-proofs",
-  "Standardization (Body, Process)": "DIF",
-  "Encoding Scheme": "JSON ?",
-  "Crypto Agility": true,
-  "Selective Disclosure": {
-    "Value": true,
-    "Description": "ZKP, Hash&Salt"
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "JWP",
+  "specification": "https://github.com/json-web-proofs/json-web-proofs",
+  "standardization": "DIF",
+  "encodingScheme": "JSON ?",
+  "cryptoAgility": true,
+  "selectiveDisclosure": {
+    "value": true,
+    "description": "ZKP, Hash&Salt"
   },
-  "Predicates": true
+  "predicates": true
 }

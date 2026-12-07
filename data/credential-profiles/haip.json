@@ -1,13 +1,13 @@
 {
-  "$schema": "../../schemas/credential-profile.json",
-  "Name": "HAIP",
-  "Credential Profile Description": "OpenID4VC High Assurance Interoperability Profile with SD-JWT VC",
-  "Formal Specification": "https://vcstuff.github.io/oid4vc-haip-sd-jwt-vc/draft-oid4vc-haip-sd-jwt-vc.html#name-authors-addresses",
-  "Credential Format": "SD-JWT VC",
-  "Signing Algorithm": "ECDSA",
-  "Status Algorithm": "JWT/CWT status list",
-  "Key Management (Issuer)": ".well-known/jwt-issuer",
-  "Key Management (Holder)": "raw public keys (jwk)",
-  "Issuance Protocol": "OpenID4VCI",
-  "Presentation Protocol": "OpenID4VP"
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "HAIP",
+  "description": "OpenID4VC High Assurance Interoperability Profile with SD-JWT VC",
+  "credentialFormat": "sd-jwt-vc",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "token-status-list-tsl",
+  "keyManagementIssuer": "jwt-vc-issuer-metadata",
+  "keyManagementHolder": "raw-public-keys-jwk",
+  "issuanceProtocol": "openid4vci",
+  "presentationProtocol": "openid4vp",
+  "specification": "https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html"
 }

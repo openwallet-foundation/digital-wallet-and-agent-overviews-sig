@@ -3,7 +3,7 @@ import { SeoResolver } from './seo-resolver';
 
 /**
  * Custom URL matcher that captures all remaining segments as a single 'id' parameter.
- * This handles profile names containing forward slashes like "SD-JWT VCs (w/ X.509 for Issuers)".
+ * Links of the previous version used profile names containing slashes.
  */
 export function profileIdMatcher(segments: UrlSegment[]): UrlMatchResult | null {
   if (segments.length === 0) {
@@ -84,27 +84,29 @@ export const routes: Routes = [
   },
   {
     path: 'credential-profiles',
+    data: { category: 'credential-profiles' },
     children: [
       {
         path: '',
         loadComponent: () =>
-          import('./credential-profiles/credential-profile-list/credential-profile-list.component').then(
-            m => m.CredentialProfileListComponent
+          import('./resources/resources-list/resources-list.component').then(
+            m => m.ResourcesListComponent
           ),
         data: { title: 'Credential Profiles' },
       },
       {
+        // legacy ids may contain slashes, e.g. "SD-JWT VCs (w/ X.509 for Issuers)"
         matcher: profileIdMatcher,
         loadComponent: () =>
-          import('./credential-profiles/credential-profile-show/credential-profile-show.component').then(
-            m => m.CredentialProfileShowComponent
+          import('./resources/resources-show/resources-show.component').then(
+            m => m.ResourcesShowComponent
           ),
         resolve: { seo: SeoResolver },
       },
     ],
   },
   {
-    path: 'resources/:resource',
+    path: 'resources/:category',
     children: [
       {
         path: '',

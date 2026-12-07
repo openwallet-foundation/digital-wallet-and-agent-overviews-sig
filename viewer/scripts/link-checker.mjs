@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
 import axios from 'axios';
 import { join, dirname, basename, extname } from 'path';
+import { loadModel } from './lib/model.mjs';
 
 let counter = 0;
 let validFiles = 0;
@@ -30,7 +31,8 @@ async function isLinkReachable(url, filePath, jsonPath) {
     errorLog[filePath][jsonPath] = url;
 
     // Add to consolidated errors
-    const folderName = filePath.split('/')[1];
+    // e.g. ../data/wallets/foo.json -> wallets
+    const folderName = basename(dirname(filePath));
     const fileNameWithoutExt = basename(filePath, extname(filePath));
     if (!consolidatedErrors[folderName]) {
       consolidatedErrors[folderName] = {};
@@ -53,7 +55,7 @@ async function checkLinksInObject(obj, filePath, currentPath = '') {
       const newPath = path ? `${path}.${key}` : key;
       if (typeof obj[key] === 'object' && obj[key] !== null) {
         collectPromises(obj[key], newPath);
-      } else if (typeof obj[key] === 'string' && obj[key].includes('http')) {
+      } else if (key !== '$schema' && typeof obj[key] === 'string' && /^https?:\/\//.test(obj[key])) {
         promises.push(
           isLinkReachable(obj[key], filePath, newPath).then(isReachable => {
             if (!isReachable) {
@@ -92,7 +94,8 @@ async function validateFolder(folder) {
   await Promise.all(promises);
 }
 
-const folders = ['case-studies', 'wallets', 'dependencies'];
+// all collections of config/overview.yaml (wallets, dependencies, case studies, categories)
+const folders = loadModel().collections.map(c => c.id);
 
 (async () => {
   const errorsDir = '../errors';

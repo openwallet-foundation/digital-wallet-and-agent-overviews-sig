@@ -1,12 +1,16 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "did:hsm",
-  "Implementation Support": "https://www.idealwallet.app/en/pages/contact",
-  "Infrastructure for Key Resolution": {
-    "Value": true,
-    "Description": "trust chain of delegation credentials issued by pre-trusted source"
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:hsm",
+  "implementationSupport": "https://www.idealwallet.app/en/pages/contact",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "trust chain of delegation credentials issued by pre-trusted source"
   },
-  "Key Rotation": true,
-  "Key History": true,
-  "Party": ["holder", "issuer", "verifier"]
+  "keyRotation": true,
+  "keyHistory": true,
+  "party": [
+    "holder",
+    "issuer",
+    "verifier"
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/status-algorithm.json",
-  "Name": "medium-term expiration",
-  "Specification": "weeks"
+  "$schema": "../../schemas/status-managements.json",
+  "name": "medium-term expiration",
+  "specification": "weeks"
 }

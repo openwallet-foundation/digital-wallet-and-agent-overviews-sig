@@ -1,7 +1,7 @@
 {
-  "$schema": "../../schemas/status-algorithm.json",
-  "Name": "BBF18-cryptographic accumulator based on RSA",
-  "Recognition by government authorities (NIST, BSI, ...)": false,
-  "Category": "Accumulator",
-  "Observability": false
+  "$schema": "../../schemas/status-managements.json",
+  "name": "BBF18-cryptographic accumulator based on RSA",
+  "governmentRecognition": false,
+  "category": "Accumulator",
+  "observability": false
 }

@@ -1,14 +1,26 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "Microsoft",
-  "credentialFormats": ["JWT-VC"],
-  "keyManagements": ["did:web"],
-  "logo": "logos/microsoft-entra.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Microsoft Entra Verified ID",
-  "openSource": false,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
-  "statusManagements": ["Status List 2021"],
+  "company": "Microsoft",
+  "urlWebsite": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-verified-id",
+  "logo": "logos/microsoft-entra.png",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-verified-id"
+  "openSource": false,
+  "lastReviewed": "2025-09-08",
+  "credentialFormats": [
+    "jwt-vc"
+  ],
+  "keyManagements": [
+    "did-web"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

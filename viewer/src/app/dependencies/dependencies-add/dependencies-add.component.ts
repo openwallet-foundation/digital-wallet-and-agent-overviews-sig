@@ -14,7 +14,6 @@ import { ClipboardModule, Clipboard } from '@angular/cdk/clipboard';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { GithubRepo } from '../github-response';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 
 @Component({
   selector: 'app-dependencies-add',
@@ -28,7 +27,6 @@ import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
     MatButtonModule,
     MatAutocompleteModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
     MatSnackBarModule,
     ClipboardModule,
   ],
@@ -104,8 +102,8 @@ export class DependenciesAddComponent implements OnInit {
     removeEmptyStrings(formValue);
 
     const json = {
+      $schema: '../../schemas/dependencies.json',
       ...formValue,
-      $schema: '../../schemas/dependency.json',
     };
     return JSON.stringify(json, null, 2);
   }

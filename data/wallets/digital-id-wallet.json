@@ -1,8 +1,11 @@
 {
-  "capability": ["holder"],
-  "company": "Thales",
+  "$schema": "../../schemas/wallets.json",
   "name": "Digital ID Wallet",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Thales",
+  "urlWebsite": "https://www.thalesgroup.com/en/markets/digital-identity-and-security/government/identity/digital-identity-services/digital-id-wallet",
+  "capability": [
+    "holder"
+  ],
   "openSource": false,
-  "urlWebsite": "https://www.thalesgroup.com/en/markets/digital-identity-and-security/government/identity/digital-identity-services/digital-id-wallet"
+  "lastReviewed": "2024-10-28"
 }

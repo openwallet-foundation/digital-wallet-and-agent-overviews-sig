@@ -13,7 +13,6 @@ import { CaseStudy } from '../types';
 import { CaseStudiesListEmbeddedComponent } from '../case-studies-list-embedded/case-studies-list-embedded.component';
 import { MatDialog } from '@angular/material/dialog';
 import { CaseStudiesAddComponent } from '../case-studies-add/case-studies-add.component';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -26,7 +25,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatListModule,
     MatButtonModule,
     FlexLayoutModule,
-    FlexLayoutServerModule,
     CaseStudiesListEmbeddedComponent,
   ],
   templateUrl: './case-studies-list.component.html',

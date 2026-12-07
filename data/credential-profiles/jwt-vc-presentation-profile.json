@@ -1,10 +1,12 @@
 {
-  "$schema": "../../schemas/credential-profile.json",
-  "Name": "JWT VC Presentation Profile",
-  "Credential Profile Description": "https://identity.foundation/jwt-vc-presentation-profile/",
-  "Credential Format": "JWT-VC",
-  "Signing Algorithm": "ECDSA",
-  "Status Algorithm": "Status List 2021",
-  "Key Management (Issuer)": "did:ion (long form)",
-  "Key Management (Holder)": "did:ion (long form)"
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "JWT VC Presentation Profile",
+  "status": "superseded",
+  "supersededBy": "jwt-vc-presentation-profile-2",
+  "description": "https://identity.foundation/jwt-vc-presentation-profile/",
+  "credentialFormat": "jwt-vc",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "status-list-2021",
+  "keyManagementIssuer": "did-ion-long-form",
+  "keyManagementHolder": "did-ion-long-form"
 }

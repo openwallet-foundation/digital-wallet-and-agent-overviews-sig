@@ -6,15 +6,14 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
-import { FlexLayoutServerModule } from '@ngbracket/ngx-layout/server';
-import { AppService } from '../credential-profiles/app.service';
+import { CatalogService } from '../catalog/catalog.service';
+import { Category } from '../catalog/catalog.types';
 import { MatListModule } from '@angular/material/list';
 
 @Component({
   selector: 'app-home',
   imports: [
     FlexLayoutModule,
-    FlexLayoutServerModule,
     MatButtonModule,
     RouterModule,
     MatDividerModule,
@@ -27,15 +26,13 @@ import { MatListModule } from '@angular/material/list';
   styleUrl: './home.component.scss',
 })
 export class HomeComponent implements OnInit {
-  private appService = inject(AppService);
+  private catalog = inject(CatalogService);
 
-  leftTabs: string[] = [];
-  rightTabs: string[] = [];
+  leftTabs: Category[] = [];
+  rightTabs: Category[] = [];
 
   ngOnInit(): void {
-    const tabs = Object.keys(this.appService.getElements()).filter(
-      key => key !== 'Credential Profile' && key !== 'defs'
-    );
+    const tabs = this.catalog.resourceCategories;
     const midIndex = Math.ceil(tabs.length / 2);
     this.leftTabs = tabs.slice(0, midIndex);
     this.rightTabs = tabs.slice(midIndex);

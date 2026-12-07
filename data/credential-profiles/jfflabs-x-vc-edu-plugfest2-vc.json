@@ -1,9 +1,10 @@
 {
-  "$schema": "../../schemas/credential-profile.json",
-  "Name": "JFFLabs x VC-EDU PlugFest2 (VC)",
-  "Credential Profile Description": "Interoperability profile used in the PlugFest2",
-  "Credential Format": "LDP-VC",
-  "Signing Algorithm": "EdDSA",
-  "Key Management (Issuer)": "did:web",
-  "Key Management (Holder)": "did:key"
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "JFFLabs x VC-EDU PlugFest2 (VC)",
+  "status": "deprecated",
+  "description": "Interoperability profile used in the PlugFest2",
+  "credentialFormat": "jwt-vc",
+  "signingAlgorithm": "eddsa",
+  "keyManagementIssuer": "did-web",
+  "keyManagementHolder": "did-key"
 }

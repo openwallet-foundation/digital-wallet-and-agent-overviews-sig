@@ -10,8 +10,8 @@ export class FormatPipe implements PipeTransform {
     if (typeof text === 'undefined') return text;
     // check if there is a filter object, transform it to a string
     if (typeof text === 'object') {
-      if ('Value' in text) {
-        text = text['Description'] ? `${text['Value']} (${text['Description']})` : text['Value'];
+      if ('value' in text) {
+        text = text['description'] ? `${text['value']} (${text['description']})` : text['value'];
       } else {
         return text;
       }

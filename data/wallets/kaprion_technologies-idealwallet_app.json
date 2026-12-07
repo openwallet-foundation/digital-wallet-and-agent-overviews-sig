@@ -1,4 +1,10 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "IDealWALLET|App",
+  "company": "KAPRION Technologies GmbH",
+  "companyUrl": "https://www.idealwallet.app/",
+  "urlWebsite": "https://www.idealwallet.app/en/",
+  "logo": "https://www.idealwallet.app/cdn/shop/files/Logo_IDealWALLET_green.png?v=1747404554&width=135",
   "capability": [
     "issuer",
     "holder",
@@ -7,71 +13,70 @@
   "operatorModel": [
     "user-operated"
   ],
-  "name": "IDealWALLET|App",
-  "logo": "https://www.idealwallet.app/cdn/shop/files/Logo_IDealWALLET_green.png?v=1747404554&width=135",
-  "company": "KAPRION Technologies GmbH",
-  "companyUrl": "https://www.idealwallet.app/",
-  "urlWebsite": "https://www.idealwallet.app/en/",
-  "urlAppStore": "https://apps.apple.com/de/app/idealwallet/id6749684220",
-  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=de.kaprion.idealwalletapp",
-  "openSource": false,
   "executionEnvironment": "edge",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "openSource": false,
   "license": "Commercial",
   "portability": true,
+  "urlAppStore": "https://apps.apple.com/de/app/idealwallet/id6749684220",
+  "urlGooglePlayStore": "https://play.google.com/store/apps/details?id=de.kaprion.idealwalletapp",
+  "lastReviewed": "2026-12-07",
   "credentialProfiles": [
-    "HAIP",
-    "JSON-LD Verifiable Credentials with secp256k1",
-    "JWT VC Presentation Profile 2",
-    "JWT VC Presentation Profile",
-    "SD-JWT VCs (w/ X.509 for Issuers)",
-    "x.509"
+    "haip",
+    "json-ld-verifiable-credentials-with-secp256k1",
+    "jwt-vc-presentation-profile-2",
+    "jwt-vc-presentation-profile",
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "x-509"
   ],
   "credentialFormats": [
-    "JWT-VC",
-    "JWT",
-    "LDP-VC",
-    "SD-JWT VC",
-    "SD-JWT",
-    "VCDM 1.1",
+    "jwt-vc",
+    "jwt",
+    "ldp-vc",
+    "sd-jwt-vc",
+    "sd-jwt",
+    "vcdm-1-1",
     "x509"
   ],
-  "issuanceProtocols": [
-    "Issue Credential v2",
-    "Issue Credential v3",
-    "OpenID4VCI"
+  "signingAlgorithms": [
+    "ecdsa"
   ],
   "keyManagements": [
-    "did:hsm",
-    "did:jwk",
-    "did:keri",
-    "did:key",
-    "did:peer",
-    "did:web",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP",
-    "Present Proof v2",
-    "Presentation Exchange v1"
-  ],
-  "signingAlgorithms": [
-    "ECDSA"
+    "did-hsm",
+    "did-jwk",
+    "did-keri",
+    "did-key",
+    "did-peer",
+    "did-web",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk"
   ],
   "statusManagements": [
-    "CRL - certificate revocation list",
-    "Token Status List (TSL)",
-    "medium-term expiration",
-    "short-term expiration"
+    "crl-certificate-revocation-list",
+    "token-status-list-tsl",
+    "medium-term-expiration",
+    "short-term-expiration"
+  ],
+  "issuanceProtocols": [
+    "issue-credential-v2",
+    "issue-credential-v3",
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp",
+    "present-proof-v2",
+    "presentation-exchange-v1"
   ],
   "trustManagements": [
-    "List of Trusted Entities (LoTE)",
-    "List of Trusted Lists (LoTL)",
-    "OpenID Connect Federation",
-    "TRAIN",
-    "Trusted Lists",
-    "Verifier knows Issuers",
-    "X.509 certificates"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "list-of-trusted-entities-lote",
+    "list-of-trusted-lists-lotl",
+    "openid-connect-federation",
+    "train",
+    "trusted-lists",
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

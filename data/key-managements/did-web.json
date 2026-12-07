@@ -1,12 +1,15 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "did:web",
-  "Implementation Support": "https://github.com/w3c-ccg/did-method-web",
-  "Infrastructure for Key Resolution": {
-    "Value": true,
-    "Description": "web server"
+  "$schema": "../../schemas/key-managements.json",
+  "name": "did:web",
+  "implementationSupport": "https://github.com/w3c-ccg/did-method-web",
+  "keyResolutionInfrastructure": {
+    "value": true,
+    "description": "web server"
   },
-  "Key Rotation": true,
-  "Key History": false,
-  "Party": ["holder", "issuer"]
+  "keyRotation": true,
+  "keyHistory": false,
+  "party": [
+    "holder",
+    "issuer"
+  ]
 }

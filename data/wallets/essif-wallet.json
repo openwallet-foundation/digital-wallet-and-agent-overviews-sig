@@ -1,11 +1,17 @@
 {
-  "capability": ["holder"],
-  "company": "ESSIF Playground",
-  "downloadSource": "https://github.com/majo32/sk-essif-verifier",
-  "logo": "logos/essif-wallet.svg",
+  "$schema": "../../schemas/wallets.json",
   "name": "ESSIF Wallet",
-  "executionEnvironment": "cloud",
-  "urlWebApp": "https://wallet.essif.sk/",
+  "company": "ESSIF Playground",
   "urlWebsite": "https://docs.essif.sk/en/home-english/",
-  "$schema": "../../schemas/wallet.json"
+  "logo": "logos/essif-wallet.svg",
+  "capability": [
+    "holder"
+  ],
+  "executionEnvironment": "cloud",
+  "platforms": [
+    "web"
+  ],
+  "downloadSource": "https://github.com/majo32/sk-essif-verifier",
+  "urlWebApp": "https://wallet.essif.sk/",
+  "lastReviewed": "2025-09-08"
 }

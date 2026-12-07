@@ -1,11 +1,11 @@
 {
-  "$schema": "../../schemas/credential-profile.json",
-  "Name": "ICAO DTC",
-  "Credential Profile Description": "[Profile description goes here]",
-  "Credential Format": "ICAO DTC",
-  "Signing Algorithm": "ECDSA",
-  "Status Algorithm": "SLTD database (travel and identity documents)",
-  "Key Management (Issuer)": "raw public keys (none jwk)",
-  "Key Management (Holder)": "raw public keys (none jwk)",
-  "Trust Management": "X.509 certificates"
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "ICAO DTC",
+  "description": "[Profile description goes here]",
+  "credentialFormat": "icao-dtc",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "sltd-database-travel-and-identity-documents",
+  "keyManagementIssuer": "raw-public-keys-none-jwk",
+  "keyManagementHolder": "raw-public-keys-none-jwk",
+  "trustManagement": "x-509-certificates"
 }

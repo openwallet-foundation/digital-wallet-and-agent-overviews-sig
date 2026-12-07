@@ -1,8 +1,13 @@
 {
-  "capability": ["issuer", "holder", "verifier"],
-  "company": "Bosch",
-  "contact": "florin.coptil@bosch.com",
+  "$schema": "../../schemas/wallets.json",
   "name": "Organization Wallet",
-  "$schema": "../../schemas/wallet.json",
-  "urlWebsite": "https://orgwallet.de/en/"
+  "company": "Bosch",
+  "urlWebsite": "https://orgwallet.de/en/",
+  "contact": "florin.coptil@bosch.com",
+  "capability": [
+    "issuer",
+    "holder",
+    "verifier"
+  ],
+  "lastReviewed": "2024-10-28"
 }

@@ -1,4 +1,4 @@
 {
-  "$schema": "../../schemas/key-management.json",
-  "Name": "pub key in X.509 cert"
+  "$schema": "../../schemas/key-managements.json",
+  "name": "pub key in X.509 cert"
 }

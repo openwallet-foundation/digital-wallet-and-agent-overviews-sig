@@ -1,47 +1,48 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "AUTHADA wallet platform",
+  "company": "AUTHADA GmbH",
+  "companyUrl": "https://authada.de/",
+  "urlWebsite": "https://authada.de/loesungen/wallet-platform/",
+  "logo": "https://authada.de/wp-content/uploads/2022/02/authada-logo.svg",
   "capability": [
     "issuer",
     "verifier"
   ],
-  "name": "AUTHADA wallet platform",
-  "logo": "https://authada.de/wp-content/uploads/2022/02/authada-logo.svg",
-  "company": "AUTHADA GmbH",
-  "companyUrl": "https://authada.de/",
-  "urlWebsite": "https://authada.de/loesungen/wallet-platform/",
   "openSource": false,
   "portability": false,
+  "lastReviewed": "2026-03-10",
   "credentialProfiles": [
-    "HAIP",
-    "ISO mDL",
-    "SD-JWT VCs (w/ X.509 for Issuers)",
-    "x.509"
+    "haip",
+    "iso-mdl",
+    "sd-jwt-vcs-w-x-509-for-issuers",
+    "x-509"
   ],
   "credentialFormats": [
-    "MDOC",
-    "SD-JWT VC",
+    "mdoc",
+    "sd-jwt-vc",
     "x509"
   ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
+  "signingAlgorithms": [
+    "ecdsa"
   ],
   "keyManagements": [
-    "jwks_uri",
-    "pub key in X.509 cert",
-    "raw public keys (jwk)"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
-  ],
-  "signingAlgorithms": [
-    "ECDSA"
+    "jwks-uri",
+    "pub-key-in-x-509-cert",
+    "raw-public-keys-jwk"
   ],
   "statusManagements": [
-    "Token Status List (TSL)"
+    "token-status-list-tsl"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
   ],
   "trustManagements": [
-    "Trusted Lists",
-    "Verified issuer certificate authority list (VICAL)",
-    "X.509 certificates"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "trusted-lists",
+    "verified-issuer-certificate-authority-list-vical",
+    "x-509-certificates"
+  ]
 }

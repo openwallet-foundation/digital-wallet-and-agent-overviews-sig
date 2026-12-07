@@ -1,237 +1,124 @@
 <div class="content" [ngClass]="{ embedded: wallets }">
   <div fxLayout="row" fxLayoutAlign="space-between center" class="table-header">
     <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
-      <button mat-icon-button (click)="openFilter()">
+      <button mat-icon-button (click)="openFilter()" aria-label="Filter" matTooltip="Filter">
         <mat-icon>filter_list</mat-icon>
       </button>
-      <mat-chip-listbox>
-        @for (filter of getFilterValues(); track filter) {
-          <mat-chip-option selectable="false">{{ filter }}</mat-chip-option>
+      <mat-chip-set>
+        @for (filter of activeFilters(); track filter.key) {
+          <mat-chip (removed)="removeFilter(filter.key)">
+            {{ filter.label }}
+            <button matChipRemove [attr.aria-label]="'remove filter ' + filter.label">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip>
         }
-      </mat-chip-listbox>
+      </mat-chip-set>
     </div>
     <div class="spacer"></div>
-    <span class="neutrality-note"><i>List randomized for neutrality</i></span>
+    @if (!wallets) {
+      <mat-slide-toggle [checked]="activeOnly" (change)="toggleActiveOnly()" class="active-toggle"
+        >Active only</mat-slide-toggle
+      >
+    }
+    <span class="neutrality-note"
+      ><i>{{ dataSource.data.length }} entries, randomized for neutrality</i></span
+    >
     @if (!wallets) {
       <button mat-button (click)="addWallet()">Add Wallet</button>
     }
   </div>
   <section class="container">
     <table mat-table [dataSource]="dataSource" matSort>
-      <ng-container matColumnDef="name" [sticky]="true">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('name')"
-        >
-          Name
-        </th>
-        <td mat-cell *matCellDef="let element">
-          <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
-            <img
-              fxHide.xs="true"
-              [src]="walletsService.getLogo(element.logo)"
-              class="logo"
-              alt="Logo of the wallet"
-              onerror="this.src = 'assets/default-image.png'"
-            />
-            <a [routerLink]="['/wallets', element.id]">{{ element.name }}</a>
-            @if (isInvalid(element)) {
-              <mat-icon matTooltip="entry is invalid">warning</mat-icon>
-            }
-          </div>
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="company">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('company')"
-        >
-          Company
-        </th>
-        <td mat-cell *matCellDef="let element">
-          @if (element.companyUrl) {
-            <a [href]="element.companyUrl" target="_blank">{{ element.company }}</a>
-          }
-          @if (!element.companyUrl) {
-            <span>{{ element.company }}</span>
-          }
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="openSource">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('openSource')"
-        >
-          Open Source
-        </th>
-        <td mat-cell *matCellDef="let element">
-          {{ element.openSource }}
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="linkToApp">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header matTooltip="Link to the app stores">
-          Link to app
-        </th>
-        <td mat-cell *matCellDef="let element">
-          <div fxLayout="row">
-            @if (element.urlGooglePlayStore) {
-              <a mat-icon-button [href]="element.urlGooglePlayStore" target="_blank"
-                ><mat-icon>android</mat-icon></a
-              >
-            }
-            @if (element.urlAppStore) {
-              <a mat-icon-button [href]="element.urlAppStore" target="_blank"
-                ><mat-icon>phone_iphone</mat-icon></a
-              >
-            }
-            @if (element.urlWebApp) {
-              <a mat-icon-button [href]="element.urlWebApp" target="_blank"
-                ><mat-icon>desktop_windows</mat-icon></a
-              >
-            }
-          </div>
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="license">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('license')"
-        >
-          License
-        </th>
-        <td mat-cell *matCellDef="let element">
-          {{ element.license }}
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="capability">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('capability')"
-        >
-          Capability
-        </th>
-        <td mat-cell *matCellDef="let element">
-          <div fxLayout="row" fxLayoutGap="8px">
-            @if (element.capability?.includes('holder')) {
-              <span>Holder</span>
-            }
-            @if (element.capability?.includes('issuer')) {
-              <span>Issuer</span>
-            }
-            @if (element.capability?.includes('verifier')) {
-              <span>Verifier</span>
-            }
-          </div>
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="operatorModel">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('operatorModel')"
-        >
-          Operator model
-        </th>
-        <td mat-cell *matCellDef="let element">
-          <div fxLayout="row" fxLayoutGap="8px">
-            @if (element.operatorModel?.includes('user-operated')) {
-              <span>User-operated</span>
-            }
-            @if (element.operatorModel?.includes('agent-operable')) {
-              <span>Agent-operable</span>
-            }
-            @if (element.operatorModel?.includes('autonomous')) {
-              <span>Autonomous</span>
-            }
-          </div>
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="executionEnvironment">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('executionEnvironment')"
-        >
-          Execution Environment
-        </th>
-        <td mat-cell *matCellDef="let element">
-          {{ element.executionEnvironment }}
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="portability">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('portability')"
-        >
-          Portability
-        </th>
-        <td mat-cell *matCellDef="let element">
-          {{ element.portability }}
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="dependencies">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          [matTooltip]="walletsService.getTooltip('dependencies')"
-        >
-          Dependencies
-        </th>
-        <td mat-cell *matCellDef="let element">
-          <div fxLayout="column" fxLayoutGap="16px">
-            @for (dependency of walletsService.getDependencies(element); track dependency) {
-              <a matListItemLine [routerLink]="['/dependencies/', dependency.id]">{{
-                dependency.name
-              }}</a>
-            }
-          </div>
-        </td>
-      </ng-container>
-      <ng-container matColumnDef="caseStudies">
-        <th
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header
-          matTooltip="Are there case studies available?"
-        >
-          Case Studies
-        </th>
-        <td mat-cell *matCellDef="let element">
-          @if (countCaseStudies(element) > 0) {
-            <span>{{ countCaseStudies(element) }}</span>
-          }
-        </td>
-      </ng-container>
-      @for (resource of walletsService.resources; track resource) {
-        <ng-container [matColumnDef]="resource.id">
-          <th
-            mat-header-cell
-            *matHeaderCellDef
-            mat-sort-header
-            [matTooltip]="walletsService.getTooltip(resource.id)"
-          >
-            {{ resource.name }}
+      @for (column of columns; track column.id) {
+        <ng-container [matColumnDef]="column.id" [sticky]="column.kind === 'name'">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header [matTooltip]="column.tooltip ?? ''">
+            {{ column.title }}
           </th>
           <td mat-cell *matCellDef="let element">
-            @for (profile of element[resource.id]; track profile) {
-              <a class="link-list" [href]="walletsService.getLink(resource.id, profile)">{{
-                profile
-              }}</a>
+            @switch (column.kind) {
+              @case ('name') {
+                <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
+                  <img
+                    fxHide.xs="true"
+                    [src]="catalog.logo(element.logo)"
+                    class="logo"
+                    alt="Logo of the wallet"
+                    onerror="this.src = 'assets/default-image.png'"
+                  />
+                  <a [routerLink]="['/wallets', element.id]">{{ element.name }}</a>
+                  @if (element.status !== 'active') {
+                    <span class="status">{{ element.status }}</span>
+                  }
+                  @if (catalog.isStale(element)) {
+                    <mat-icon
+                      class="stale"
+                      [matTooltip]="'Not reviewed since ' + element.lastReviewed"
+                      >history</mat-icon
+                    >
+                  }
+                  @if (isInvalid(element)) {
+                    <mat-icon
+                      [matTooltip]="
+                        'Entry has broken links: ' + walletsService.invalidEntry(element.id)
+                      "
+                      >warning</mat-icon
+                    >
+                  }
+                </div>
+              }
+              @case ('company') {
+                @if (element.companyUrl) {
+                  <a [href]="element.companyUrl" target="_blank" rel="noopener">{{
+                    element.company
+                  }}</a>
+                } @else {
+                  <span>{{ element.company }}</span>
+                }
+              }
+              @case ('apps') {
+                <div fxLayout="row">
+                  @if (element.urlGooglePlayStore) {
+                    <a
+                      mat-icon-button
+                      [href]="element.urlGooglePlayStore"
+                      target="_blank"
+                      aria-label="Google Play Store"
+                      ><mat-icon>android</mat-icon></a
+                    >
+                  }
+                  @if (element.urlAppStore) {
+                    <a
+                      mat-icon-button
+                      [href]="element.urlAppStore"
+                      target="_blank"
+                      aria-label="Apple App Store"
+                      ><mat-icon>phone_iphone</mat-icon></a
+                    >
+                  }
+                  @if (element.urlWebApp) {
+                    <a
+                      mat-icon-button
+                      [href]="element.urlWebApp"
+                      target="_blank"
+                      aria-label="Web app"
+                      ><mat-icon>desktop_windows</mat-icon></a
+                    >
+                  }
+                </div>
+              }
+              @case ('caseStudies') {
+                @if (countCaseStudies(element) > 0) {
+                  <span>{{ countCaseStudies(element) }}</span>
+                }
+              }
+              @default {
+                <app-field-value
+                  [field]="column.field!"
+                  [value]="walletsService.value(element, column.field!)"
+                  [compact]="true"
+                ></app-field-value>
+              }
             }
           </td>
         </ng-container>
@@ -242,9 +129,9 @@
   </section>
 </div>
 <mat-paginator
-  [pageSizeOptions]="[10, 20, 50, 100]"
+  [pageSizeOptions]="[10, 20, 50, 100, 200]"
   [pageSize]="100"
   showFirstLastButtons
-  aria-label="Select page of periodic elements"
+  aria-label="Select page of wallets"
 >
 </mat-paginator>

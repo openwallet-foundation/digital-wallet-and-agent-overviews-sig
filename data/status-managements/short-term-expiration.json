@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/status-algorithm.json",
-  "Name": "short-term expiration",
-  "Specification": "minutes"
+  "$schema": "../../schemas/status-managements.json",
+  "name": "short-term expiration",
+  "specification": "minutes"
 }

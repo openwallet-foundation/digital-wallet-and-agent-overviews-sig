@@ -1,15 +1,15 @@
 {
-  "$schema": "../../schemas/credential-format.json",
-  "Name": "MDOC",
-  "Specification": "ISO 18013-5",
-  "Standardization (Body, Process)": "ISO",
-  "Encoding Scheme": "CBOR",
-  "Rich Schemas-Semantic": false,
-  "Crypto Agility": true,
-  "Selective Disclosure": {
-    "Value": true,
-    "Description": "salted hashes"
+  "$schema": "../../schemas/credential-formats.json",
+  "name": "MDOC",
+  "specification": "ISO 18013-5",
+  "standardization": "ISO",
+  "encodingScheme": "CBOR",
+  "richSchemasSemantic": false,
+  "cryptoAgility": true,
+  "selectiveDisclosure": {
+    "value": true,
+    "description": "salted hashes"
   },
-  "Predicates": false,
-  "Compatibility with Signing Algorithms": "ECDSA(NIST and Brainpool curves), EdDSA, RSA"
+  "predicates": false,
+  "compatibleSigningAlgorithms": "ECDSA(NIST and Brainpool curves), EdDSA, RSA"
 }

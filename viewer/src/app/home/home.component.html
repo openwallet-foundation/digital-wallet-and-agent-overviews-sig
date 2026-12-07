@@ -58,20 +58,26 @@
   <h3>Resources</h3>
   <div fxLayout="row" fxLayoutGap="16px">
     <mat-nav-list fxFlex="50">
-      @for (tab of leftTabs; track tab) {
-        <a mat-list-item [routerLink]="['resources', tab]" routerLinkActive="active-link">{{
-          tab
+      @for (tab of leftTabs; track tab.id) {
+        <a mat-list-item [routerLink]="tab.route" routerLinkActive="active-link">{{
+          tab.titlePlural
         }}</a>
       }
     </mat-nav-list>
     <mat-nav-list fxFlex="50">
-      @for (tab of rightTabs; track tab) {
-        <a mat-list-item [routerLink]="['resources', tab]" routerLinkActive="active-link">{{
-          tab
+      @for (tab of rightTabs; track tab.id) {
+        <a mat-list-item [routerLink]="tab.route" routerLinkActive="active-link">{{
+          tab.titlePlural
         }}</a>
       }
     </mat-nav-list>
   </div>
+  <p class="api">
+    All data is also available as JSON and CSV:
+    <a href="api/catalog.json">catalog.json</a>, <a href="api/wallets.json">wallets.json</a>,
+    <a href="api/wallets.csv">wallets.csv</a>, <a href="api/config.json">config.json</a> and one
+    file per category under <code>api/categories/</code>.
+  </p>
   <mat-divider></mat-divider>
   <h3>Participate</h3>
   <div fxLayout="row" fxLayoutAlign="center space-between" fxLayoutGap="16px">

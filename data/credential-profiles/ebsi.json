@@ -1,11 +1,11 @@
 {
-  "$schema": "../../schemas/credential-profile.json",
-  "Name": "EBSI",
-  "Credential Profile Description": "[Profile description goes here]",
-  "Credential Format": "JWT-VC",
-  "Signing Algorithm": "ECDSA",
-  "Status Algorithm": "Status List 2021",
-  "Key Management (Issuer)": "did:ebsi",
-  "Key Management (Holder)": "did:key",
-  "Trust Management": "EBSI Trust Registries"
+  "$schema": "../../schemas/credential-profiles.json",
+  "name": "EBSI",
+  "description": "[Profile description goes here]",
+  "credentialFormat": "jwt-vc",
+  "signingAlgorithm": "ecdsa",
+  "statusManagement": "status-list-2021",
+  "keyManagementIssuer": "did-ebsi",
+  "keyManagementHolder": "did-key",
+  "trustManagement": "ebsi-trust-registries"
 }

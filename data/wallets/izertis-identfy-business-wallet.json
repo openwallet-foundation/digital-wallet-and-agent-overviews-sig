@@ -1,46 +1,47 @@
 {
+  "$schema": "../../schemas/wallets.json",
+  "name": "Identfy Business Wallet",
+  "company": "Izertis, S.A.",
+  "companyUrl": "https://www.izertis.com/es/",
+  "urlWebsite": "https://identfy.es/",
+  "logo": "logos/izertis-identfy-logo-blue.png",
   "capability": [
     "issuer",
     "holder"
   ],
-  "name": "Identfy Business Wallet",
-  "logo": "logos/izertis-identfy-logo-blue.png",
-  "company": "Izertis, S.A.",
-  "companyUrl": "https://www.izertis.com/es/",
-  "urlWebsite": "https://identfy.es/",
   "openSource": false,
   "portability": false,
+  "lastReviewed": "2026-03-23",
   "credentialProfiles": [
-    "EBSI",
-    "JWT VC Presentation Profile 2",
-    "JWT VC Presentation Profile"
+    "ebsi",
+    "jwt-vc-presentation-profile-2",
+    "jwt-vc-presentation-profile"
   ],
   "credentialFormats": [
-    "JWT-VC",
-    "JWT"
-  ],
-  "issuanceProtocols": [
-    "OpenID4VCI"
-  ],
-  "keyManagements": [
-    "did:ebsi",
-    "did:jwk",
-    "did:key"
-  ],
-  "presentationProtocols": [
-    "OpenID4VP"
+    "jwt-vc",
+    "jwt"
   ],
   "signingAlgorithms": [
-    "ECDSA"
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "did-ebsi",
+    "did-jwk",
+    "did-key"
   ],
   "statusManagements": [
-    "Status List 2021",
-    "Validity Credential",
-    "medium-term expiration",
-    "short-term expiration"
+    "status-list-2021",
+    "validity-credential",
+    "medium-term-expiration",
+    "short-term-expiration"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
   ],
   "trustManagements": [
-    "EBSI Trust Registries"
-  ],
-  "$schema": "../../schemas/wallet.json"
+    "ebsi-trust-registries"
+  ]
 }

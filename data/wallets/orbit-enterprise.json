@@ -1,9 +1,13 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "Northern Block",
-  "contact": "info@northernblock.io",
-  "logo": "logos/orbit-enterprise.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Orbit Enterprise",
-  "$schema": "../../schemas/wallet.json",
-  "urlWebsite": "https://northernblock.io/orbit-enterprise/"
+  "company": "Northern Block",
+  "urlWebsite": "https://northernblock.io/orbit-enterprise/",
+  "logo": "logos/orbit-enterprise.png",
+  "contact": "info@northernblock.io",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
+  "lastReviewed": "2024-10-28"
 }

@@ -1,14 +1,16 @@
 {
-  "$schema": "../../schemas/status-algorithm.json",
-  "Name": "Status List 2021",
-  "Implementation Support": "https://github.com/transmute-industries/verifiable-data/tree/main/packages/vc-status-rl-2020",
-  "Specification": "https://w3c-ccg.github.io/vc-status-list-2021/",
-  "Standardization (Body, Process)": "W3C",
-  "Recognition by government authorities (NIST, BSI, ...)": false,
-  "Category": "Bitstring",
-  "Observability": true,
-  "Traceability": {
-    "Value": true,
-    "Description": "potentially possible with malicious issuer by providing a revocation list with a single entry"
+  "$schema": "../../schemas/status-managements.json",
+  "name": "Status List 2021",
+  "status": "superseded",
+  "supersededBy": "bitstring-status-list",
+  "implementationSupport": "https://github.com/transmute-industries/verifiable-data/tree/main/packages/vc-status-rl-2020",
+  "specification": "https://w3c-ccg.github.io/vc-status-list-2021/",
+  "standardization": "W3C CCG",
+  "governmentRecognition": false,
+  "category": "Bitstring",
+  "observability": true,
+  "traceability": {
+    "value": true,
+    "description": "potentially possible with malicious issuer by providing a revocation list with a single entry"
   }
 }

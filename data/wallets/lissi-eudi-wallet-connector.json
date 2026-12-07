@@ -1,25 +1,49 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "Lissi GmbH",
-  "contact": "info@lissi.id",
-  "companyUrl": "https://www.lissi.id/",
-  "credentialProfiles": [
-    "HAIP",
-    "ISO mDL",
-    "SD-JWT VCs (w/ X.509 for Issuers)"
-  ],
-  "credentialFormats": ["MDOC", "SD-JWT VC"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": [".well-known/jwt-issuer", "pub key in X.509 cert"],
-  "presentationProtocols": ["OpenID4VP"],
-  "signingAlgorithms": ["ECDSA"],
-  "statusManagements": ["JWT/CWT status list"],
-  "trustManagements": ["Verifier knows Issuers", "X.509 certificates"],
-  "logo": "logos/lissi.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Lissi EUDI-Wallet Connector",
-  "openSource": false,
-  "$schema": "../../schemas/wallet.json",
+  "company": "Lissi GmbH",
+  "companyUrl": "https://www.lissi.id/",
+  "urlWebsite": "https://www.lissi.id/eudi-wallet-connector",
+  "logo": "logos/lissi.png",
+  "contact": "info@lissi.id",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
+  "platforms": [
+    "web"
+  ],
+  "openSource": false,
   "urlWebApp": "https://www.lissi.id/?r=0#user-flow",
-  "urlWebsite": "https://www.lissi.id/eudi-wallet-connector"
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "haip",
+    "iso-mdl",
+    "sd-jwt-vcs-w-x-509-for-issuers"
+  ],
+  "credentialFormats": [
+    "mdoc",
+    "sd-jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "ecdsa"
+  ],
+  "keyManagements": [
+    "well-known-jwt-issuer",
+    "pub-key-in-x-509-cert"
+  ],
+  "statusManagements": [
+    "jwt-cwt-status-list"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ],
+  "trustManagements": [
+    "verifier-knows-issuers",
+    "x-509-certificates"
+  ]
 }

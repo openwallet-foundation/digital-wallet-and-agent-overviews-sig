@@ -1,17 +1,37 @@
 {
-  "capability": ["issuer", "verifier"],
-  "company": "Gataca Inc.",
-  "credentialFormats": ["LDP-VC", "JWT-VC"],
-  "credentialProfiles": ["EBSI"],
-  "issuanceProtocols": ["OpenID4VCI"],
-  "keyManagements": ["did:key"],
-  "logo": "logos/gataca.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "Gataca Studio",
-  "openSource": false,
-  "presentationProtocols": ["OpenID4VP"],
-  "$schema": "../../schemas/wallet.json",
-  "signingAlgorithms": ["EdDSA", "RSA"],
-  "statusManagements": ["Status List 2021"],
+  "company": "Gataca Inc.",
+  "urlWebsite": "https://gataca.io/products/gatacaStudio/",
+  "logo": "logos/gataca.png",
+  "capability": [
+    "issuer",
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
-  "urlWebsite": "https://gataca.io/products/gatacaStudio/"
+  "openSource": false,
+  "lastReviewed": "2025-09-08",
+  "credentialProfiles": [
+    "ebsi"
+  ],
+  "credentialFormats": [
+    "ldp-vc",
+    "jwt-vc"
+  ],
+  "signingAlgorithms": [
+    "eddsa",
+    "rsa"
+  ],
+  "keyManagements": [
+    "did-key"
+  ],
+  "statusManagements": [
+    "status-list-2021"
+  ],
+  "issuanceProtocols": [
+    "openid4vci"
+  ],
+  "presentationProtocols": [
+    "openid4vp"
+  ]
 }

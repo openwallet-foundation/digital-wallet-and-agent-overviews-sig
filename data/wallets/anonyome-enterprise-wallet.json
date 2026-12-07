@@ -1,20 +1,47 @@
 {
-  "capability": ["issuer", "holder", "verifier"],
-  "executionEnvironment": "cloud",
+  "$schema": "../../schemas/wallets.json",
   "name": "Anonyome Enterprise Wallet",
-  "logo": "logos/anonyome.png",
   "company": "Anonyome Labs",
   "companyUrl": "https://www.anonyome.com",
   "urlWebsite": "https://sudoplatform.com/verifiable-credentials/",
+  "logo": "logos/anonyome.png",
+  "capability": [
+    "issuer",
+    "holder",
+    "verifier"
+  ],
+  "executionEnvironment": "cloud",
   "openSource": false,
-  "license": "",
-  "credentialProfiles": ["AnonCreds with did:indy"],
-  "credentialFormats": ["AnonCred", "LDP-VC", "VCDM 1.1"],
-  "issuanceProtocols": ["Issue Credential v1", "Issue Credential v2"],
-  "keyManagements": ["did:indy", "did:key", "did:peer", "link secrets"],
-  "presentationProtocols": ["Present Proof v2", "Present Proof v1.0"],
-  "signingAlgorithms": ["BBS+ with public key binding", "CL", "ECDSA", "EdDSA"],
-  "statusManagements": ["Indy Revocation"],
-  "trustManagements": [],
-  "$schema": "../../schemas/wallet.json"
+  "lastReviewed": "2025-11-07",
+  "credentialProfiles": [
+    "anoncreds-with-did-indy"
+  ],
+  "credentialFormats": [
+    "anoncred",
+    "ldp-vc",
+    "vcdm-1-1"
+  ],
+  "signingAlgorithms": [
+    "bbs-plus-with-public-key-binding",
+    "cl",
+    "ecdsa",
+    "eddsa"
+  ],
+  "keyManagements": [
+    "did-indy",
+    "did-key",
+    "did-peer",
+    "link-secrets"
+  ],
+  "statusManagements": [
+    "indy-revocation"
+  ],
+  "issuanceProtocols": [
+    "issue-credential-v1",
+    "issue-credential-v2"
+  ],
+  "presentationProtocols": [
+    "present-proof-v2",
+    "present-proof-v1-0"
+  ]
 }

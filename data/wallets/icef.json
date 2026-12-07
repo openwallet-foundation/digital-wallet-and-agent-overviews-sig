@@ -1,10 +1,16 @@
 {
-  "capability": ["verifier"],
-  "company": "Next ID",
-  "logo": "logos/icef.png",
+  "$schema": "../../schemas/wallets.json",
   "name": "ICEF Certificate Verifier",
-  "$schema": "../../schemas/wallet.json",
+  "company": "Next ID",
+  "urlWebsite": "https://nextid.com/",
+  "logo": "logos/icef.png",
+  "capability": [
+    "verifier"
+  ],
   "executionEnvironment": "cloud",
+  "platforms": [
+    "web"
+  ],
   "urlWebApp": "https://verifier.nextid.com/",
-  "urlWebsite": "https://nextid.com/"
+  "lastReviewed": "2025-09-08"
 }
