@@ -33,6 +33,9 @@ module.exports = tseslint.config(
         },
       ],
       "@typescript-eslint/no-explicit-any": "off",
+      // The Angular 22 migration keeps the pre-v22 behaviour with
+      // ChangeDetectionStrategy.Eager; moving components to OnPush is a separate change.
+      "@angular-eslint/prefer-on-push-component-change-detection": "off",
     },
   },
   {
