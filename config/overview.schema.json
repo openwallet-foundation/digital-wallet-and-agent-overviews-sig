@@ -42,6 +42,7 @@
           "walletField": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
           "route": { "type": "string", "pattern": "^/" },
           "description": { "type": "string" },
+          "definition": { "$ref": "#/definitions/definition" },
           "inheritReferences": { "type": "boolean" },
           "use": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
           "fields": { "$ref": "#/definitions/fieldMap" }
@@ -60,6 +61,10 @@
     }
   },
   "definitions": {
+    "definition": {
+      "type": "string",
+      "description": "Long-form explanation in markdown, shown on the definitions page of the viewer"
+    },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "entity": {
       "type": "object",
@@ -68,6 +73,12 @@
       "properties": {
         "title": { "type": "string" },
         "titlePlural": { "type": "string" },
+        "description": { "type": "string" },
+        "definition": { "$ref": "#/definitions/definition" },
+        "supportDefinition": {
+          "$ref": "#/definitions/definition",
+          "description": "Long-form explanation of the technology support fields that every category adds (wallets only)"
+        },
         "idPattern": { "type": "string" },
         "fields": { "$ref": "#/definitions/fieldMap" },
         "table": {
@@ -109,6 +120,7 @@
         },
         "title": { "type": "string" },
         "description": { "type": "string" },
+        "definition": { "$ref": "#/definitions/definition" },
         "required": { "type": "boolean" },
         "filter": { "type": "boolean", "description": "Offer this field as a filter in the viewer" },
         "default": {},

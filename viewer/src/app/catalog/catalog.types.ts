@@ -31,6 +31,8 @@ export interface Field {
   type: FieldType;
   title: string;
   description?: string;
+  /** long-form explanation (markdown) shown on the definitions page */
+  definition?: string;
   required?: boolean;
   filter?: boolean;
   default?: unknown;
@@ -46,6 +48,8 @@ export interface Collection {
   title: string;
   titlePlural: string;
   description?: string;
+  /** long-form explanation (markdown) shown on the definitions page */
+  definition?: string;
   idPattern: string;
   fields: Field[];
 }
@@ -58,12 +62,16 @@ export interface Category extends Collection {
 }
 
 export interface WalletEntity extends Collection {
+  /** explains the technology support fields added by the categories */
+  supportDefinition?: string;
   table?: { columns: string[] };
 }
 
 export interface CatalogConfig {
   site: { title: string; repository: string; branch: string; url: string };
   freshness: { staleAfterMonths: number };
+  /** fields every category has (name, status, supersededBy) */
+  commonCategoryFields: Field[];
   categories: Category[];
   entities: { wallets: WalletEntity; dependencies: Collection; 'case-studies': Collection };
 }
