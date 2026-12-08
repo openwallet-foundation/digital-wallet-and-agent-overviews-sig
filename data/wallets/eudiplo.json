@@ -1,20 +1,27 @@
 {
   "$schema": "../../schemas/wallets.json",
-  "name": "Eudiplo",
-  "company": "Open Wallet Foundation",
-  "companyUrl": "https://openwallet.foundation/",
-  "urlWebsite": "https://openwallet-foundation-labs.github.io/eudiplo/main/",
-  "logo": "logos/eudiplo.png",
-  "contact": "https://github.com/openwallet-foundation-labs/eudiplo/issues",
+  "name": "EUDIPLO",
+  "company": "LF Decentralized Trust",
+  "companyUrl": "https://www.lfdecentralizedtrust.org/",
+  "urlWebsite": "https://eudiplo.dev",
+  "logo": "logos/eudiplo.svg",
+  "contact": "https://github.com/EUDIPLO/eudiplo/issues",
+  "productType": [
+    "service"
+  ],
   "capability": [
     "issuer",
     "verifier"
   ],
   "executionEnvironment": "cloud",
+  "platforms": [
+    "server"
+  ],
   "openSource": true,
-  "downloadSource": "https://github.com/openwallet-foundation-labs/eudiplo",
+  "downloadSource": "https://github.com/EUDIPLO/eudiplo",
   "license": "Apache 2.0",
-  "lastReviewed": "2026-02-24",
+  "status": "active",
+  "lastReviewed": "2026-12-08",
   "credentialProfiles": [
     "haip"
   ],
@@ -23,8 +30,10 @@
     "mdoc"
   ],
   "signingAlgorithms": [
-    "ecdsa",
-    "eddsa"
+    {
+      "id": "ecdsa",
+      "note": "ES256, ES384 and ES512"
+    }
   ],
   "keyManagements": [
     "pub-key-in-x-509-cert"
@@ -33,12 +42,35 @@
     "token-status-list-tsl"
   ],
   "issuanceProtocols": [
-    "openid4vci"
+    {
+      "id": "openid4vci",
+      "version": "1.0"
+    }
   ],
   "presentationProtocols": [
-    "openid4vp"
+    {
+      "id": "openid4vp",
+      "version": "1.0"
+    },
+    {
+      "id": "iso-18013-7",
+      "note": "Annex C, over the Digital Credentials API"
+    },
+    "w3c-digital-credentials-api"
   ],
   "trustManagements": [
-    "x-509-certificates"
+    "x-509-certificates",
+    {
+      "id": "list-of-trusted-entities-lote",
+      "note": "Publishes and consumes ETSI TS 119 602 lists"
+    },
+    {
+      "id": "trusted-lists",
+      "note": "Read only, for QEAA issuers"
+    },
+    {
+      "id": "openid-connect-federation",
+      "note": "Partial: trust marks and naming constraints are not evaluated"
+    }
   ]
 }
