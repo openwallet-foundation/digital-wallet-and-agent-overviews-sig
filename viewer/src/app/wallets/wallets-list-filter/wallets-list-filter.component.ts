@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
@@ -15,6 +15,7 @@ import { WalletFilter, WalletsService } from '../wallets.service';
   selector: 'app-wallets-list-filter',
   imports: [MatDialogModule, MatButtonModule, ReactiveFormsModule, MatInputModule, MatSelectModule],
   templateUrl: './wallets-list-filter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './wallets-list-filter.component.scss',
 })
 export class WalletsListFilterComponent {

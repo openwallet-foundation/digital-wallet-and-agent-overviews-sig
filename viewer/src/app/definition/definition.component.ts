@@ -6,10 +6,11 @@ import {
   afterNextRender,
   inject,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { LowerCasePipe, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { MarkdownService } from 'ngx-markdown';
+import { marked } from 'marked';
 import { CatalogService } from '../catalog/catalog.service';
 import { Collection, Field } from '../catalog/catalog.types';
 
@@ -78,12 +79,12 @@ const TYPE_LABELS: Record<string, string> = {
   selector: 'app-definition',
   imports: [RouterModule, NgTemplateOutlet, LowerCasePipe],
   templateUrl: './definition.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './definition.component.scss',
 })
 export class DefinitionComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  private markdown = inject(MarkdownService);
   private document = inject(DOCUMENT);
   private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   catalog = inject(CatalogService);
@@ -136,9 +137,8 @@ export class DefinitionComponent implements OnInit {
   toHtml(markdown: string): string {
     let html = this.html.get(markdown);
     if (html === undefined) {
-      const result = this.markdown.parse(markdown);
-      html = typeof result === 'string' ? result : '';
-      if (typeof result !== 'string') result.then(value => this.html.set(markdown, value));
+      // synchronous, so the targets of deep links exist after the first render
+      html = marked.parse(markdown, { async: false });
       this.html.set(markdown, html);
     }
     return html;

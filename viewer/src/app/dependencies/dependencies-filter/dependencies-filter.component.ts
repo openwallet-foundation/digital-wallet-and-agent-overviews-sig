@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatSelectModule } from '@angular/material/select';
@@ -21,6 +21,7 @@ export interface DependencyFilter {
     MatButtonModule,
   ],
   templateUrl: './dependencies-filter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dependencies-filter.component.scss',
 })
 export class DependenciesFilterComponent implements OnInit {

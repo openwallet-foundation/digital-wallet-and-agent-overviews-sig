@@ -24,6 +24,9 @@
               "zone.js"
             ],
             "tsConfig": "tsconfig.app.json",
+            "externalDependencies": [
+              "marked-katex-extension"
+            ],
             "inlineStyleLanguage": "scss",
             "assets": [
               "src/assets",

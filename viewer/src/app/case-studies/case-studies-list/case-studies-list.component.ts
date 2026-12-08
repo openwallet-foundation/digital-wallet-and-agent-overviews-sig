@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CaseStudiesService } from '../case-studies.service';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
@@ -28,6 +28,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     CaseStudiesListEmbeddedComponent,
   ],
   templateUrl: './case-studies-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './case-studies-list.component.scss',
 })
 export class CaseStudiesListComponent implements OnInit, OnDestroy {

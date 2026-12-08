@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FlexLayoutModule } from '@ngbracket/ngx-layout';
@@ -48,6 +48,7 @@ const HEADER_FIELDS = [
     FieldValueComponent,
   ],
   templateUrl: './wallets-show.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './wallets-show.component.scss',
 })
 export class WalletsShowComponent implements OnInit, OnDestroy {

@@ -1,4 +1,11 @@
-import { AfterViewInit, Component, OnInit, ViewChild, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  OnInit,
+  ViewChild,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -45,6 +52,7 @@ type Row = CategoryEntry & { wallets: number };
     FieldValueComponent,
   ],
   templateUrl: './resources-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./resources-list.component.scss'],
 })
 export class ResourcesListComponent implements OnInit, AfterViewInit {

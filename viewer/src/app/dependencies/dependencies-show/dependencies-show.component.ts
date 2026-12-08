@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID, inject } from '@angular/core';
+import { Component, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Dependency } from '../types';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -34,6 +34,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
     FlexLayoutModule,
   ],
   templateUrl: './dependencies-show.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dependencies-show.component.scss',
 })
 export class DependenciesShowComponent {

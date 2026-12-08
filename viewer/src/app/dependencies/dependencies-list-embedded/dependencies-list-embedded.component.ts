@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, Input, OnInit, ViewChild, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnInit,
+  ViewChild,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -36,6 +44,7 @@ type DependenciesColumn = keyof Dependency | 'wallets';
     MatDialogModule,
   ],
   templateUrl: './dependencies-list-embedded.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dependencies-list-embedded.component.scss',
 })
 export class DependencyListEmbeddedComponent implements OnInit, AfterViewInit {
